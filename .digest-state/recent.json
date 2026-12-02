@@ -1,1 +1,394 @@
-{}
+{
+  "2026-12-03": [
+    {
+      "category": "科技 Tech",
+      "has_full_text": true,
+      "link": "https://gamemaker.io/en/blog/gamemaker-ai-contributions",
+      "long_form": false,
+      "qa": [
+        {
+          "answer": "GameMaker 認為 Godot 開源社群在平衡 AI 輔助與人類當責方面建立了一個務實且標準化的作法。採納這套政策不僅能維護引擎核心的品質，還能促進遊戲開發產業在 AI 浪潮下的標準一致性。",
+          "question": "為什麼 GameMaker 要選擇採納 Godot 的 AI 政策？"
+        },
+        {
+          "answer": "政策規定貢獻者不得使用 AI 生成「實質性」的大量程式碼，以確保開發者完全理解並能對提交的內容負責。一般而言，15 行以下的變更會被視為瑣碎修改，但超過此標準的程式碼將會受到個別評估。",
+          "question": "新政策對貢獻者使用 AI 生成程式碼有什麼具體限制？"
+        },
+        {
+          "answer": "該政策同時禁止使用 AI 生成人類對話中的文字（要求真人溝通）、禁止讓 AI 代理代為提交 Pull Request，以及禁止使用生成式 AI 來製作文件、圖片或音訊等用戶端媒體。",
+          "question": "除了程式碼之外，這項 AI 政策還對哪些內容做出限制？"
+        }
+      ],
+      "read_minutes": 4,
+      "slug": "2026-12-03-5124a3a671",
+      "source": "Hacker News",
+      "summary": "GameMaker 宣佈正式採納 Godot 引擎的生成式 AI 貢獻政策，旨在應對開源與社群貢獻中 AI 工具的普及，同時確保引擎核心程式碼的穩定性與可維護性。\n• 強調人類開發者的核心地位，規定所有架構設計與審查必須由人類主導。\n• 設立明確規範，限制 AI 生成大量程式碼（超過 15 行需嚴格評估），並禁止 AI 自動提交 PR 或生成用戶端媒體。\n• 希望透過與業界標準保持一致，減少混亂並保障程式碼品質。",
+      "summary_secondary": "",
+      "title": "GameMaker adopts Godot's AI policy, hoping to establish consistency"
+    },
+    {
+      "category": "科技 Tech",
+      "has_full_text": true,
+      "link": "https://eugenrochko.com/robots",
+      "long_form": false,
+      "qa": [
+        {
+          "answer": "作者在文中明確指出，他所針對的核心技術其實是大型語言模型（Large Language Models, LLMs），並認為「AI」只是科技公司用來過度包裝和行銷產品的詞彙。",
+          "question": "作者反對「AI」的核心技術目標是什麼？"
+        },
+        {
+          "answer": "作者認為LLMs是在未經同意的情況下，大規模「採礦」並使用創作者的心血結晶來進行訓練，其目的是為了取代人類勞動，這導致許多創作者因為擔憂而減少公開分享作品或設立付費牆。",
+          "question": "為什麼作者認為LLMs的訓練過程涉及倫理問題？"
+        },
+        {
+          "answer": "作者將LLMs產生的內容比喻為「畫在紙板上的牛排」，認為它們是缺乏意圖的隨機模仿，無法反映真實世界。這些數位污染不僅會傳遞錯誤常識（如錯誤的動物解剖結構），還會與真實資訊競爭，使人們更難找到真正的知識。",
+          "question": "作者對LLMs產生的內容（如圖像或影片）有什麼看法？"
+        }
+      ],
+      "read_minutes": 6,
+      "slug": "2026-12-03-13a779a921",
+      "source": "Hacker News",
+      "summary": "前Mastodon負責人兼軟體工程師發表了一份個人宣言，詳細列出他對大型語言模型（LLM，即俗稱的「AI」）的各項反對意見。\n文章指出，AI技術在倫理、個人及社會層面帶來了嚴重負面影響。\n* 倫理上涉及版權剝削、巨量能源浪費與權力集中化。\n* 個人層面上助長孤立、剝奪創作過程中的學習價值。\n* 社會層面上則導致文化同質化並危害未來世代的批判性思考能力。",
+      "summary_secondary": "",
+      "title": "Objections to \"AI\""
+    },
+    {
+      "category": "科技 Tech",
+      "has_full_text": false,
+      "link": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+      "long_form": false,
+      "qa": [
+        {
+          "answer": "現行的公開金鑰密碼學（如 RSA 和 ECC）依賴於傳統電腦難以在短時間內解決的數學難題，例如大質數分解。然而，理論上具備足夠量子位元與糾錯能力的量子電腦，能透過秀爾演算法（Shor's algorithm）快速破解這些難題，使現有加密形同虛設。",
+          "question": "為什麼現行的加密方式會受到量子電腦的威脅？"
+        },
+        {
+          "answer": "後量子密碼學是指設計能夠抵抗量子電腦攻擊的加密演算法。這些演算法通常基於格基密碼學（Lattice-based cryptography）等數學難題，即使面對量子運算也能保持高度安全性。",
+          "question": "什麼是後量子密碼學（Post-Quantum Cryptography）？"
+        },
+        {
+          "answer": "雖然 NSA 的公告主要針對國家安全系統與關鍵基礎設施，但處理高度機敏資料的私人企業、金融機構及科技公司也應密切關注並逐步規劃升級。提早佈署能避免未來遭受「先竊取、後解密」的資安攻擊風險。",
+          "question": "一般企業或個人是否也需要立即跟進這項轉型？"
+        }
+      ],
+      "read_minutes": 1,
+      "slug": "2026-12-03-5729b9b41e",
+      "source": "Hacker News",
+      "summary": "美國國家安全局（NSA）近期發布安全公告，強烈建議全國各機關與關鍵基礎設施立即轉向後量子密碼學（Post-Quantum Cryptography），以防範未來強大量子電腦對現行加密系統造成的生存威脅。\n• 確保國家安全與機敏資料不被未來科技破解\n• 呼籲相關單位及早部署抗量子密碼標準",
+      "summary_secondary": "",
+      "title": "NSA Advises Immediate Transition to Post-Quantum Cryptography"
+    },
+    {
+      "category": "國際 World",
+      "has_full_text": true,
+      "link": "https://www.bbc.co.uk/news/articles/cqe85n2mmkg3o?at_medium=RSS&at_campaign=rss",
+      "long_form": false,
+      "qa": [
+        {
+          "answer": "因為近期頻繁發生無人機與飛彈越境波及鄰國的事件，例如俄羅斯飛彈落入波蘭領土，以及烏克蘭無人機在利比亞海岸與芬蘭灣攻擊俄國油輪，這些都增加了非交戰國被捲入的危機。",
+          "question": "為什麼馬可·魯比歐會特別警告俄烏戰爭有向外擴散的風險？"
+        },
+        {
+          "answer": "美國國務卿魯比歐支持這項提議，認為遭到攻擊的國家有權利將其擊落；立陶宛也表態支持，但德國等其他北約盟國則呼籲應採取謹慎態度，避免衝突進一步升級。",
+          "question": "對於波蘭要求北約協助在烏克蘭領空擊落朝向北約領土飛來的俄羅斯飛彈，各國反應如何？"
+        },
+        {
+          "answer": "川普的女婿傑瑞德·庫許納（Jared Kushner）稱普丁為展現「克制」的政治「大師」，並將戰爭歸咎於多年來許多領導人的錯誤決策，而川普本人也曾稱普丁為「朋友」，顯示美國新政府對俄羅斯的態度似乎較北約盟國更為包容。",
+          "question": "文章提及川普陣營對普丁與烏克蘭局勢抱持什麼樣的態度？"
+        }
+      ],
+      "read_minutes": 3,
+      "slug": "2026-12-03-c62347ff0e",
+      "source": "BBC World News",
+      "summary": "美國國務卿馬可·魯比歐（Marco Rubio）於布魯塞爾舉行的北約外長會議前警告，由於無人機與攻擊行動波及非直接參戰國，俄烏戰爭正面臨向外擴散的嚴重風險。\n這項警告凸顯了近期俄羅斯飛彈落入波蘭領土以及烏克蘭無人機在遠海交戰等事件，正使區域衝突升級為更廣泛戰爭的隱憂加劇。\n- 魯比歐指出衝突「惡化擴散」的風險難以想像\n- 波蘭等國因飛彈越境呼籲北約採取防禦行動",
+      "summary_secondary": "",
+      "title": "Rubio warns Ukraine war risks spreading into other countries"
+    },
+    {
+      "category": "國際 World",
+      "has_full_text": true,
+      "link": "https://www.bbc.co.uk/news/articles/cx7v2m90p87qo?at_medium=RSS&at_campaign=rss",
+      "long_form": false,
+      "qa": [
+        {
+          "answer": "根據報導，德國外交部尚未對大使館受損一事發表正式評論，BBC也已向該部門尋求回應。",
+          "question": "德國官方對此次大使館受損有何回應？"
+        },
+        {
+          "answer": "烏克蘭第二大城哈爾科夫（Kharkiv）的主要巴士總站也遭到俄軍空襲，造成至少6人死亡、34人受傷。此外，俄軍還聲稱打擊了蘇梅、敖德薩等地的能源與物流設施。",
+          "question": "除了基輔之外，還有哪些烏克蘭城市在此波攻擊中受創？"
+        },
+        {
+          "answer": "基輔及其歐洲盟友認為，在戰線缺乏重大突破的情況下，俄羅斯總統普丁企圖透過摧毀水電等關鍵基礎設施，在寒冷的冬季讓平民陷入斷水斷電，藉此瓦解烏克蘭的抵抗意志。",
+          "question": "俄羅斯近期密集攻擊烏克蘭城市與基礎設施的主要意圖是什麼？"
+        }
+      ],
+      "read_minutes": 2,
+      "slug": "2026-12-03-64634a575d",
+      "source": "BBC World News",
+      "summary": "烏克蘭總統澤倫斯基表示，俄羅斯於週三對基輔發動致命無人機攻擊，造成至少8人死亡、數十人受傷，位於基輔市中心的德國駐基輔大使館亦在攻擊中受損。\n這起事件凸顯俄軍近期針對烏克蘭首都及主要城市的密集空襲已波及外交機構，此前英國大使官邸也於週二遭受波片波及。\n\n• 攻擊造成基輔及周邊地區至少8死、多人受傷\n• 德國大使館所在區域遭到無人機殘骸波及及車輛焚燒\n• 俄軍近期持續強化對烏克蘭關鍵基礎設施的打擊力度",
+      "summary_secondary": "",
+      "title": "German embassy in Kyiv damaged as eight killed in Russian drone attacks, Ukraine says"
+    },
+    {
+      "category": "國際 World",
+      "has_full_text": true,
+      "link": "https://www.bbc.co.uk/news/articles/ck7v2mqd93mgo?at_medium=RSS&at_campaign=rss",
+      "long_form": false,
+      "qa": [
+        {
+          "answer": "警方懷疑這是一起喪葬詐欺案，業者可能為了省下火化或合法安葬的成本，或是為了向家屬收取費用後卻未依約處理，甚至涉及詐領保險金等不法目的。",
+          "question": "為什麼喪葬業者要將遺體囤積或共用棺材埋葬？"
+        },
+        {
+          "answer": "根據警方調查，許多家屬雖然收到了骨灰與火化證書，但這些證書與骨灰實際上是造假的。隨著警方在墓地發現共用棺材的情況，進而循線搜查儲存設施，才讓整起案件曝光。",
+          "question": "家屬是如何發現親人遺體遭到不當處置的？"
+        },
+        {
+          "answer": "南非近年來確實有增加的壽險詐欺趨勢，例如2021年曾發生前警察為了領取保險金而謀殺親友的駭人案件。不過，像這次涉及大量遺體與喪葬業者的詐欺手法相對罕見。",
+          "question": "南非近年來是否經常發生類似的喪葬或保險詐欺案？"
+        }
+      ],
+      "read_minutes": 2,
+      "slug": "2026-12-03-254856ba56",
+      "source": "BBC World News",
+      "summary": "南非警方於11月在開普敦展開調查，在墓地與儲存設施中總計發現122具遺體，懷疑涉及喪葬業者詐欺案。部分遺體被發現共用棺材埋葬，甚至有家屬收到假骨灰與偽造的火化證明，目前已逮捕一人並立案調查。\n• 事件時間：11月為期兩週內\n• 發現地點：開普敦多處墓地及一處儲存設施\n• 案件進度：已發現122具遺體，識別30具，1人被捕並交保候審",
+      "summary_secondary": "",
+      "title": "South Africa police investigate funeral parlour fraud after 122 bodies found in Cape Town"
+    },
+    {
+      "category": "科學 Science",
+      "has_full_text": true,
+      "link": "https://science.nasa.gov/science-research/biological-foundation-model-open-source/",
+      "long_form": false,
+      "qa": [
+        {
+          "answer": "基礎模型是指在大規模無標記數據上進行訓練的機器學習模型，能自主檢視並找出人類可能忽略的數據模式。在 BridgeRNA 中，這項技術讓模型能夠將不同實驗的獨立數據串聯起來，從中提取出更有價值的生物學洞察。",
+          "question": "什麼是基礎模型（Foundation Model）？它在 BridgeRNA 中扮演什麼角色？"
+        },
+        {
+          "answer": "NASA 為了準備未來將人類送往月球與火星的長期任務，必須研究太空環境（如輻射與微重力）對人體的危害。納入太空極端環境的生物數據，能幫助科學家更好地評估並預防肌肉萎縮與骨質流失等太空飛行危害。",
+          "question": "NASA 為什麼要在 BridgeRNA 的訓練數據中納入太空飛行實驗的數據？"
+        },
+        {
+          "answer": "BridgeRNA 目前已完全開源，使用者可以在 Hugging Face 平台上免費下載並使用該模型，完整的程式碼也已發布於 GitHub 上。此外，NASA 還設立了專屬的視覺化入口網站，讓研究人員能夠直接在樣本層級與模型進行互動。",
+          "question": "大眾或外部研究人員該如何取得並使用 BridgeRNA？"
+        }
+      ],
+      "read_minutes": 3,
+      "slug": "2026-12-03-bf2ab80619",
+      "source": "NASA Breaking News",
+      "summary": "美國國家航空暨太空總署（NASA）於近期推出名為 BridgeRNA 的開源機器學習基礎模型，旨在利用生物學數據來推動太空與地球上的醫學研究。該模型已在 Hugging Face 與 GitHub 上公開，能協助研究人員分析太空飛行對太空人的影響、預測癌症患者的存活率及辨識相關基因。\n- BridgeRNA 在測試中展現出高精準度，即使移除了 70% 的數據仍維持近 0.90 的預測相關性。\n- 整合了來自 NASA 及美國國立衛生研究院（NIH）等機構的公開生物數據，支援人類與小鼠樣本的對比研究。\n- 此舉旨在促進精準醫療發展，並協助保護未來登月與火星任務中的太空人健康。",
+      "summary_secondary": "",
+      "title": "NASA Launches Foundation Model to Support Medical Research"
+    },
+    {
+      "category": "科學 Science",
+      "has_full_text": true,
+      "link": "https://science.nasa.gov/image-article/apod-2026-december-2-the-curious-case-of-abell-35/",
+      "long_form": false,
+      "qa": [
+        {
+          "answer": "因為典型行星狀星雲的氣體多半來自恆星自身拋出的外殼，但 Abell 35 的氫氣發光特徵顯示它可能源自周圍的星際物質，且其氧氣與氫氣呈現出截然不同的結構形態，無法用單一標準模型完全解釋。",
+          "question": "為什麼 Abell 35 不能被簡單地歸類為標準的行星狀星雲？"
+        },
+        {
+          "answer": "斯特龍格林球是指一顆發光恆星周圍，被其紫外線游離而發光的氫氣球狀區域。在 Abell 35 的案例中，部分的發光氫氣可能就是被中心白矮星游離的周圍星際氣體，而非全由恆星拋射。",
+          "question": "文中所提到的「斯特龍格林球」（Strömgren sphere）是什麼？"
+        },
+        {
+          "answer": "Abell 35 的中心是一個雙星系統，其中包含一顆白矮星。這個系統在星際氣體與塵埃中移動時產生的動態效應，被認為是形塑周圍氧氣呈現弓形激波結構的重要原因。",
+          "question": "這張影像的中心恆星系統有什麼特殊之處？"
+        }
+      ],
+      "read_minutes": 1,
+      "slug": "2026-12-03-cca5fbe063",
+      "source": "NASA Breaking News",
+      "summary": "APOD 在 2026 年 12 月 2 日介紹了被列入喬治·阿貝爾星雲目錄第 35 號的天體（Abell 35），這是一顆位於中心由白矮星組成的雙星系統，其確切的分類與本質至今仍是天文學界未解的謎題。\n• 核心組件：由中心白矮星雙星系統的紫外線激發周圍氣體發光。\n• 結構疑雲：氧氣呈現類似弓形激波的結構，而氫氣則表現得像星際物質中的斯特龍格林球（Strömgren sphere）。\n• 重要意義：挑戰了傳統對行星狀星雲的定義，有助於深入理解恆星演化與星際介質的交互作用。",
+      "summary_secondary": "",
+      "title": "APOD: 2026 December 2 – The Curious Case of Abell 35"
+    },
+    {
+      "category": "科學 Science",
+      "has_full_text": true,
+      "link": "https://science.nasa.gov/earth/earth-observatory/shades-of-autumn-and-winter-in-japan/",
+      "long_form": false,
+      "qa": [
+        {
+          "answer": "雖然文章未詳細說明2026年確切原因，但近年來全球氣候變遷與秋季氣溫偏高，經常導致日本高山地區初雪時間延遲。例如創下最晚初雪紀錄的2024年，也與當時持續偏暖的天氣型態有關。",
+          "question": "為什麼2026年富士山的初雪會比往年還要晚？"
+        },
+        {
+          "answer": "日本的秋季紅葉通常由北方地區及高海拔山區開始轉紅，隨後逐漸向南、往低海拔地區推進。以文章中提及的南部阿爾卑斯山區為例，色彩通常在11月中旬至下旬達到高峰。",
+          "question": "日本的「紅葉狩」（momijigari）通常是如何進展的？"
+        },
+        {
+          "answer": "Landsat 9衛星上的OLI（Operational Land Imager，陸地成像儀）主要用於捕捉地球表面的高解析度光學影像。科學家藉此監測地表環境變化，包括森林覆蓋、季節性積雪以及土地利用等情形。",
+          "question": "Landsat 9衛星上的OLI儀器是用來做什麼的？"
+        }
+      ],
+      "read_minutes": 2,
+      "slug": "2026-12-03-175ece8ca3",
+      "source": "NASA Breaking News",
+      "summary": "2026年11月下旬，日本阿爾卑斯山區迎來早冬降雪，Landsat 9衛星影像捕捉到秋季紅葉與山區白雪交織的獨特景致。這場由日本海冷空氣帶來的降雪使山區積雪達44公分，同時低海拔地區仍保有賞楓季的繽紛色彩。\n• 拍攝時間：2026年11月23日，由NASA衛星捕捉。\n• 氣候現象：日本南部阿爾卑斯山區降雪，而富士山今年的首雪則比往年晚了約四週。\n• 影響：降雪為北方滑雪場帶來開園準備，展現秋冬景致交替過渡。",
+      "summary_secondary": "",
+      "title": "Shades of Autumn and Winter in Japan"
+    },
+    {
+      "category": "長文 Long Reads",
+      "has_full_text": true,
+      "link": "https://www.quantamagazine.org/with-a-counterexample-mathematicians-show-that-its-an-unfair-world-20261202/",
+      "long_form": true,
+      "qa": [
+        {
+          "answer": "EFX是一種公平分配的標準，指在分配一組不可分割的物品後，即使拿掉其他人獲得的任意單一物品（甚至是對方最不珍視的那一件），接收者依然不會對該分配產生嫉妒。相較於較寬鬆的EF1標準（拿掉最珍視的物品才消除嫉妒），EFX是目前理論上最理想且最嚴格的公平基準。",
+          "question": "什麼是EFX（Envy-Freeness up to any one item），它與傳統的分配方式有什麼不同？"
+        },
+        {
+          "answer": "德國研究團隊將複雜的公平分配問題轉化為電腦科學中的「可滿足性」（satisfiability）邏輯公式，並藉助高效能的求解器進行運算。在經歷了運算效能的優化與極大化嘗試後，電腦最終在3人搭配8個物品的情境中，意外計算出無法達成EFX分配的反例。",
+          "question": "研究團隊是如何突破多年來的僵局並找到反例的？"
+        },
+        {
+          "answer": "反例的出現證明了EFX無法作為一種「絕對普遍」的公平基準，迫使數學家與計算機科學家放棄盲目追求證明其恆真性。學者們現在必須轉向研究更廣泛的替代方案，或尋找在何種限制條件（例如加法估價）下EFX仍然成立，這為該領域注入了全新的研究動力。",
+          "question": "這項反例的發現對未來的公平分配研究有何實質影響？"
+        }
+      ],
+      "read_minutes": 9,
+      "slug": "2026-12-03-1f9d98a39a",
+      "source": "Quanta Magazine",
+      "summary": "本文探討了數學界長期追求的「至多扣除任一項目的嫉妒自由」（EFX）是否能普遍實現的難題。文章從公平分配的歷史淵源談起，指出EFX曾被視為最接近完美的分配標準，吸引無數學者嘗試證明其普適性。然而，德國研究團隊透過可滿足性求解器（satisfiability solver）進行計算，意外發現了無法達成EFX分配的反例，粉碎了該標準具備普遍存在性的幻想。雖然這項發現令人震驚，但它也為公平分配理論開啟了全新篇章，促使學界重新審視現實情境中的公平標準。\n- EFX（Envy-Freeness up to any X item）被認為是兼具理論深度與理想色彩的公平分配標準。\n- 過去學界普遍認為EFX分配總是存在，並累積了許多特殊情況下的正向結果。\n- 德國團隊利用計算機求解器打破迷思，成功建構出不存在EFX分配的反例。\n- 這一發現重新定義了公平分配研究的方向，使學者們開始探索各種替代方案與更廣泛的實務影響。",
+      "summary_secondary": "",
+      "title": "With a Counterexample, Mathematicians Show That It’s an Unfair World"
+    },
+    {
+      "category": "長文 Long Reads",
+      "has_full_text": true,
+      "link": "https://www.quantamagazine.org/does-behavior-emerge-from-beyond-the-physical-world-20261130/",
+      "long_form": true,
+      "qa": [
+        {
+          "answer": "xenobots 是 Levin 的團隊利用青蛙胚胎細胞在培養皿中組合成的小型生物構造。它們不僅能利用表面纖毛游泳、對聲音做出反應，還能展現出學習能力，甚至透過收集周圍的細胞來創造出新的複製品。",
+          "question": "Michael Levin 在實驗中創造的 xenobots 是什麼？它們有哪些令人驚訝的行為？"
+        },
+        {
+          "answer": "主流科學家如物理學家 Sara Walker 認為，生物體展現的奇特行為可以透過基因返祖（atavism）或極度複雜的細胞與環境互動來解釋，而演算法的行為則是其確定性編程的結果。他們認為沒有必要引入一個非物質的柏拉圖空間來解釋這些現象。",
+          "question": "為什麼主流科學家對 Levin 的「柏拉圖空間」假說持保留態度？"
+        },
+        {
+          "answer": "這場爭論反映了當代科學在面對生命體如何集體構建目標、細胞如何展現智能等複雜現象時，現有知識仍然存在巨大空白。Levin 的假說雖然極具爭議，但也凸顯了他試圖突破現狀、尋求更強大預測能力的企圖心。",
+          "question": "這篇文章的核心爭論反映了當代科學面臨的什麼挑戰？"
+        }
+      ],
+      "read_minutes": 12,
+      "slug": "2026-12-03-adacf68a83",
+      "source": "Quanta Magazine",
+      "summary": "合成生物學家 Michael Levin 提出大膽假設，認為生物與人工智慧中展現的心智、目標導向與形態等行為模式，並非僅源自物理世界的演化或工程，而是從柏拉圖式的非物質空間「滲入」實體中。\n他在實驗中創造出能展現意料外學習與自我複製能力的 xenobots（異形機器），以及能在排序演算法中表現出「延遲滿足」的現象，並以此挑戰傳統生物學和計算科學的解釋力。\n儘管多數主流科學家對此抱持懷疑，認為這仍可透過細胞複雜度、基因返祖或確定性演算法來解釋，但 Levin 的大膽假說凸顯了當前科學對生命與智能本質的認知極限，並激發了學界對複雜系統的新思考。",
+      "summary_secondary": "",
+      "title": "Does Behavior Emerge From Beyond the Physical World?"
+    },
+    {
+      "category": "長文 Long Reads",
+      "has_full_text": true,
+      "link": "https://www.quantamagazine.org/novel-experiments-expand-the-hunt-for-ultralight-dark-matter-20261125/",
+      "long_form": true,
+      "qa": [
+        {
+          "answer": "強 CP 問題是指強核力理論預測中子內部的夸克電極電荷應該有輕微偏移，但精密測量卻發現它們幾乎完美對齊。假想的軸子場被認為能夠拉動中子的內部電荷，使其達到觀察到的對齊狀態，因而能解決這個物理學難題。",
+          "question": "什麼是強 CP 問題？為什麼軸子被提出來解決它？"
+        },
+        {
+          "answer": "傳統原子時鐘測量推動電子到更高能階所需的頻率，而核時鐘則精確鎖定激發原子核本身所需的頻率。由於釷-229等同位素的兩個核能階幾乎完全相同，使其極易受到暗物質波等外部干擾的影響，因此可以用來為暗物質對強作用力的影響設定新的限制。",
+          "question": "核時鐘（Nuclear Clock）是如何運作並幫助尋找暗物質的？"
+        },
+        {
+          "answer": "如果各種極輕暗物質的探測實驗最終都一無所獲，物理學家可能需要轉向調查其他可能性。其中一個備受關注的替代方案是原始黑洞（primordial black holes），即宇宙大爆炸後立即形成的無數黑洞，這項由史蒂芬·霍金在 1970 年代探討的理論近年來獲得了新的關注。",
+          "question": "除了極輕暗物質，如果這些新實驗全都沒有發現結果，物理學家還有什麼替代假說？"
+        }
+      ],
+      "read_minutes": 9,
+      "slug": "2026-12-03-05b1b424b0",
+      "source": "Quanta Magazine",
+      "summary": "這篇文章探討了科學界在長期未能檢測到傳統重暗物質候選者（如 WIMP）之後，正將研究重心轉向尋找極輕暗物質（ultralight dark matter）。\n文章的核心推理在於，若暗物質是由極其輕盈、表現得像巨型波浪的粒子（例如軸子或軸子樣粒子）所組成，它們可能會透過與磁場或普通物質的微弱相互作用留下蛛絲馬跡。\n科學家們正透過各種創新實驗來捕捉這些微弱訊號，包括改良式鹵衰鏡、利用地球磁場、開發新型核時鐘、原子干涉儀以及懸浮磁鐵等。\n文章最後總結，雖然這些探索既漫長又充滿挑戰，且許多實驗目前仍無明確結果，但若能成功偵測到暗物質波的起伏，將有助於開啟物理學的新領域，否則科學家們未來可能需要轉向探討原始黑洞等其他假設。",
+      "summary_secondary": "",
+      "title": "Novel Experiments Expand the Hunt for ‘Ultralight’ Dark Matter"
+    },
+    {
+      "category": "長文 Long Reads",
+      "has_full_text": true,
+      "link": "https://aeon.co/essays/programming-existed-before-code-it-will-survive-ai-too",
+      "long_form": true,
+      "qa": [
+        {
+          "answer": "早期的電腦編程需要透過物理方式調整電線或切換開關，例如 ENIAC 與愛塔爾 8800；隨後演變成使用打孔卡片和紙帶，再進入使用 Python、JavaScript 等人類可讀的高階程式語言時代，而現在則邁向透過 AI 進行自然語言指令的全新階段。",
+          "question": "作者提到歷史上有哪些主要的編程方式轉變？"
+        },
+        {
+          "answer": "這是指在 AI 協助下，人類不再需要親自編寫每一行程式碼或介入繁瑣的開發過程，而是轉為像藝術贊助人一樣，透過自然語言描述需求、支付資源並審查最終成果，將工作重心從「過程」轉移到「結果」。",
+          "question": "文中提及的「委託人（patron）」模式是指什麼？"
+        },
+        {
+          "answer": "作者藉由猶太教關於摩西與拉比艾基瓦的傳說說明，即使技術形式不斷翻新，只要能意識到它與過去的歷史傳統一脈相承，就能在劇烈變動的時代中找到延續性，理解這一切都是人類將意念傳達給機器的長期演進過程。",
+          "question": "為什麼作者認為編程的歷史可以與傳統或文化相連結？"
+        }
+      ],
+      "read_minutes": 16,
+      "slug": "2026-12-03-8df4568b11",
+      "source": "Aeon",
+      "summary": "這篇文章探討了人工智慧如何顛覆傳統的電腦編程，並將其置於計算歷史的長河中進行省思。\n作者指出，從早期的實體配線、打孔卡片到高階語言，編程本質上就是將人類意念轉化為機器指令的抽象化過程，而 AI 代理的出現只是將這個過程推向了自然語言對話與「委託人（patron）」式的結果導向。儘管寫程式的形式不斷演變且短暫如肥皂泡，編程的核心精神與人類對創造力的追求將會永存。\n- 計算歷史顯示，編程從未停滯不前，從硬體配置、記憶體管理到高階語言的轉變，本質都是為了拉遠人類與底層金屬的距離。\n- AI 時代讓非專業人士（如小孩）也能透過自然語言構建軟體，使編程走向民主化與對話化。\n- 未來的編程可能分為「手工藝派」的精雕細琢與「委託人」式的結果審查，而專業專家的界線也將隨之重新定義。",
+      "summary_secondary": "",
+      "title": "What was coding?"
+    },
+    {
+      "category": "長文 Long Reads",
+      "has_full_text": true,
+      "link": "https://aeon.co/videos/staying-gold-is-a-blessing-and-a-burden-for-a-local-celebrity-in-india",
+      "long_form": true,
+      "qa": [
+        {
+          "answer": "在多數居民經濟條件相對 modest 的比哈爾邦，這種極度的奢華裝扮體現了他對財富與成功的極致追求，同時也讓他成為深受歡迎的當地名人。",
+          "question": "普雷姆・辛格（Prem Singh）為何會選擇以全身金飾的形象示人？"
+        },
+        {
+          "answer": "該片透過辛格的生活，探討了名人光環背後的沉重代價與真實困境，並對現代社會中的階級、社會地位以及奇觀文化進行了深刻而帶有黑色幽默的反思。",
+          "question": "導演里希・昌納的紀錄片《Gold Man》主要傳達了什麼核心意涵？"
+        },
+        {
+          "answer": "辛格必須隨時承受超過五公斤重金飾的物理負擔，並且在酷熱的天氣中應付源源不絕的合影要求，這使得維持名氣成了一份全職且充滿犧牲的艱辛工作。",
+          "question": "日常生活中維持「黃金先生」的形象需要面對哪些具體挑戰？"
+        }
+      ],
+      "read_minutes": 1,
+      "slug": "2026-12-03-5bfa42b4c3",
+      "source": "Aeon",
+      "summary": "本文探討了印度比哈爾邦的「黃金先生」普雷姆・辛格（Prem Singh）的獨特現象，他全身穿戴金飾並騎乘鍍金摩托車，成為當地追求富裕與地位的象徵。\n導演里希・昌納（Rishi Chandna）透過紀錄片揭開這個耀眼形象背後的真實面貌，展現維持名氣所需的巨大體力負荷與生活犧牲。\n儘管面臨酷熱與五公斤重金飾的沉重負擔，辛格仍認為這種崇拜帶來的社會地位與關注值得付出代價，是一部深刻反思社會地位與名氣表演的娛樂之作。",
+      "summary_secondary": "",
+      "title": "Gold man"
+    },
+    {
+      "category": "長文 Long Reads",
+      "has_full_text": true,
+      "link": "https://aeon.co/videos/in-slo-mo-grasshopper-leaps-are-a-thing-of-rare-biological-beauty",
+      "long_form": true,
+      "qa": [
+        {
+          "answer": "雖然文章未詳述微觀物理機制，但這類昆蟲通常透過肌肉的高度收縮與體內特殊彈性結構（如關節處的蛋白質彈簧）瞬間釋放能量，達成極高加速度的彈跳。",
+          "question": "影片中拍攝的直翅目昆蟲與跳甲蟲是如何利用後腿進行跳躍的？"
+        },
+        {
+          "answer": "面對捕食者時，極速的彈跳能讓昆蟲在毫秒之內脫離危險區域，這種瞬間爆發力是彌補小型生物在視覺反應時間或絕對速度上劣勢的關鍵生存策略。",
+          "question": "為什麼昆蟲需要演化出如此快速的跳躍防禦機制？"
+        },
+        {
+          "answer": "Smith旨在透過高速攝影技術，將肉眼難以察覺的自然界微觀動態呈現在大眾眼前，進一步研究昆蟲的生物力學與演化行為。",
+          "question": "Adrian Smith進行這項研究的主要目的是什麼？"
+        }
+      ],
+      "read_minutes": 1,
+      "slug": "2026-12-03-8914e4a985",
+      "source": "Aeon",
+      "summary": "本文介紹了生物學家Adrian Smith透過高速攝影機，深入捕捉直翅目昆蟲（如蟋蟀、蝗蟲）及跳甲蟲驚人跳躍能力的影片。文章指出，這些昆蟲精湛的彈跳不僅是日常移動的重要方式，更是面對掠食者時極其迅速的防禦機制。透過慢動作鏡頭，作者展現了這些生物力學奇觀背後的美感與演化適應性。",
+      "summary_secondary": "",
+      "title": "Cricket, grasshopper and beetle jumps"
+    }
+  ]
+}
