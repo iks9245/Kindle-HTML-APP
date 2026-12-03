@@ -3,28 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>每日 AI 文摘 2026-12-03</title>
+<title>每日 AI 文摘 2026-12-04</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="f-sans z-medium">
 <div class="page">
 <p class="prefs"><a href="index-sans-s.html">小</a><span class="pref-on">中</span><a href="index-sans-l.html">大</a><a class="pref-family" href="index.html">切換為襯線</a></p>
 
-<h1>每日 AI 文摘 2026-12-03</h1>
+<h1>每日 AI 文摘 2026-12-04</h1>
 <p class="meta">
-2026-12-03
+2026-12-04
 
  ｜ <a href="archive/index-sans.html">存檔列表</a>
  ｜ <a href="deepread-sans.html">每日深讀</a>
  ｜ <a href="weekly-sans.html">本週主題</a>
  ｜ <a href="quiz-sans.html">昨日小考</a>
+ ｜ <a href="vocab-sans.html">昨日詞彙</a>
 
 </p>
 
 
 <div class="brief">
 <p class="brief-label">主編導讀</p>
-<p>今日的科技與學術焦點圍繞在人工智慧的急速擴張與社會反思，從開源引擎導入AI規範、軟體工程本質的轉變，到學者對LLM倫理與心智起源的大膽辯論，突顯人類在技術浪費與控制權上的集體焦慮。同時，地緣政治風險持續升溫，美國警告烏俄衝突擴散隱憂與基輔遭受致命空襲，搭配NASA以開源基礎模型推進太空醫學及天文與數學領域的重大突破，交織出兼具危機警惕與科學前沿探索的一日動態。</p>
+<p>今日科技圈最明顯的主線是加密安全：NSA 與八家科技公司聯合警告 AI 可能對現行加密構成威脅，呼籲加速升級抗量子密碼，Tailscale 隨即在 v1.106 加入 ML-KEM-768 混合握手、NixOS 26.11 也如期送修，歐洲 OpenEuroLLM 則以完全開源的 Prelude 9B 搶建自主 AI 基礎設施，呼應對美國 AI 依賴的疑慮。同一股對中管制的緊張也延燒到晶片外交，Nvidia 執行長黃仁勳在參議院聽證會上承認先進晶片遭走私，而胡塞組織對沙烏地的飛彈攻擊（含敘利亞海軍司令喪生）則顯示中東安全情勢持續惡化。太空與環境方面，NASA 從 Artemis II 隔熱盾數據到 Landsat 水資源工具與混合動力引擎 HyTEC 第一階段告捷，都指向把尖端科技落到實務；文化面則有水泥小鎮紀錄片與女性領導力論述，提醒我們歷史記憶與治理形式同樣值得重新檢視。</p>
 </div>
 
 
@@ -34,461 +35,342 @@
 <h2>科技 Tech</h2>
 
 <article>
-  <h3>GameMaker adopts Godot's AI policy, hoping to establish consistency</h3>
-  <p class="summary">GameMaker 宣佈正式採納 Godot 引擎的生成式 AI 貢獻政策，旨在應對開源與社群貢獻中 AI 工具的普及，同時確保引擎核心程式碼的穩定性與可維護性。
-• 強調人類開發者的核心地位，規定所有架構設計與審查必須由人類主導。
-• 設立明確規範，限制 AI 生成大量程式碼（超過 15 行需嚴格評估），並禁止 AI 自動提交 PR 或生成用戶端媒體。
-• 希望透過與業界標準保持一致，減少混亂並保障程式碼品質。</p>
+  <h3>Post-quantum key exchange in Tailscale v1.106</h3>
+  <p class="summary">Tailscale 在 2026 年 12 月當週發布 v1.106 客戶端，在 NSA 同月 2 日呼籲國家安全系統加速轉向後量子密碼（PQC）之際，為使用者流量加入混合式握手保護。兩台皆升級到 v1.106 以上的裝置建立隧道時，會在標準 WireGuard 握手之外，額外加入短暫的 ML-KEM-768 金鑰交換，即使日後量子電腦破解 WireGuard，過去錄下的流量仍受保護。
+- 任一方未升級則退回標準 WireGuard 握手，攻擊者必須同時破解 WireGuard 與 ML-KEM-768 才能還原金鑰
+- 該協議變更經密碼學家 Deirdre Connolly 審閱，是 Tailscale PQC 轉型的第一步，預計明年持續推進
+- 應對「先蒐集、日後解密」（harvest now, decrypt later）攻擊，與主流瀏覽器在 TLS 上的混合式 PQC 策略相似</p>
   
   
   <div class="qa">
   
   <details>
-    <summary>為什麼 GameMaker 要選擇採納 Godot 的 AI 政策？</summary>
-    <p>GameMaker 認為 Godot 開源社群在平衡 AI 輔助與人類當責方面建立了一個務實且標準化的作法。採納這套政策不僅能維護引擎核心的品質，還能促進遊戲開發產業在 AI 浪潮下的標準一致性。</p>
+    <summary>為什麼現在要擔心「先蒐集、日後解密」的攻擊？</summary>
+    <p>攻擊者可以先把加密流量錄下來存好，等到未來量子電腦成熟、能破解現行密碼系統時再解密。因此就算現在的 WireGuard 還安全，也必須提前部署後量子保護來守住過去的流量。</p>
   </details>
   
   <details>
-    <summary>新政策對貢獻者使用 AI 生成程式碼有什麼具體限制？</summary>
-    <p>政策規定貢獻者不得使用 AI 生成「實質性」的大量程式碼，以確保開發者完全理解並能對提交的內容負責。一般而言，15 行以下的變更會被視為瑣碎修改，但超過此標準的程式碼將會受到個別評估。</p>
+    <summary>所謂「混合式握手」具體是怎麼運作的？</summary>
+    <p>在原有 WireGuard 的金鑰交換之外，額外加入一次短暫的 ML-KEM-768 金鑰交換，兩者產生的金鑰結合使用。只要其中一套密碼系統尚未被破解，最終的加密金鑰就仍然安全。</p>
   </details>
   
   <details>
-    <summary>除了程式碼之外，這項 AI 政策還對哪些內容做出限制？</summary>
-    <p>該政策同時禁止使用 AI 生成人類對話中的文字（要求真人溝通）、禁止讓 AI 代理代為提交 Pull Request，以及禁止使用生成式 AI 來製作文件、圖片或音訊等用戶端媒體。</p>
+    <summary>如果其中一台裝置還沒升級到 v1.106 會怎樣？</summary>
+    <p>連線會自動退回標準的 WireGuard 握手，也就是沒有後量子保護。Tailscale 採用漸進式部署，等雙方都升級後才啟用混合式握手。</p>
   </details>
   
   </div>
   
-  <p class="source">Hacker News ｜ <a href="article/2026-12-03-5124a3a671-sans.html">全文（約 4 分鐘）</a> ｜ <a href="https://gamemaker.io/en/blog/gamemaker-ai-contributions">原文網頁</a></p>
+  <p class="source">Hacker News ｜ <a href="article/2026-12-04-7a1fb5cf26-sans.html">全文（約 1 分鐘）</a> ｜ <a href="https://tailscale.com/blog/pqc-key-exchange">原文網頁</a></p>
 </article>
 
 <article>
-  <h3>Objections to "AI"</h3>
-  <p class="summary">前Mastodon負責人兼軟體工程師發表了一份個人宣言，詳細列出他對大型語言模型（LLM，即俗稱的「AI」）的各項反對意見。
-文章指出，AI技術在倫理、個人及社會層面帶來了嚴重負面影響。
-* 倫理上涉及版權剝削、巨量能源浪費與權力集中化。
-* 個人層面上助長孤立、剝奪創作過程中的學習價值。
-* 社會層面上則導致文化同質化並危害未來世代的批判性思考能力。</p>
+  <h3>Prelude 9B open European model</h3>
+  <p class="summary">OpenEuroLLM 聯盟於 2025 年底發布首個官方開源模型 Prelude 9B——一個 9B 參數、僅支援文字的稠密基礎模型，這對歐洲建立自主的 AI 基礎設施具有重要意義。
+• 全面開源：包含基礎模型、多個 checkpoint、訓練資料、訓練程式碼與評測結果，全部採用 Apache 2.0 授權。
+• 架構與訓練：沿用 Qwen 3 架構，在歐洲超級電腦 Leonardo（CINECA）上以 1,024 顆 GPU、約 10 兆 tokens 訓練完成，並自行開發針對歐洲語言的 256k tokenizer。
+• 訓練資料涵蓋 35 種語言（80% 為英語、數學與程式碼，其餘 20% 分散於其他語言），在多語基準測試中表現位居開源模型前列。
+• 注意：此為基礎模型，尚未經過指令微調與安全過濾，不應直接作為聊天機器人部署。</p>
   
   
   <div class="qa">
   
   <details>
-    <summary>作者反對「AI」的核心技術目標是什麼？</summary>
-    <p>作者在文中明確指出，他所針對的核心技術其實是大型語言模型（Large Language Models, LLMs），並認為「AI」只是科技公司用來過度包裝和行銷產品的詞彙。</p>
+    <summary>OpenEuroLLM 是什麼組織？為什麼要開發歐洲自己的語言模型？</summary>
+    <p>OpenEuroLLM 是一個由歐盟數位歐洲計畫（Digital Europe Programme）共同資助的歐洲開源大型語言模型聯盟。開發歐洲自主的語言模型是為了減少對美國和中國科技公司的依賴，確保歐洲在 AI 時代擁有技術主權，並更好地服務歐洲的多語言環境。</p>
   </details>
   
   <details>
-    <summary>為什麼作者認為LLMs的訓練過程涉及倫理問題？</summary>
-    <p>作者認為LLMs是在未經同意的情況下，大規模「採礦」並使用創作者的心血結晶來進行訓練，其目的是為了取代人類勞動，這導致許多創作者因為擔憂而減少公開分享作品或設立付費牆。</p>
+    <summary>Prelude 9B 的「基礎模型」與「指令微調模型」有什麼差別？</summary>
+    <p>基礎模型（base model）只學習預測下一個 token，沒有對話能力、不會拒絕不當請求，也不會遵循人類指令。指令微調模型（instruct model）則是在基礎模型上進一步訓練，使其能理解並回應用戶的指令，適合直接作為聊天機器人使用。Prelude 目前只釋出基礎模型，指令微調版本將在數週內發布。</p>
   </details>
   
   <details>
-    <summary>作者對LLMs產生的內容（如圖像或影片）有什麼看法？</summary>
-    <p>作者將LLMs產生的內容比喻為「畫在紙板上的牛排」，認為它們是缺乏意圖的隨機模仿，無法反映真實世界。這些數位污染不僅會傳遞錯誤常識（如錯誤的動物解剖結構），還會與真實資訊競爭，使人們更難找到真正的知識。</p>
+    <summary>Prelude 為什麼採用 Qwen 3 架構？這代表什麼意義？</summary>
+    <p>Prelude 沿用 Qwen 3 的架構（36 層、稠密解碼器、RoPE、WSD 訓練等），代表開發團隊選擇了一個已被驗證有效且高效的設計，而非從零開始。這讓團隊能將更多精力放在歐洲特有的資料收集、tokenizer 開發和超級電腦訓練等差異化優勢上。</p>
   </details>
   
   </div>
   
-  <p class="source">Hacker News ｜ <a href="article/2026-12-03-13a779a921-sans.html">全文（約 6 分鐘）</a> ｜ <a href="https://eugenrochko.com/robots">原文網頁</a></p>
+  <p class="source">Hacker News ｜ <a href="article/2026-12-04-27013ee30f-sans.html">全文（約 2 分鐘）</a> ｜ <a href="https://openeurollm.eu/blog/prelude-announcement">原文網頁</a></p>
 </article>
 
 <article>
-  <h3>NSA Advises Immediate Transition to Post-Quantum Cryptography</h3>
-  <p class="summary">美國國家安全局（NSA）近期發布安全公告，強烈建議全國各機關與關鍵基礎設施立即轉向後量子密碼學（Post-Quantum Cryptography），以防範未來強大量子電腦對現行加密系統造成的生存威脅。
-• 確保國家安全與機敏資料不被未來科技破解
-• 呼籲相關單位及早部署抗量子密碼標準</p>
+  <h3>NixOS 26.11</h3>
+  <p class="summary">NixOS 發布團隊 Scrumplex 與 yayayayaka 於 2025 年 11 月正式發表 NixOS 26.11「Zokor」，這是由 3348 位貢獻者完成、共 73910 次提交的 Linux 發行版，該版本將提供錯誤修正與安全性更新至 2027-06-30，而舊版 26.05「Yarara」已正式棄用，將於 2026-12-31 後停止安全性更新。
+- Nixpkgs 新增 8486 個套件、更新 23965 個既有套件，並移除 3098 個過時套件
+- 新增 135 個模組與 2276 個配置選項；GNOME 更新至 51 版，GCC 更新至 16 版，LLVM 維持 21 版
+- 下一版本為 NixOS 27.05「Axolotl」</p>
   
   
   <div class="qa">
   
   <details>
-    <summary>為什麼現行的加密方式會受到量子電腦的威脅？</summary>
-    <p>現行的公開金鑰密碼學（如 RSA 和 ECC）依賴於傳統電腦難以在短時間內解決的數學難題，例如大質數分解。然而，理論上具備足夠量子位元與糾錯能力的量子電腦，能透過秀爾演算法（Shor's algorithm）快速破解這些難題，使現有加密形同虛設。</p>
+    <summary>為什麼 NixOS 使用日期作為版本號，而且維護期只有七個月？</summary>
+    <p>NixOS 採用日期命名（如 26.11 代表 2026 年 11 月），每個版本僅維護約七個月，讓開發團隊能集中資源在最新版本上，並促使使用者定期升級以取得最新的套件與安全更新。</p>
   </details>
   
   <details>
-    <summary>什麼是後量子密碼學（Post-Quantum Cryptography）？</summary>
-    <p>後量子密碼學是指設計能夠抵抗量子電腦攻擊的加密演算法。這些演算法通常基於格基密碼學（Lattice-based cryptography）等數學難題，即使面對量子運算也能保持高度安全性。</p>
+    <summary>NixOS 與其他 Linux 發行版最大的不同是什麼？</summary>
+    <p>NixOS 的核心特色是「宣告式組態管理」，使用者以設定檔描述整個系統狀態，並透過可組合的設定模組與整合測試來管理複雜的分散式系統。此外，其底層的 Nix 套件管理器與 Nixpkgs 也可在其他 Linux 系統和 macOS 上使用。</p>
   </details>
   
   <details>
-    <summary>一般企業或個人是否也需要立即跟進這項轉型？</summary>
-    <p>雖然 NSA 的公告主要針對國家安全系統與關鍵基礎設施，但處理高度機敏資料的私人企業、金融機構及科技公司也應密切關注並逐步規劃升級。提早佈署能避免未來遭受「先竊取、後解密」的資安攻擊風險。</p>
+    <summary>GNOME 51 和 GCC 16 的更新對使用者有什麼實際影響？</summary>
+    <p>GNOME 51 改進了圖形技術與效能，對桌面使用者的視覺體驗與流暢度有直接改善。GCC 16 則為 C 語言編譯器的主要版本更新，對開發者而言代表更佳的標準支援與最佳化能力。</p>
   </details>
   
   </div>
   
-  <p class="source">Hacker News ｜ <a href="article/2026-12-03-5729b9b41e-sans.html">全文（約 1 分鐘）</a> ｜ <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">原文網頁</a></p>
+  <p class="source">Hacker News ｜ <a href="article/2026-12-04-4ec7c84b0f-sans.html">全文（約 2 分鐘）</a> ｜ <a href="https://nixos.org/blog/announcements/2026/nixos-2611/">原文網頁</a></p>
 </article>
 
 
 <h2>國際 World</h2>
 
 <article>
-  <h3>Rubio warns Ukraine war risks spreading into other countries</h3>
-  <p class="summary">美國國務卿馬可·魯比歐（Marco Rubio）於布魯塞爾舉行的北約外長會議前警告，由於無人機與攻擊行動波及非直接參戰國，俄烏戰爭正面臨向外擴散的嚴重風險。
-這項警告凸顯了近期俄羅斯飛彈落入波蘭領土以及烏克蘭無人機在遠海交戰等事件，正使區域衝突升級為更廣泛戰爭的隱憂加劇。
-- 魯比歐指出衝突「惡化擴散」的風險難以想像
-- 波蘭等國因飛彈越境呼籲北約採取防禦行動</p>
+  <h3>Jensen Huang says AI chips were smuggled into China in bruising Senate hearing</h3>
+  <p class="summary">Nvidia執行長黃仁勳於2026年在美國參議院銀行委員會一場長達三小時、兩黨齊聲炮轟的聽證會上作證，承認他相信Nvidia先進AI晶片確有被走私進入中國，但強調洩漏並非來自Nvidia直接出貨，而是發生在供應鏈中下游。
+- 聽證會同時聚焦他與中國籍女子Alice Huang的婚外情，以及她所關聯的Megaspeed公司（Nvidia在東南亞最大買家）涉嫌協助將晶片轉運至中國，美國自2024年起已對此展開調查。
+- 黃仁勳承認「電腦確實夾帶我們的晶片被走私」，並表示「我本該更加謹慎」；參議院委員會隨後表決將傳喚Nvidia董事會以查核其證詞。</p>
   
   
   <div class="qa">
   
   <details>
-    <summary>為什麼馬可·魯比歐會特別警告俄烏戰爭有向外擴散的風險？</summary>
-    <p>因為近期頻繁發生無人機與飛彈越境波及鄰國的事件，例如俄羅斯飛彈落入波蘭領土，以及烏克蘭無人機在利比亞海岸與芬蘭灣攻擊俄國油輪，這些都增加了非交戰國被捲入的危機。</p>
+    <summary>Megaspeed是什麼樣的公司，為什麼會成為爭議焦點？</summary>
+    <p>Megaspeed是Nvidia在東南亞最大的晶片買家，並在馬來西亞經營資料中心，美國當局自2024年起就懷疑它協助將先進晶片轉運至中國而展開調查。Nvidia在2025年6月因一次實地查訪中對方不願讓其查看部分箱子，而將Megaspeed列入「禁止出貨名單」。</p>
   </details>
   
   <details>
-    <summary>對於波蘭要求北約協助在烏克蘭領空擊落朝向北約領土飛來的俄羅斯飛彈，各國反應如何？</summary>
-    <p>美國國務卿魯比歐支持這項提議，認為遭到攻擊的國家有權利將其擊落；立陶宛也表態支持，但德國等其他北約盟國則呼籲應採取謹慎態度，避免衝突進一步升級。</p>
+    <summary>Alice Huang是誰，她與黃仁勳及這起事件有何關聯？</summary>
+    <p>Alice Huang是一名比黃仁勳年輕20歲的中國籍女商人，與黃仁勳有婚外情關係，且美國官員指控她與中國情報機構有關聯。她的公司Megaspeed涉嫌轉運Nvidia晶片至中國，因此成為聽證會上反覆質詢的重點。</p>
   </details>
   
   <details>
-    <summary>文章提及川普陣營對普丁與烏克蘭局勢抱持什麼樣的態度？</summary>
-    <p>川普的女婿傑瑞德·庫許納（Jared Kushner）稱普丁為展現「克制」的政治「大師」，並將戰爭歸咎於多年來許多領導人的錯誤決策，而川普本人也曾稱普丁為「朋友」，顯示美國新政府對俄羅斯的態度似乎較北約盟國更為包容。</p>
+    <summary>這場聽證會對Nvidia及美國AI晶片出口管制政策可能帶來什麼後續影響？</summary>
+    <p>參議院兩黨罕見地一致批評黃仁勳危害國家安全，委員會並表決將傳喚Nvidia董事會以查核證詞，顯示政治壓力正升高。這可能促使美國政府加強對AI晶片出口與供應鏈的管制與稽核，也使Nvidia面臨更嚴格的監管審視。</p>
   </details>
   
   </div>
   
-  <p class="source">BBC World News ｜ <a href="article/2026-12-03-c62347ff0e-sans.html">全文（約 3 分鐘）</a> ｜ <a href="https://www.bbc.co.uk/news/articles/cqe85n2mmkg3o?at_medium=RSS&at_campaign=rss">原文網頁</a></p>
+  <p class="source">BBC World News ｜ <a href="article/2026-12-04-91357d3317-sans.html">全文（約 4 分鐘）</a> ｜ <a href="https://www.bbc.co.uk/news/articles/cmrrgn7k29wdo?at_medium=RSS&at_campaign=rss">原文網頁</a></p>
 </article>
 
 <article>
-  <h3>German embassy in Kyiv damaged as eight killed in Russian drone attacks, Ukraine says</h3>
-  <p class="summary">烏克蘭總統澤倫斯基表示，俄羅斯於週三對基輔發動致命無人機攻擊，造成至少8人死亡、數十人受傷，位於基輔市中心的德國駐基輔大使館亦在攻擊中受損。
-這起事件凸顯俄軍近期針對烏克蘭首都及主要城市的密集空襲已波及外交機構，此前英國大使官邸也於週二遭受波片波及。
+  <h3>Tech companies issue urgent call for advanced security over AI threat</h3>
+  <p class="summary">OpenAI、Anthropic、Microsoft、Google 等八家大型科技公司聯合發布聲明，呼籲各組織「盡快」升級加密系統，因美國國家安全局（NSA）警告：領先 AI 公司近期有未公開的發現，可能對保護敏感資訊的加密構成「重大威脅」。Anthropic 表示其最新 AI 模型已在先進加密技術中發現潛在漏洞，但目前尚不構成實務威脅。
 
-• 攻擊造成基輔及周邊地區至少8死、多人受傷
-• 德國大使館所在區域遭到無人機殘骸波及及車輛焚燒
-• 俄軍近期持續強化對烏克蘭關鍵基礎設施的打擊力度</p>
+- NSA 強調目前並非「立即且廣泛的威脅」，並持續建議組織改用抗量子加密（post-quantum cryptography）。
+- 英國政府與前 NCSC 首長呼籲保持鎮定，指出現有指引已要求 2031 年前完成最緊急的加密升級。</p>
   
   
   <div class="qa">
   
   <details>
-    <summary>德國官方對此次大使館受損有何回應？</summary>
-    <p>根據報導，德國外交部尚未對大使館受損一事發表正式評論，BBC也已向該部門尋求回應。</p>
+    <summary>為什麼 AI 的進展會對現有加密系統構成威脅？</summary>
+    <p>長久以來已知未來的量子電腦可能破解目前保護敏感資料的加密系統，但外界擔心 AI 的進展可能加速發現現有加密的弱點，讓威脅提早到來。最新的 AI 模型已能加速傳統電腦破解加密的能力，使原本預期的「Q-Day」（量子電腦問世之日）可能提前。</p>
   </details>
   
   <details>
-    <summary>除了基輔之外，還有哪些烏克蘭城市在此波攻擊中受創？</summary>
-    <p>烏克蘭第二大城哈爾科夫（Kharkiv）的主要巴士總站也遭到俄軍空襲，造成至少6人死亡、34人受傷。此外，俄軍還聲稱打擊了蘇梅、敖德薩等地的能源與物流設施。</p>
+    <summary>既然有 AI 威脅，為什麼有些專家呼籲大家不必驚慌？</summary>
+    <p>NSA 表示這些發現並非「立即且廣泛的威脅」，Anthropic 也說現有漏洞對「今日的安全系統」尚無實務威脅。前 NCSC 首長 Ciaran Martin 批評過度渲染的言論，指出 NCSC 現有指引已給予組織到 2031 年完成最緊急加密升級的時間，按時程執行即可大幅提高防護機率。</p>
   </details>
   
   <details>
-    <summary>俄羅斯近期密集攻擊烏克蘭城市與基礎設施的主要意圖是什麼？</summary>
-    <p>基輔及其歐洲盟友認為，在戰線缺乏重大突破的情況下，俄羅斯總統普丁企圖透過摧毀水電等關鍵基礎設施，在寒冷的冬季讓平民陷入斷水斷電，藉此瓦解烏克蘭的抵抗意志。</p>
+    <summary>「後量子密碼學」是什麼，為什麼各國現在就開始推動？</summary>
+    <p>後量子密碼學（post-quantum cryptography）是專為抵禦量子電腦攻擊而設計的新加密方法。NSA 認為拖延升級會暴露敏感資訊、增加成本並影響關鍵系統，因此建議組織在數年內逐步遷移；英國 NCSC 也強調擁有高價值資料、運行關鍵系統的組織必須儘早轉換。</p>
   </details>
   
   </div>
   
-  <p class="source">BBC World News ｜ <a href="article/2026-12-03-64634a575d-sans.html">全文（約 2 分鐘）</a> ｜ <a href="https://www.bbc.co.uk/news/articles/cx7v2m90p87qo?at_medium=RSS&at_campaign=rss">原文網頁</a></p>
+  <p class="source">BBC World News ｜ <a href="article/2026-12-04-e79e1d658c-sans.html">全文（約 4 分鐘）</a> ｜ <a href="https://www.bbc.co.uk/news/articles/cm9w9xrkqk5no?at_medium=RSS&at_campaign=rss">原文網頁</a></p>
 </article>
 
 <article>
-  <h3>South Africa police investigate funeral parlour fraud after 122 bodies found in Cape Town</h3>
-  <p class="summary">南非警方於11月在開普敦展開調查，在墓地與儲存設施中總計發現122具遺體，懷疑涉及喪葬業者詐欺案。部分遺體被發現共用棺材埋葬，甚至有家屬收到假骨灰與偽造的火化證明，目前已逮捕一人並立案調查。
-• 事件時間：11月為期兩週內
-• 發現地點：開普敦多處墓地及一處儲存設施
-• 案件進度：已發現122具遺體，識別30具，1人被捕並交保候審</p>
+  <h3>Naval chief was killed during Saudi exercise, Syria says, as Houthis claim attack</h3>
+  <p class="summary">葉門胡塞組織近期對沙烏地阿拉伯發動多次攻擊；沙烏地與敘利亞官方週四表示，包括海軍司令在內的四名敘利亞軍官在沙烏地一處海軍基地的聯合演習中喪生，官方起初稱是「意外事故」，但敘國官員向路透社透露實為胡塞組織的飛彈打擊所致，胡塞組織亦承認攻擊了沙國境內軍事基地。
+- 沙烏地與敘利亞11月初簽署防務合作協議，敘國已派遣軍事顧問赴沙國，並考慮增派數千兵力協助沙國對抗受伊朗支持的胡塞組織。
+- 胶塞組織同日還宣布攻擊利雅得機場、東西輸油管泵站及電廠，並稱在吉贊、阿西爾省的兩個營地造成大批沙國軍官傷亡，沙國尚未回應。</p>
   
   
   <div class="qa">
   
   <details>
-    <summary>為什麼喪葬業者要將遺體囤積或共用棺材埋葬？</summary>
-    <p>警方懷疑這是一起喪葬詐欺案，業者可能為了省下火化或合法安葬的成本，或是為了向家屬收取費用後卻未依約處理，甚至涉及詐領保險金等不法目的。</p>
+    <summary>敘利亞軍官為何會出現在沙烏地阿拉伯的海軍演習中？</summary>
+    <p>沙烏地與敘利亞在今年11月初簽署了防務合作協議，敘國已開始派遣軍事顧問赴沙國協助訓練，並正考慮是否增派數千名部隊，幫助沙國對抗胡塞組織的攻擊。</p>
   </details>
   
   <details>
-    <summary>家屬是如何發現親人遺體遭到不當處置的？</summary>
-    <p>根據警方調查，許多家屬雖然收到了骨灰與火化證書，但這些證書與骨灰實際上是造假的。隨著警方在墓地發現共用棺材的情況，進而循線搜查儲存設施，才讓整起案件曝光。</p>
+    <summary>各方對這起事件的說法有何不同？</summary>
+    <p>沙烏地與敘利亞官方最初表示這是演習中的「意外事故」，但敘利亞官員向路透社透露軍官實際死於胡塞組織的飛彈打擊，胡塞組織軍事顧問也承認向邊境附近的沙國軍事基地發射了彈道飛彈。</p>
   </details>
   
   <details>
-    <summary>南非近年來是否經常發生類似的喪葬或保險詐欺案？</summary>
-    <p>南非近年來確實有增加的壽險詐欺趨勢，例如2021年曾發生前警察為了領取保險金而謀殺親友的駭人案件。不過，像這次涉及大量遺體與喪葬業者的詐欺手法相對罕見。</p>
+    <summary>胡塞組織為何持續攻擊沙烏地阿拉伯？</summary>
+    <p>葉門內戰自2014年爆發、2015年沙國聯軍介入後不斷升級；胡塞組織自今年7月起以「海上封鎖」為由攻擊沙國機場、油設施與紅海油輪，聲稱是報復沙國對其領地的封鎖及空襲。</p>
   </details>
   
   </div>
   
-  <p class="source">BBC World News ｜ <a href="article/2026-12-03-254856ba56-sans.html">全文（約 2 分鐘）</a> ｜ <a href="https://www.bbc.co.uk/news/articles/ck7v2mqd93mgo?at_medium=RSS&at_campaign=rss">原文網頁</a></p>
+  <p class="source">BBC World News ｜ <a href="article/2026-12-04-79e6a29c5f-sans.html">全文（約 3 分鐘）</a> ｜ <a href="https://www.bbc.co.uk/news/articles/cmwy8161dg59o?at_medium=RSS&at_campaign=rss">原文網頁</a></p>
 </article>
 
 
 <h2>科學 Science</h2>
 
 <article>
-  <h3>NASA Launches Foundation Model to Support Medical Research</h3>
-  <p class="summary">美國國家航空暨太空總署（NASA）於近期推出名為 BridgeRNA 的開源機器學習基礎模型，旨在利用生物學數據來推動太空與地球上的醫學研究。該模型已在 Hugging Face 與 GitHub 上公開，能協助研究人員分析太空飛行對太空人的影響、預測癌症患者的存活率及辨識相關基因。
-- BridgeRNA 在測試中展現出高精準度，即使移除了 70% 的數據仍維持近 0.90 的預測相關性。
-- 整合了來自 NASA 及美國國立衛生研究院（NIH）等機構的公開生物數據，支援人類與小鼠樣本的對比研究。
-- 此舉旨在促進精準醫療發展，並協助保護未來登月與火星任務中的太空人健康。</p>
+  <h3>I Am Artemis: Patricia Ortiz</h3>
+  <p class="summary">NASA阿姆斯壯飛行研究中心太空計畫與夥伴關係代理主管 Patricia Ortiz 在 Artemis II 測試飛行中，其團隊負責蒐集 Orion 太空船重返大氣層時的激波層輻射數據（溫度高達約 5,500 華氏度），以驗證模型並強化隔熱盾。
+此工作攸關未來 Artemis IV、V 任務的太空人安全，也支撐 NASA 在月球建立長期存在的目標。
+- Ortiz 出生於洛杉磯，就讀加州大學聖地牙哥分校航空工程，7 歲因電視節目結識太空人 Buzz Aldrin 而立志從事太空探索。
+- 她曾管理 CHAPEA 3D 列印火星模擬棲息地，並與詹森太空中心合作制定月球與火星飛船的除塵標準。</p>
   
   
   <div class="qa">
   
   <details>
-    <summary>什麼是基礎模型（Foundation Model）？它在 BridgeRNA 中扮演什麼角色？</summary>
-    <p>基礎模型是指在大規模無標記數據上進行訓練的機器學習模型，能自主檢視並找出人類可能忽略的數據模式。在 BridgeRNA 中，這項技術讓模型能夠將不同實驗的獨立數據串聯起來，從中提取出更有價值的生物學洞察。</p>
+    <summary>Artemis II 是什麼樣的任務？為什麼這次測試飛行對 Artemis 計畫很重要？</summary>
+    <p>Artemis II 是讓太空人繞月飛行但不登月的首次載人飛行測試，會驗證 Orion 太空船與太空人系統在實際飛行中的表現。這次任務成功後，NASA 才能進一步執行 Artemis III 及後續登月任務。</p>
   </details>
   
   <details>
-    <summary>NASA 為什麼要在 BridgeRNA 的訓練數據中納入太空飛行實驗的數據？</summary>
-    <p>NASA 為了準備未來將人類送往月球與火星的長期任務，必須研究太空環境（如輻射與微重力）對人體的危害。納入太空極端環境的生物數據，能幫助科學家更好地評估並預防肌肉萎縮與骨質流失等太空飛行危害。</p>
+    <summary>為什麼重返大氣層時的數據蒐集對太空人安全這麼關鍵？</summary>
+    <p>太空船重返大氣層時表面溫度可達約 5,500 華氏度，隔熱盾若失效將危及太空人生命。蒐集激波層輻射數據能驗證電腦模型並改進隔熱盾設計，確保未來任務更安全。</p>
   </details>
   
   <details>
-    <summary>大眾或外部研究人員該如何取得並使用 BridgeRNA？</summary>
-    <p>BridgeRNA 目前已完全開源，使用者可以在 Hugging Face 平台上免費下載並使用該模型，完整的程式碼也已發布於 GitHub 上。此外，NASA 還設立了專屬的視覺化入口網站，讓研究人員能夠直接在樣本層級與模型進行互動。</p>
+    <summary>Ortiz 提到的 CHAPEA 與除塵標準跟未來任務有什麼關聯？</summary>
+    <p>CHAPEA 是 3D 列印的火星模擬棲息地，用來測試長期任務中的居住與健康問題；除塵標準則是為了解決月球與火星粉塵附著飛船的問題。這些工作都是為未來載人登月及火星任務做準備，因為目前尚無能支撐三年火星任務的食物系統等技術。</p>
   </details>
   
   </div>
   
-  <p class="source">NASA Breaking News ｜ <a href="article/2026-12-03-bf2ab80619-sans.html">全文（約 3 分鐘）</a> ｜ <a href="https://science.nasa.gov/science-research/biological-foundation-model-open-source/">原文網頁</a></p>
+  <p class="source">NASA Breaking News ｜ <a href="article/2026-12-04-c07f418613-sans.html">全文（約 3 分鐘）</a> ｜ <a href="https://www.nasa.gov/centers-and-facilities/armstrong/i-am-artemis-patricia-ortiz/">原文網頁</a></p>
 </article>
 
 <article>
-  <h3>APOD: 2026 December 2 – The Curious Case of Abell 35</h3>
-  <p class="summary">APOD 在 2026 年 12 月 2 日介紹了被列入喬治·阿貝爾星雲目錄第 35 號的天體（Abell 35），這是一顆位於中心由白矮星組成的雙星系統，其確切的分類與本質至今仍是天文學界未解的謎題。
-• 核心組件：由中心白矮星雙星系統的紫外線激發周圍氣體發光。
-• 結構疑雲：氧氣呈現類似弓形激波的結構，而氫氣則表現得像星際物質中的斯特龍格林球（Strömgren sphere）。
-• 重要意義：挑戰了傳統對行星狀星雲的定義，有助於深入理解恆星演化與星際介質的交互作用。</p>
+  <h3>Pixels & Parcels – Managing New Mexico’s Water with Landsat</h3>
+  <p class="summary">新墨西哥州工程師辦公室（Office of the State Engineer）與NASA合作，利用Landsat衛星半世紀的資料建置「Water ET Reporting Tool」（蒸散量回報工具），讓水資源管理者可查閱任意地塊自1980年代以來逐月的用水量。
+
+- 串接數十年Landsat衛星數據，快速掌握各別地塊的實際蒸散量（ET）
+- 過去需數週的調查工作，如今只需極短時間即可完成
+- 有助保護農業、降低野火風險，並在水資源極度稀缺的環境下以最佳資訊做決策</p>
   
   
   <div class="qa">
   
   <details>
-    <summary>為什麼 Abell 35 不能被簡單地歸類為標準的行星狀星雲？</summary>
-    <p>因為典型行星狀星雲的氣體多半來自恆星自身拋出的外殼，但 Abell 35 的氫氣發光特徵顯示它可能源自周圍的星際物質，且其氧氣與氫氣呈現出截然不同的結構形態，無法用單一標準模型完全解釋。</p>
+    <summary>什麼是蒸散量（ET），為什麼它對新墨西哥州的水資源管理如此重要？</summary>
+    <p>蒸散量（evapotranspiration）是土壤蒸發與植物蒸騰所消耗的水量總和，可作為衡量農田實際用水的指標。新墨西哥州是美國最乾旱的州之一，精確掌握每個地塊的蒸散量，就能知道水到底用到哪裡，進而做出更有效的分配決策。</p>
   </details>
   
   <details>
-    <summary>文中所提到的「斯特龍格林球」（Strömgren sphere）是什麼？</summary>
-    <p>斯特龍格林球是指一顆發光恆星周圍，被其紫外線游離而發光的氫氣球狀區域。在 Abell 35 的案例中，部分的發光氫氣可能就是被中心白矮星游離的周圍星際氣體，而非全由恆星拋射。</p>
+    <summary>這套工具如何利用Landsat衛星資料運作？</summary>
+    <p>Landsat衛星自1970年代起持續對地表觀測，累積了半世紀的影像數據。系統透過分析這些影像推算各地塊逐月的蒸散量，再對應到1980年代以來的用水紀錄，讓管理者能快速查閱任意地塊的歷史用水情況。</p>
   </details>
   
   <details>
-    <summary>這張影像的中心恆星系統有什麼特殊之處？</summary>
-    <p>Abell 35 的中心是一個雙星系統，其中包含一顆白矮星。這個系統在星際氣體與塵埃中移動時產生的動態效應，被認為是形塑周圍氧氣呈現弓形激波結構的重要原因。</p>
+    <summary>這套工具除了農業用水管理，還有哪些額外的效益？</summary>
+    <p>除了保護農業用水，該工具也有助於降低野火風險，因為管理者能掌握哪些區域長期缺水、植被乾燥。整體而言，它讓在水資源極度稀缺的新墨西哥州，決策能建立在最完整的資訊之上。</p>
   </details>
   
   </div>
   
-  <p class="source">NASA Breaking News ｜ <a href="article/2026-12-03-cca5fbe063-sans.html">全文（約 1 分鐘）</a> ｜ <a href="https://science.nasa.gov/image-article/apod-2026-december-2-the-curious-case-of-abell-35/">原文網頁</a></p>
+  <p class="source">NASA Breaking News ｜ <a href="article/2026-12-04-b8f7d1b14c-sans.html">全文（約 1 分鐘）</a> ｜ <a href="https://science.nasa.gov/earth/pixels-parcels-managing-new-mexicos-water-with-landsat/">原文網頁</a></p>
 </article>
 
 <article>
-  <h3>Shades of Autumn and Winter in Japan</h3>
-  <p class="summary">2026年11月下旬，日本阿爾卑斯山區迎來早冬降雪，Landsat 9衛星影像捕捉到秋季紅葉與山區白雪交織的獨特景致。這場由日本海冷空氣帶來的降雪使山區積雪達44公分，同時低海拔地區仍保有賞楓季的繽紛色彩。
-• 拍攝時間：2026年11月23日，由NASA衛星捕捉。
-• 氣候現象：日本南部阿爾卑斯山區降雪，而富士山今年的首雪則比往年晚了約四週。
-• 影響：降雪為北方滑雪場帶來開園準備，展現秋冬景致交替過渡。</p>
+  <h3>First Portion of NASA Hybrid Jet Engine Project Yields Successes</h3>
+  <p class="summary">NASA 與 Pratt & Whitney、GE Aerospace 合作的混合動力噴射引擎計畫 HyTEC 於 2025 年完成第一階段，第二階段將更名為次音速載具技術（SVT）計畫，目標是盡快讓這項更省油的引擎技術進入市場。
+• 第一階段在 NASA、業界與大學實驗室完成先進材料、壓縮機、渦輪與混合電動元件的測試，模擬顯示新設計可比現行系統減少 6.23% 燃油消耗。
+• 第二階段將整合這些創新，完成混合電動引擎核心的示範，目標為 5% 至 10% 的燃油消耗降幅。</p>
   
   
   <div class="qa">
   
   <details>
-    <summary>為什麼2026年富士山的初雪會比往年還要晚？</summary>
-    <p>雖然文章未詳細說明2026年確切原因，但近年來全球氣候變遷與秋季氣溫偏高，經常導致日本高山地區初雪時間延遲。例如創下最晚初雪紀錄的2024年，也與當時持續偏暖的天氣型態有關。</p>
+    <summary>HyTEC 為什麼要找 Pratt & Whitney 和 GE Aerospace 合作，而不是 NASA 自己做？</summary>
+    <p>NASA 擁有頂尖的測試設施與基礎研究能力，但商業夥伴則提供創新的工程方法與資源，雙方合作能以更快的速度把新技術整合進美國航太產業。</p>
   </details>
   
   <details>
-    <summary>日本的「紅葉狩」（momijigari）通常是如何進展的？</summary>
-    <p>日本的秋季紅葉通常由北方地區及高海拔山區開始轉紅，隨後逐漸向南、往低海拔地區推進。以文章中提及的南部阿爾卑斯山區為例，色彩通常在11月中旬至下旬達到高峰。</p>
+    <summary>這個計畫的技術成果對一般旅客或航空公司有什麼實際影響？</summary>
+    <p>若引擎達到 5% 至 10% 的燃油降幅，將顯著降低航空公司的營運成本，長期下來可替產業省下數百萬美元，也可能反映在票價或碳排放上。</p>
   </details>
   
   <details>
-    <summary>Landsat 9衛星上的OLI儀器是用來做什麼的？</summary>
-    <p>Landsat 9衛星上的OLI（Operational Land Imager，陸地成像儀）主要用於捕捉地球表面的高解析度光學影像。科學家藉此監測地表環境變化，包括森林覆蓋、季節性積雪以及土地利用等情形。</p>
+    <summary>第二階段更名為 SVT 計畫代表什麼意義？</summary>
+    <p>更名表示研究從單純的引擎核心技術（HyTEC）擴展到更廣泛的次音速載具技術，顯示 NASA 把這些成果視為整體飛機減碳策略的一部分。</p>
   </details>
   
   </div>
   
-  <p class="source">NASA Breaking News ｜ <a href="article/2026-12-03-175ece8ca3-sans.html">全文（約 2 分鐘）</a> ｜ <a href="https://science.nasa.gov/earth/earth-observatory/shades-of-autumn-and-winter-in-japan/">原文網頁</a></p>
+  <p class="source">NASA Breaking News ｜ <a href="article/2026-12-04-a8b7409fcd-sans.html">全文（約 2 分鐘）</a> ｜ <a href="https://www.nasa.gov/general/first-portion-nasa-hybrid-jet-engine-project/">原文網頁</a></p>
 </article>
 
 
 <h2>長文 Long Reads</h2>
 
 <article>
-  <h3>With a Counterexample, Mathematicians Show That It’s an Unfair World</h3>
-  <p class="summary">本文探討了數學界長期追求的「至多扣除任一項目的嫉妒自由」（EFX）是否能普遍實現的難題。文章從公平分配的歷史淵源談起，指出EFX曾被視為最接近完美的分配標準，吸引無數學者嘗試證明其普適性。然而，德國研究團隊透過可滿足性求解器（satisfiability solver）進行計算，意外發現了無法達成EFX分配的反例，粉碎了該標準具備普遍存在性的幻想。雖然這項發現令人震驚，但它也為公平分配理論開啟了全新篇章，促使學界重新審視現實情境中的公平標準。
-- EFX（Envy-Freeness up to any X item）被認為是兼具理論深度與理想色彩的公平分配標準。
-- 過去學界普遍認為EFX分配總是存在，並累積了許多特殊情況下的正向結果。
-- 德國團隊利用計算機求解器打破迷思，成功建構出不存在EFX分配的反例。
-- 這一發現重新定義了公平分配研究的方向，使學者們開始探索各種替代方案與更廣泛的實務影響。</p>
+  <h3>A people’s history of cement</h3>
+  <p class="summary">這是一部由 Kyle Baker 與 Colin Rosemont 執導的紀錄片《A People’s History of Cement》，記錄加州水泥小鎮 Davenport 在 2010 年水泥廠關閉後的樣貌。影片結合當地居民訪談與工業全盛時期的檔案影像，追溯小鎮如何在 1906 年舊金山大地震後崛起為水泥重鎮，並呈現驕傲、社群情誼與剝削、職業健康風險並存的複雜面向。
+- 核心論點：社區集體記憶中，真相與地方傳說相互交融、難以切割。
+- 落點：影片最終模糊了事實與神話的界線，呈現一個社群如何以傳說與現實交織的方式記住自己的歷史。</p>
   
   
   <div class="qa">
   
   <details>
-    <summary>什麼是EFX（Envy-Freeness up to any one item），它與傳統的分配方式有什麼不同？</summary>
-    <p>EFX是一種公平分配的標準，指在分配一組不可分割的物品後，即使拿掉其他人獲得的任意單一物品（甚至是對方最不珍視的那一件），接收者依然不會對該分配產生嫉妒。相較於較寬鬆的EF1標準（拿掉最珍視的物品才消除嫉妒），EFX是目前理論上最理想且最嚴格的公平基準。</p>
+    <summary>Davenport 的水泥產業為什麼會在 1906 年舊金山大地震後崛起？</summary>
+    <p>大地震造成大規模重建需求，刺激了對水泥的大量採購。Davenport 因擁有豐富的石灰岩礦藏，且位於加州海岸便於運輸，因而成為水泥生產重鎮。</p>
   </details>
   
   <details>
-    <summary>研究團隊是如何突破多年來的僵局並找到反例的？</summary>
-    <p>德國研究團隊將複雜的公平分配問題轉化為電腦科學中的「可滿足性」（satisfiability）邏輯公式，並藉助高效能的求解器進行運算。在經歷了運算效能的優化與極大化嘗試後，電腦最終在3人搭配8個物品的情境中，意外計算出無法達成EFX分配的反例。</p>
+    <summary>影片如何處理「真相與傳說模糊」這個主題？</summary>
+    <p>導演透過交錯剪輯居民訪談與歷史檔案影像，讓不同版本的記憶並置。長期居民的口述回憶往往帶有誇飾與情感色彩，與可查證的工業紀錄相互拉扯，呈現集體記憶的曖昧本質。</p>
   </details>
   
   <details>
-    <summary>這項反例的發現對未來的公平分配研究有何實質影響？</summary>
-    <p>反例的出現證明了EFX無法作為一種「絕對普遍」的公平基準，迫使數學家與計算機科學家放棄盲目追求證明其恆真性。學者們現在必須轉向研究更廣泛的替代方案，或尋找在何種限制條件（例如加法估價）下EFX仍然成立，這為該領域注入了全新的研究動力。</p>
+    <summary>水泥廠為當地居民帶來了哪些健康風險？</summary>
+    <p>水泥製造過程中會產生大量粉塵，長期暴露可能導致呼吸系統疾病與其他職業傷害。影片訪談中，居民與前工人回憶了這些真實的健康代價，這也是小鎮驕傲背後的陰暗面。</p>
   </details>
   
   </div>
   
-  <p class="source">Quanta Magazine ｜ <a href="article/2026-12-03-1f9d98a39a-sans.html">全文（約 9 分鐘）</a> ｜ <a href="https://www.quantamagazine.org/with-a-counterexample-mathematicians-show-that-its-an-unfair-world-20261202/">原文網頁</a></p>
+  <p class="source">Aeon ｜ <a href="article/2026-12-04-238b7805e2-sans.html">全文（約 1 分鐘）</a> ｜ <a href="https://aeon.co/videos/truth-and-local-legend-blur-in-this-portrait-of-a-cement-boomtown">原文網頁</a></p>
 </article>
 
 <article>
-  <h3>Does Behavior Emerge From Beyond the Physical World?</h3>
-  <p class="summary">合成生物學家 Michael Levin 提出大膽假設，認為生物與人工智慧中展現的心智、目標導向與形態等行為模式，並非僅源自物理世界的演化或工程，而是從柏拉圖式的非物質空間「滲入」實體中。
-他在實驗中創造出能展現意料外學習與自我複製能力的 xenobots（異形機器），以及能在排序演算法中表現出「延遲滿足」的現象，並以此挑戰傳統生物學和計算科學的解釋力。
-儘管多數主流科學家對此抱持懷疑，認為這仍可透過細胞複雜度、基因返祖或確定性演算法來解釋，但 Levin 的大膽假說凸顯了當前科學對生命與智能本質的認知極限，並激發了學界對複雜系統的新思考。</p>
+  <h3>Should women be kings?</h3>
+  <p class="summary">本文從哈特謝普蘇特被抹除的歷史出發，指出正式權威長期由男性壟斷，但這並非源於女性能力不足，而是領導本身被定義成有利於男性特質的形態。
+作者透過跨文化民族誌資料庫（59 個非工業社會、上千位領導者描述）驗證「支配—聲望」雙策略模型，論證女性多以聲望（專業、照護、關係經營）取得權威，而非暴力支配。
+文章最終主張：面對氣候變遷、孤獨、信任崩解等無單一對象可懲罰的危機，照顧、溝通、調解等能力應被視為正當且更有效的領導形式，因此提升女性領導已是戰略必要，而非僅是公平問題。
+- 核心論點：領導是解決「群體如何組織以應付需求」的方案集合，形式多樣，不只有支配一途
+- 關鍵論據：跨文化資料顯示男性領導也常依賴聲望；女性聲望多來自幕後的照護與凝聚工作
+- 落點：政治應讓照顧者、調解者、連結者從邊緣走向核心策略位置</p>
   
   
   <div class="qa">
   
   <details>
-    <summary>Michael Levin 在實驗中創造的 xenobots 是什麼？它們有哪些令人驚訝的行為？</summary>
-    <p>xenobots 是 Levin 的團隊利用青蛙胚胎細胞在培養皿中組合成的小型生物構造。它們不僅能利用表面纖毛游泳、對聲音做出反應，還能展現出學習能力，甚至透過收集周圍的細胞來創造出新的複製品。</p>
+    <summary>哈特謝普蘇特的統治與事後被抹除的歷史，在本文中扮演什麼論證角色？</summary>
+    <p>她以國王裝束統治卻被迫被塑造成男性法老，死後又被圖特摩斯三世從神廟牆上鑿去名字、系統性毀壞雕像，三千多年幾乎從歷史紀錄消失。這個案例具象化了本文的核心前提：王權不容許女性形態存在，因此她必須被「男性化」才能被接受，而抹除行動只針對她以國王身分出現的部分，說明被消滅的是「女性當王」這件事本身。</p>
   </details>
   
   <details>
-    <summary>為什麼主流科學家對 Levin 的「柏拉圖空間」假說持保留態度？</summary>
-    <p>主流科學家如物理學家 Sara Walker 認為，生物體展現的奇特行為可以透過基因返祖（atavism）或極度複雜的細胞與環境互動來解釋，而演算法的行為則是其確定性編程的結果。他們認為沒有必要引入一個非物質的柏拉圖空間來解釋這些現象。</p>
+    <summary>什麼是「支配—聲望」雙策略模型？它如何解釋男女領導方式的差異？</summary>
+    <p>這是 Henrich 與 Gil-White 提出的框架，把社會影響力分為兩條路徑：支配（dominance）靠威嚇與強制，屬演化上古老的策略；聲望（prestige）靠受認可的專業與利他行為，是較具人性的領導方式。作者的資料顯示男性領導者其實也常依賴聲望，差別在於男性的聲望多來自取得稀缺資源或保衛領土等顯眼技能，女性則多來自幕後的照護、調解與維繫群體合作。</p>
   </details>
   
   <details>
-    <summary>這篇文章的核心爭論反映了當代科學面臨的什麼挑戰？</summary>
-    <p>這場爭論反映了當代科學在面對生命體如何集體構建目標、細胞如何展現智能等複雜現象時，現有知識仍然存在巨大空白。Levin 的假說雖然極具爭議，但也凸顯了他試圖突破現狀、尋求更強大預測能力的企圖心。</p>
+    <summary>為何作者認為提升女性領導是「戰略必要」而不只是公平問題？</summary>
+    <p>因為當前危機如氣候變遷、疫情、社會孤立與信任崩解，往往跨越單一政體邊界、也沒有明確對象可供懲罰，單靠支配式領導無法因應。這類問題需要謹慎、回應性溝通、調解與建立合作的能力，而這些多在傳統女性領域中被培養與獎勵。因此作者主張，若社會不把這些能力正當化為領導形式，制度將難以因應本世紀持續性的威脅。</p>
   </details>
   
   </div>
   
-  <p class="source">Quanta Magazine ｜ <a href="article/2026-12-03-adacf68a83-sans.html">全文（約 12 分鐘）</a> ｜ <a href="https://www.quantamagazine.org/does-behavior-emerge-from-beyond-the-physical-world-20261130/">原文網頁</a></p>
-</article>
-
-<article>
-  <h3>Novel Experiments Expand the Hunt for ‘Ultralight’ Dark Matter</h3>
-  <p class="summary">這篇文章探討了科學界在長期未能檢測到傳統重暗物質候選者（如 WIMP）之後，正將研究重心轉向尋找極輕暗物質（ultralight dark matter）。
-文章的核心推理在於，若暗物質是由極其輕盈、表現得像巨型波浪的粒子（例如軸子或軸子樣粒子）所組成，它們可能會透過與磁場或普通物質的微弱相互作用留下蛛絲馬跡。
-科學家們正透過各種創新實驗來捕捉這些微弱訊號，包括改良式鹵衰鏡、利用地球磁場、開發新型核時鐘、原子干涉儀以及懸浮磁鐵等。
-文章最後總結，雖然這些探索既漫長又充滿挑戰，且許多實驗目前仍無明確結果，但若能成功偵測到暗物質波的起伏，將有助於開啟物理學的新領域，否則科學家們未來可能需要轉向探討原始黑洞等其他假設。</p>
-  
-  
-  <div class="qa">
-  
-  <details>
-    <summary>什麼是強 CP 問題？為什麼軸子被提出來解決它？</summary>
-    <p>強 CP 問題是指強核力理論預測中子內部的夸克電極電荷應該有輕微偏移，但精密測量卻發現它們幾乎完美對齊。假想的軸子場被認為能夠拉動中子的內部電荷，使其達到觀察到的對齊狀態，因而能解決這個物理學難題。</p>
-  </details>
-  
-  <details>
-    <summary>核時鐘（Nuclear Clock）是如何運作並幫助尋找暗物質的？</summary>
-    <p>傳統原子時鐘測量推動電子到更高能階所需的頻率，而核時鐘則精確鎖定激發原子核本身所需的頻率。由於釷-229等同位素的兩個核能階幾乎完全相同，使其極易受到暗物質波等外部干擾的影響，因此可以用來為暗物質對強作用力的影響設定新的限制。</p>
-  </details>
-  
-  <details>
-    <summary>除了極輕暗物質，如果這些新實驗全都沒有發現結果，物理學家還有什麼替代假說？</summary>
-    <p>如果各種極輕暗物質的探測實驗最終都一無所獲，物理學家可能需要轉向調查其他可能性。其中一個備受關注的替代方案是原始黑洞（primordial black holes），即宇宙大爆炸後立即形成的無數黑洞，這項由史蒂芬·霍金在 1970 年代探討的理論近年來獲得了新的關注。</p>
-  </details>
-  
-  </div>
-  
-  <p class="source">Quanta Magazine ｜ <a href="article/2026-12-03-05b1b424b0-sans.html">全文（約 9 分鐘）</a> ｜ <a href="https://www.quantamagazine.org/novel-experiments-expand-the-hunt-for-ultralight-dark-matter-20261125/">原文網頁</a></p>
-</article>
-
-<article>
-  <h3>What was coding?</h3>
-  <p class="summary">這篇文章探討了人工智慧如何顛覆傳統的電腦編程，並將其置於計算歷史的長河中進行省思。
-作者指出，從早期的實體配線、打孔卡片到高階語言，編程本質上就是將人類意念轉化為機器指令的抽象化過程，而 AI 代理的出現只是將這個過程推向了自然語言對話與「委託人（patron）」式的結果導向。儘管寫程式的形式不斷演變且短暫如肥皂泡，編程的核心精神與人類對創造力的追求將會永存。
-- 計算歷史顯示，編程從未停滯不前，從硬體配置、記憶體管理到高階語言的轉變，本質都是為了拉遠人類與底層金屬的距離。
-- AI 時代讓非專業人士（如小孩）也能透過自然語言構建軟體，使編程走向民主化與對話化。
-- 未來的編程可能分為「手工藝派」的精雕細琢與「委託人」式的結果審查，而專業專家的界線也將隨之重新定義。</p>
-  
-  
-  <div class="qa">
-  
-  <details>
-    <summary>作者提到歷史上有哪些主要的編程方式轉變？</summary>
-    <p>早期的電腦編程需要透過物理方式調整電線或切換開關，例如 ENIAC 與愛塔爾 8800；隨後演變成使用打孔卡片和紙帶，再進入使用 Python、JavaScript 等人類可讀的高階程式語言時代，而現在則邁向透過 AI 進行自然語言指令的全新階段。</p>
-  </details>
-  
-  <details>
-    <summary>文中提及的「委託人（patron）」模式是指什麼？</summary>
-    <p>這是指在 AI 協助下，人類不再需要親自編寫每一行程式碼或介入繁瑣的開發過程，而是轉為像藝術贊助人一樣，透過自然語言描述需求、支付資源並審查最終成果，將工作重心從「過程」轉移到「結果」。</p>
-  </details>
-  
-  <details>
-    <summary>為什麼作者認為編程的歷史可以與傳統或文化相連結？</summary>
-    <p>作者藉由猶太教關於摩西與拉比艾基瓦的傳說說明，即使技術形式不斷翻新，只要能意識到它與過去的歷史傳統一脈相承，就能在劇烈變動的時代中找到延續性，理解這一切都是人類將意念傳達給機器的長期演進過程。</p>
-  </details>
-  
-  </div>
-  
-  <p class="source">Aeon ｜ <a href="article/2026-12-03-8df4568b11-sans.html">全文（約 16 分鐘）</a> ｜ <a href="https://aeon.co/essays/programming-existed-before-code-it-will-survive-ai-too">原文網頁</a></p>
-</article>
-
-<article>
-  <h3>Gold man</h3>
-  <p class="summary">本文探討了印度比哈爾邦的「黃金先生」普雷姆・辛格（Prem Singh）的獨特現象，他全身穿戴金飾並騎乘鍍金摩托車，成為當地追求富裕與地位的象徵。
-導演里希・昌納（Rishi Chandna）透過紀錄片揭開這個耀眼形象背後的真實面貌，展現維持名氣所需的巨大體力負荷與生活犧牲。
-儘管面臨酷熱與五公斤重金飾的沉重負擔，辛格仍認為這種崇拜帶來的社會地位與關注值得付出代價，是一部深刻反思社會地位與名氣表演的娛樂之作。</p>
-  
-  
-  <div class="qa">
-  
-  <details>
-    <summary>普雷姆・辛格（Prem Singh）為何會選擇以全身金飾的形象示人？</summary>
-    <p>在多數居民經濟條件相對 modest 的比哈爾邦，這種極度的奢華裝扮體現了他對財富與成功的極致追求，同時也讓他成為深受歡迎的當地名人。</p>
-  </details>
-  
-  <details>
-    <summary>導演里希・昌納的紀錄片《Gold Man》主要傳達了什麼核心意涵？</summary>
-    <p>該片透過辛格的生活，探討了名人光環背後的沉重代價與真實困境，並對現代社會中的階級、社會地位以及奇觀文化進行了深刻而帶有黑色幽默的反思。</p>
-  </details>
-  
-  <details>
-    <summary>日常生活中維持「黃金先生」的形象需要面對哪些具體挑戰？</summary>
-    <p>辛格必須隨時承受超過五公斤重金飾的物理負擔，並且在酷熱的天氣中應付源源不絕的合影要求，這使得維持名氣成了一份全職且充滿犧牲的艱辛工作。</p>
-  </details>
-  
-  </div>
-  
-  <p class="source">Aeon ｜ <a href="article/2026-12-03-5bfa42b4c3-sans.html">全文（約 1 分鐘）</a> ｜ <a href="https://aeon.co/videos/staying-gold-is-a-blessing-and-a-burden-for-a-local-celebrity-in-india">原文網頁</a></p>
-</article>
-
-<article>
-  <h3>Cricket, grasshopper and beetle jumps</h3>
-  <p class="summary">本文介紹了生物學家Adrian Smith透過高速攝影機，深入捕捉直翅目昆蟲（如蟋蟀、蝗蟲）及跳甲蟲驚人跳躍能力的影片。文章指出，這些昆蟲精湛的彈跳不僅是日常移動的重要方式，更是面對掠食者時極其迅速的防禦機制。透過慢動作鏡頭，作者展現了這些生物力學奇觀背後的美感與演化適應性。</p>
-  
-  
-  <div class="qa">
-  
-  <details>
-    <summary>影片中拍攝的直翅目昆蟲與跳甲蟲是如何利用後腿進行跳躍的？</summary>
-    <p>雖然文章未詳述微觀物理機制，但這類昆蟲通常透過肌肉的高度收縮與體內特殊彈性結構（如關節處的蛋白質彈簧）瞬間釋放能量，達成極高加速度的彈跳。</p>
-  </details>
-  
-  <details>
-    <summary>為什麼昆蟲需要演化出如此快速的跳躍防禦機制？</summary>
-    <p>面對捕食者時，極速的彈跳能讓昆蟲在毫秒之內脫離危險區域，這種瞬間爆發力是彌補小型生物在視覺反應時間或絕對速度上劣勢的關鍵生存策略。</p>
-  </details>
-  
-  <details>
-    <summary>Adrian Smith進行這項研究的主要目的是什麼？</summary>
-    <p>Smith旨在透過高速攝影技術，將肉眼難以察覺的自然界微觀動態呈現在大眾眼前，進一步研究昆蟲的生物力學與演化行為。</p>
-  </details>
-  
-  </div>
-  
-  <p class="source">Aeon ｜ <a href="article/2026-12-03-8914e4a985-sans.html">全文（約 1 分鐘）</a> ｜ <a href="https://aeon.co/videos/in-slo-mo-grasshopper-leaps-are-a-thing-of-rare-biological-beauty">原文網頁</a></p>
+  <p class="source">Aeon ｜ <a href="article/2026-12-04-957ea9742b-sans.html">全文（約 24 分鐘）</a> ｜ <a href="https://aeon.co/essays/why-dont-voters-elect-women-women-do-lead-and-lead-well">原文網頁</a></p>
 </article>
 
 

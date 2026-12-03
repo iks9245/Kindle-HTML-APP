@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post-quantum key exchange in Tailscale v1.106</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="f-serif z-small">
+<div class="page">
+<p class="prefs"><span class="pref-on">小</span><a href="2026-12-04-7a1fb5cf26-p2.html">中</a><a href="2026-12-04-7a1fb5cf26-p3-l.html">大</a><a class="pref-family" href="2026-12-04-7a1fb5cf26-p2-sans-s.html">切換為無襯線</a></p>
+
+
+<h1>Post-quantum key exchange in Tailscale v1.106</h1>
+<p class="meta">
+Hacker News
+ ｜ 第 2 / 2 頁
+ ｜ <a href="../index-s.html">首頁</a>
+ ｜ <a href="../archive/index-s.html">存檔列表</a>
+ ｜ <a href="https://tailscale.com/blog/pqc-key-exchange">原文網頁</a>
+</p>
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-04-7a1fb5cf26-s.html">← 上一頁</a>
+<span class="pager-next pager-off">下一頁 →</span>
+<span class="pager-num">第 2 / 2 頁</span>
+</nav>
+
+
+
+
+
+<p class="fulltext">Two devices that run version 1.106 or later automatically use a hybrid handshake when establishing a tunnel between them. In addition to the cryptographic operations done in standard WireGuard®, the handshake adds an ephemeral ML-KEM-768 key agreement step. This hybrid approach is similar to the strategy taken by major web browsers and service providers to provide PQC protection within the context of Transport Layer Security (TLS). The resulting encryption keys remain safe as long as either WireGuard or ML-KEM-768 is immune to cryptographic attack. If either device runs an earlier version, the connection falls back to the standard WireGuard handshake.</p>
+
+<p class="fulltext">The goal is to protect past traffic from future attacks against WireGuard’s cryptography. Any attacker would have to break both WireGuard and ML-KEM-768 to recover keys from traffic recorded from updated Tailscale clients.</p>
+
+<p class="fulltext">More PQC work to follow</p>
+
+<p class="fulltext">This is the first concrete step of our PQC transition, which will continue into the next year.</p>
+
+
+
+<h2>延伸問答</h2>
+<div class="qa">
+
+<details>
+  <summary>為什麼現在要擔心「先蒐集、日後解密」的攻擊？</summary>
+  <p>攻擊者可以先把加密流量錄下來存好，等到未來量子電腦成熟、能破解現行密碼系統時再解密。因此就算現在的 WireGuard 還安全，也必須提前部署後量子保護來守住過去的流量。</p>
+</details>
+
+<details>
+  <summary>所謂「混合式握手」具體是怎麼運作的？</summary>
+  <p>在原有 WireGuard 的金鑰交換之外，額外加入一次短暫的 ML-KEM-768 金鑰交換，兩者產生的金鑰結合使用。只要其中一套密碼系統尚未被破解，最終的加密金鑰就仍然安全。</p>
+</details>
+
+<details>
+  <summary>如果其中一台裝置還沒升級到 v1.106 會怎樣？</summary>
+  <p>連線會自動退回標準的 WireGuard 握手，也就是沒有後量子保護。Tailscale 採用漸進式部署，等雙方都升級後才啟用混合式握手。</p>
+</details>
+
+</div>
+
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-04-7a1fb5cf26-s.html">← 上一頁</a>
+<span class="pager-next pager-off">下一頁 →</span>
+<span class="pager-num">第 2 / 2 頁</span>
+</nav>
+
+
+
+</div>
+</body>
+</html>
