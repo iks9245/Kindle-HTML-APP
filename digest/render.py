@@ -86,9 +86,8 @@ def page_exists(html_name: str) -> bool:
 def _variant_href(base_name: str, family: str, size: str, up: str = "") -> str | None:
     """Link to `base_name` in this variant, or None when that file isn't there.
 
-    Used for the front page's links to the quiz / deep read / weekly pages: a
-    feature switched off in config, or one that has never produced a page,
-    should not leave a link pointing at nothing.
+    Used for the front page's links to companion pages that have already
+    been generated.
     """
     name = _with_suffix(base_name, family, size)
     return name if os.path.exists(os.path.join(DOCS_DIR, f"{up}{name}")) else None
@@ -311,6 +310,9 @@ def render_index(date_str: str, categories: dict, conf: dict, brief: str = "") -
             article_prefix="article/",
             article_suffix=FAMILIES[family]["suffix"] + SIZES[size]["suffix"],
             quiz_href=_variant_href("quiz.html", family, size),
+            vocab_href=(
+                _variant_href("vocab.html", family, size) if conf["vocab_cards"] > 0 else None
+            ),
             deepread_href=_variant_href("deepread.html", family, size),
             weekly_href=_variant_href("weekly.html", family, size),
             **_prefs("index.html", family, size, t),
@@ -474,6 +476,28 @@ def render_quiz(quiz_items: list, source_date: str | None, conf: dict) -> None:
             **_prefs("quiz.html", family, size, t),
         )
         path = os.path.join(DOCS_DIR, _with_suffix("quiz.html", family, size))
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(html)
+
+
+def render_vocab(cards: list[dict], source_date: str | None, conf: dict) -> None:
+    """A single rolling vocabulary page (docs/vocab.html) in every variant."""
+    os.makedirs(DOCS_DIR, exist_ok=True)
+    t = strings_for(conf["language"])
+    tmpl = _env.get_template("vocab.html.j2")
+    for family, size in VARIANTS:
+        html = tmpl.render(
+            title=t["vocab_title"],
+            t=t,
+            lang=conf["language"],
+            cards=cards,
+            source_date=source_date,
+            css_href=STYLESHEET,
+            home_href=_with_suffix("index.html", family, size),
+            archive_href=_with_suffix("archive/index.html", family, size),
+            **_prefs("vocab.html", family, size, t),
+        )
+        path = os.path.join(DOCS_DIR, _with_suffix("vocab.html", family, size))
         with open(path, "w", encoding="utf-8") as f:
             f.write(html)
 

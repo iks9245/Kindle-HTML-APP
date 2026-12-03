@@ -68,6 +68,10 @@ JavaScript 的 HTML，推送到 `docs/` 目錄由 GitHub Pages 發佈。Kindle �
 複習設計，把「早上滑一下新聞」變成順手回想昨天讀了什麼。題數可在 `config.yaml` 的
 `quiz_questions` 調整，設成 `0` 即關閉。
 
+首頁的**昨日詞彙卡**（`docs/vocab.html`）從同一批文章摘要選出值得記住的詞彙。點開卡片
+就能查看主語言的解釋，並在有資料時看到文中用法與出處。各種字體與字級都支援，無需
+JavaScript。`vocab_cards` 預設最多 8 張，設成 `0` 即關閉。
+
 ## 目錄結構
 
 ```
@@ -86,6 +90,7 @@ docs/                       # 產生出來的靜態網站（GitHub Pages 發佈�
   deepread.html               # 每日深讀（挑當天最有份量的一篇延伸導讀）
   weekly.html                 # 本週主題回顧（每週把 7 天文章分主題綜述）
   quiz.html                   # 昨日回顧小考（純 CSS，無 JS）
+  vocab.html                  # 昨日詞彙卡（純 CSS，無 JS）
   archive/                    # 過去每日文摘存檔
   article/                    # 每篇文章的離線全文頁
   deepread/                   # 過去每天的深讀存檔

@@ -18,6 +18,7 @@ STRINGS = {
         # page titles
         "digest_title": "每日 AI 文摘 {date}",
         "quiz_title": "昨日回顧小考",
+        "vocab_title": "昨日詞彙卡",
         "weekly_title": "本週主題回顧",
         "deepread_title": "每日深讀",
         "archive_title": "文摘存檔",
@@ -28,6 +29,7 @@ STRINGS = {
         "nav_deepread": "每日深讀",
         "nav_weekly": "本週主題",
         "nav_quiz": "昨日小考",
+        "nav_vocab": "昨日詞彙",
         "prev_day": "← 前一日",
         "original": "原文網頁",
         # digest page
@@ -46,6 +48,12 @@ STRINGS = {
         "quiz_from": "回顧 {date} 讀過的內容",
         "quiz_hint": "先想一下答案，再點開題目對照：",
         "quiz_empty": "還沒有可回顧的內容 — 明天再回來，看看你記得多少昨天讀過的東西。",
+        # vocabulary page
+        "vocab_from": "詞彙來自 {date} 的文摘",
+        "vocab_hint": "先想想詞義，再點開卡片看解釋。",
+        "vocab_empty": "目前還沒有詞彙卡。",
+        "vocab_context": "文中用法",
+        "vocab_source": "出處",
         # deep read page
         "deep_this": "本篇：",
         "deep_digest": "當天文摘",
@@ -71,6 +79,7 @@ STRINGS = {
     "en": {
         "digest_title": "Daily AI Digest {date}",
         "quiz_title": "Daily Recall Quiz",
+        "vocab_title": "Daily Vocabulary Flashcards",
         "weekly_title": "This Week in Themes",
         "deepread_title": "Deep Read of the Day",
         "archive_title": "Digest Archive",
@@ -80,6 +89,7 @@ STRINGS = {
         "nav_deepread": "Deep read",
         "nav_weekly": "This week",
         "nav_quiz": "Recall quiz",
+        "nav_vocab": "Vocabulary",
         "prev_day": "← Previous day",
         "original": "Original page",
         "editor_brief": "EDITOR'S BRIEF",
@@ -95,6 +105,11 @@ STRINGS = {
         "quiz_from": "Recalling what you read on {date}",
         "quiz_hint": "Think of the answer first, then open each question:",
         "quiz_empty": "Nothing to recall yet — come back tomorrow and see how much of today stuck.",
+        "vocab_from": "Vocabulary from the {date} digest",
+        "vocab_hint": "Recall the meaning, then open the card to see the definition.",
+        "vocab_empty": "No vocabulary cards yet.",
+        "vocab_context": "In context",
+        "vocab_source": "Source",
         "deep_this": "On: ",
         "deep_digest": "That day's digest",
         "deep_read_full": "Read the full text",

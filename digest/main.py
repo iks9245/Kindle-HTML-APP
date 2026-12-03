@@ -22,6 +22,7 @@ from .render import (
     render_index,
     render_quiz,
     render_stylesheet,
+    render_vocab,
     render_weekly,
 )
 from .state import load_recent, load_seen, save_recent, save_seen
@@ -29,6 +30,7 @@ from .summarize import (
     generate_brief,
     generate_deep_read,
     generate_quiz,
+    generate_vocab,
     generate_weekly_roundup,
     summarize_article,
 )
@@ -259,8 +261,8 @@ def build_digest() -> None:
 
     # No new articles this run — e.g. a second run the same day, after the first
     # already claimed every item via seen-state, or a genuinely quiet fetch.
-    # Rendering here would overwrite the day's existing digest, deep read and
-    # quiz with an empty "no articles" page, so instead keep the last good pages
+    # Rendering here could overwrite existing pages with an empty
+    # "no articles" page, so instead keep the last good pages
     # and only do housekeeping (prune + refresh archive index + persist state).
     # This makes re-running the workflow safe and idempotent.
     if not fetched:
@@ -330,8 +332,8 @@ def build_digest() -> None:
         except Exception as exc:
             _warn(f"deep read failed: {exc}")
 
-    # Recall quiz: questions come from the previous day's articles (spaced
-    # review), and the whole of today is stashed for tomorrow's quiz.
+    # The quiz and vocabulary cards review the same previous day's articles,
+    # and the whole of today is stashed for tomorrow's review.
     prev_articles, prev_date = _previous_entry(recent, date_str)
     quiz_items: list = []
     if prev_articles and conf["quiz_questions"] > 0:
@@ -339,6 +341,12 @@ def build_digest() -> None:
             quiz_items = generate_quiz(prev_articles, conf, conf["quiz_questions"])
         except Exception as exc:
             _warn(f"quiz generation failed: {exc}")
+    vocab_cards: list[dict] = []
+    if prev_articles and conf["vocab_cards"] > 0:
+        try:
+            vocab_cards = generate_vocab(prev_articles, conf, conf["vocab_cards"])
+        except Exception as exc:
+            _warn(f"vocab generation failed: {exc}")
     recent[date_str] = day_records
 
     # Weekly roundup: once a week, theme up the last 7 days from recent state.
@@ -358,7 +366,7 @@ def build_digest() -> None:
     render_stylesheet()
     render_articles(date_str, categories, conf)
 
-    # The quiz and deep read are single rolling pages, so rendering them with
+    # The companion pages have rolling copies, so rendering them with
     # nothing to show would replace a perfectly good page with the empty
     # "nothing yet" state — the same wipe the no-new-articles branch above
     # guards the digest against, and it happens whenever one LLM call fails or
@@ -378,12 +386,19 @@ def build_digest() -> None:
     render_digest(date_str, day_categories, conf, brief=brief)
     if roundup:
         render_weekly(roundup, week_label, conf, date_str=date_str)
-    render_index(date_str, day_categories, conf, brief=brief)
 
     if quiz_items:
         render_quiz(quiz_items, prev_date, conf)
     elif conf["quiz_questions"] > 0:
         _warn("no quiz generated this run; keeping any existing quiz page")
+
+    if vocab_cards:
+        render_vocab(vocab_cards, prev_date, conf)
+    elif conf["vocab_cards"] > 0:
+        _warn("no vocab generated this run; keeping any existing vocab page")
+
+    # Link to review pages only after their variants have been written.
+    render_index(date_str, day_categories, conf, brief=brief)
 
     prune_old_archives(conf["archive_retention_days"])
     prune_old_article_pages(conf["archive_retention_days"])

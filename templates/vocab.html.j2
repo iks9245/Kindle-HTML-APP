@@ -1,0 +1,25 @@
+{% extends "base.html.j2" %}
+{% block content %}
+<h1>{{ title }}</h1>
+<p class="meta">
+{% if source_date %}{{ t.vocab_from.format(date=source_date) }}{% endif %}
+{% if home_href %}{{ t.sep }}<a href="{{ home_href }}">{{ t.home }}</a>{% endif %}
+{% if archive_href %}{{ t.sep }}<a href="{{ archive_href }}">{{ t.archive }}</a>{% endif %}
+</p>
+
+{% if not cards %}
+<p>{{ t.vocab_empty }}</p>
+{% else %}
+<p class="quizhint">{{ t.vocab_hint }}</p>
+<div class="qa">
+{% for card in cards %}
+<details>
+  <summary>{{ card.term }}</summary>
+  <p>{{ card.definition }}</p>
+  {% if card.context %}<p>{{ t.vocab_context }}{{ t.sep }}{{ card.context }}</p>{% endif %}
+  {% if card.source %}<p class="source">{{ t.vocab_source }}{{ t.sep }}{{ card.source }}</p>{% endif %}
+</details>
+{% endfor %}
+</div>
+{% endif %}
+{% endblock %}

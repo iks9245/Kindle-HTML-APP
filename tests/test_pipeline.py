@@ -8,11 +8,14 @@ import json
 import re
 from datetime import date
 
+import pytest
+
 from conftest import write_feed
 
 from digest import main as main_mod
 from digest import render
 from digest import state
+from digest import summarize
 
 
 class TestHappyPath:
@@ -41,6 +44,53 @@ class TestHappyPath:
         html = site.read("index.html")
         assert "摘要" in html
         assert "Test Feed" in html
+
+    def test_vocab_uses_the_previous_day_and_links_every_variant(self, site):
+        site.run(on=date(2026, 9, 10))
+        assert not site.exists("vocab.html")
+        assert 'href="vocab.html"' not in site.read("index.html")
+
+        site.run(on=date(2026, 9, 11))
+        for family, size in render.VARIANTS:
+            home = render._with_suffix("index.html", family, size)
+            vocab = render._with_suffix("vocab.html", family, size)
+            quiz = render._with_suffix("quiz.html", family, size)
+            assert f'href="{vocab}"' in site.read(home)
+            assert f'href="{quiz}"' in site.read(home)
+            html = site.read(vocab)
+            assert f'href="{home}"' in html
+            assert "詞彙來自 2026-09-10 的文摘" in html
+            assert re.search(r"<details>\s*<summary>Exoplanet</summary>\s*<p>太陽系以外的行星。", html)
+            assert "太空望遠鏡發現新的系外行星 (1)" in html
+            assert "太空望遠鏡發現新的系外行星 (2)" not in html
+
+    def test_vocab_parses_fenced_json_and_caps_valid_cards(self, site, monkeypatch):
+        site.configure(vocab_cards=2, secondary_language="en")
+        cards = [
+            None,
+            {"term": "   ", "definition": "No term"},
+            {"term": "Null definition", "definition": None},
+            {"term": " Exoplanet ", "definition": " 太陽系以外的行星。 "},
+            {"term": "基準利率", "definition": "央行用來引導市場利率的利率。", "context": "維持基準利率不變"},
+            {"term": "半導體製程", "definition": "製作半導體元件的流程。"},
+        ]
+
+        def complete(prompt, conf, openai_max_tokens):
+            assert "up to 2 vocabulary flashcards" in prompt
+            assert "one short definition in zh-TW only" in prompt
+            assert "太空望遠鏡發現新的系外行星 (1) 摘要" in prompt
+            return f"```json\n{json.dumps({'cards': cards})}\n```"
+
+        monkeypatch.setattr(summarize, "_complete", complete)
+        monkeypatch.setattr(main_mod, "generate_vocab", summarize.generate_vocab)
+        site.run(on=date(2026, 9, 10))
+        site.run(on=date(2026, 9, 11))
+        html = site.read("vocab.html")
+        assert html.count("<details>") == 2
+        assert "<summary>Exoplanet</summary>" in html
+        assert "<p>太陽系以外的行星。</p>" in html
+        assert "維持基準利率不變" in html
+        assert "半導體製程" not in html
 
 
 class TestQuietRunDoesNotWipe:
@@ -87,6 +137,25 @@ class TestFailedSideCallsDoNotWipe:
         site.fail = {"quiz"}
         site.run(on=date(2026, 9, 12))
         assert "Q1" in site.read("quiz.html")
+
+    @pytest.mark.parametrize("failure", ["error", "empty"])
+    def test_vocab_failure_keeps_the_previous_page(self, site, monkeypatch, capsys, failure):
+        site.run(on=date(2026, 9, 10))
+        site.run(on=date(2026, 9, 11))
+        names = [render._with_suffix("vocab.html", family, size) for family, size in render.VARIANTS]
+        before = {name: site.read(name) for name in names}
+        capsys.readouterr()
+
+        if failure == "error":
+            site.fail = {"vocab"}
+        else:
+            monkeypatch.setattr(main_mod, "generate_vocab", lambda articles, conf, num_cards: [])
+        site.run(on=date(2026, 9, 12))
+
+        assert {name: site.read(name) for name in names} == before
+        assert 'href="vocab.html"' in site.read("index.html")
+        logs = capsys.readouterr()
+        assert "no vocab generated this run" in logs.out + logs.err
 
     def test_recovery_updates_the_page_again(self, site):
         site.run(on=date(2026, 9, 10))
@@ -197,6 +266,23 @@ class TestDisabledFeatures:
         site.configure(quiz_questions=0)
         site.run()
         assert "quiz.html" not in site.read("index.html")
+
+    def test_vocab_off_hides_the_link_even_when_a_page_exists(self, site, monkeypatch):
+        site.run(on=date(2026, 9, 10))
+        site.run(on=date(2026, 9, 11))
+        before = site.read("vocab.html")
+        site.configure(vocab_cards=0)
+
+        def unexpected_vocab(articles, conf, num_cards):
+            pytest.fail("vocabulary generation ran while disabled")
+
+        monkeypatch.setattr(main_mod, "generate_vocab", unexpected_vocab)
+        site.run(on=date(2026, 9, 12))
+        for family, size in render.VARIANTS:
+            home = render._with_suffix("index.html", family, size)
+            vocab = render._with_suffix("vocab.html", family, size)
+            assert f'href="{vocab}"' not in site.read(home)
+        assert site.read("vocab.html") == before
 
     def test_deep_read_off_means_no_deep_read_link(self, site):
         site.configure(deep_read="false")

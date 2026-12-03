@@ -122,6 +122,7 @@ class TestRenderedPages:
         site.use_ascii_content()
         site.run(on=date(2026, 9, 12))
         site.run(on=date(2026, 9, 13))  # Sunday: brings in the weekly roundup
+        assert "Vocabulary from the 2026-09-12 digest" in site.read("vocab.html")
 
         offenders = {}
         pages = 0

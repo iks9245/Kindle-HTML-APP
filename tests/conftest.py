@@ -50,7 +50,7 @@ class Site:
         # where the UTC date and the configured timezone's date disagree.
         self.now_utc = None
         # Names of LLM steps that should raise on the next run: any of
-        # "summary", "brief", "deep", "quiz", "weekly".
+        # "summary", "brief", "deep", "quiz", "vocab", "weekly".
         self.fail = set()
         self.deep_n = 0
         self.day_n = 0
@@ -78,8 +78,19 @@ class Site:
         mp.setattr(main, "generate_brief", self._brief)
         mp.setattr(main, "generate_deep_read", self._deep)
         mp.setattr(main, "generate_quiz", self._quiz)
+        mp.setattr(main, "generate_vocab", self._vocab)
         mp.setattr(main, "generate_weekly_roundup", self._weekly)
         mp.setattr(main, "datetime", self._clock())
+
+        # Keep retention on the test's clock too, so historical test runs
+        # don't prune the state or pages they just wrote.
+        class FakeDate(date):
+            @classmethod
+            def today(cls):
+                return self.now_utc.date() if self.now_utc is not None else self.today
+
+        mp.setattr(state, "date", FakeDate)
+        mp.setattr(render, "date", FakeDate)
 
     def configure(self, **overrides):
         """Rewrite config.yaml. Keys given here override the defaults below."""
@@ -148,6 +159,16 @@ class Site:
     def _quiz(self, articles, conf, num_questions):
         self._fail_if("quiz")
         return [{"question": "Q1", "answer": "A1"}]
+
+    def _vocab(self, articles, conf, num_cards):
+        self._fail_if("vocab")
+        definition = "A planet outside the solar system." if self.ascii_content else "太陽系以外的行星。"
+        return [{
+            "term": "Exoplanet",
+            "definition": definition,
+            "context": "another exoplanet" if self.ascii_content else "新的系外行星",
+            "source": articles[0]["title"],
+        }]
 
     def _weekly(self, articles, conf):
         self._fail_if("weekly")

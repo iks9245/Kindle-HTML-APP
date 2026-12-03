@@ -116,6 +116,30 @@ def _build_quiz_prompt(articles: list, language: str, num_questions: int) -> str
     )
 
 
+def _build_vocab_prompt(articles: list, language: str, num_cards: int) -> str:
+    blocks = []
+    for i, a in enumerate(articles, 1):
+        block = f"{i}. {a['title']}\n{a['summary']}"
+        if a.get("summary_secondary"):
+            block += f"\nSecondary summary: {a['summary_secondary']}"
+        blocks.append(block)
+    joined = "\n\n".join(blocks)
+    return (
+        f"Create up to {num_cards} vocabulary flashcards from these news summaries. "
+        "Pick terms and phrases that appear in the titles or summaries and are worth "
+        "remembering, such as domain terms, names, or concepts. Skip trivial function "
+        "words. For a Chinese-language digest, prefer English terms as they appear "
+        "in the news or tech summaries when relevant. Respond with ONLY a single "
+        'JSON object (no code fences or commentary) with one key "cards": a list of '
+        'objects with "term" and "definition" strings. Keep the term as written and '
+        f"give one short definition in {language} only. Each card can also include "
+        'an optional "context" string (a short quote or phrase from the summary in '
+        f'{language}) and an optional "source" string (the article title). '
+        "Return fewer cards if there isn't enough material."
+        f"\n\nArticles:\n{joined}"
+    )
+
+
 def _build_brief_prompt(articles: list, language: str) -> str:
     blocks = []
     for i, a in enumerate(articles, 1):
@@ -264,6 +288,29 @@ def generate_quiz(articles: list, conf: dict, num_questions: int) -> list:
         if question and answer:
             items.append({"question": question, "answer": answer})
     return items
+
+
+def generate_vocab(articles: list, conf: dict, num_cards: int) -> list[dict]:
+    if not articles or num_cards <= 0:
+        return []
+    prompt = _build_vocab_prompt(articles, conf["language"], num_cards)
+    data = _loads_lenient(_complete(prompt, conf, openai_max_tokens=1200))
+    items = data.get("cards") if isinstance(data, dict) else None
+    if not isinstance(items, list):
+        return []
+
+    cards = []
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        card = {
+            key: item[key].strip()
+            for key in ("term", "definition", "context", "source")
+            if isinstance(item.get(key), str)
+        }
+        if card.get("term") and card.get("definition"):
+            cards.append(card)
+    return cards[:num_cards]
 
 
 def generate_brief(articles: list, conf: dict) -> str:
