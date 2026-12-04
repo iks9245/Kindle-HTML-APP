@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keeping HTTPS Connections Safe in Chrome</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="f-serif z-large">
+<div class="page">
+<p class="prefs"><a href="2026-12-04-9cef87e0fc-p2-s.html">小</a><a href="2026-12-04-9cef87e0fc-p2.html">中</a><span class="pref-on">大</span><a class="pref-family" href="2026-12-04-9cef87e0fc-p4-sans-l.html">切換為無襯線</a></p>
+
+
+<h1>Keeping HTTPS Connections Safe in Chrome</h1>
+<p class="meta">
+Hacker News
+ ｜ 第 4 / 4 頁
+ ｜ <a href="../index-l.html">首頁</a>
+ ｜ <a href="../archive/index-l.html">存檔列表</a>
+ ｜ <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">原文網頁</a>
+</p>
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-04-9cef87e0fc-p3-l.html">← 上一頁</a>
+<span class="pager-next pager-off">下一頁 →</span>
+<span class="pager-num">第 4 / 4 頁</span>
+</nav>
+
+
+
+
+
+<p class="fulltext">Full migration to PQC for the web will require support for post-quantum authentication via Merkle Tree Certificates (MTCs). As previously announced, Chrome will support MTCs and is working with CAs to ensure availability very early next year, and interop testing is already underway. Most other major browsers have also announced support for MTCs.</p>
+
+<p class="fulltext">This plan reflects Chrome's commitment to keep users safe by default.</p>
+
+
+
+<h2>延伸問答</h2>
+<div class="qa">
+
+<details>
+  <summary>為什麼 Chrome 要停止信任 ECDSA P-256 的 CA 金鑰？</summary>
+  <p>ECDSA P-256 屬傳統橢圓曲線密碼，將來可能被量子電腦破解。為了讓整個網頁生態提前做好準備，Google 決定以停用的方式迫使網站加速遷移到後量子密碼學（PQC）方案。</p>
+</details>
+
+<details>
+  <summary>如果我的網站在 2027 年 3 月 15 日前沒有換發憑證，會發生什麼事？</summary>
+  <p>Chrome 會在使用者造訪該網站時顯示全頁警告介面，提醒連線不受信任，可能導致流量流失與信任受損。因此網站營運者應儘早確認憑證鏈是否含 P-256 CA 並換發新憑證。</p>
+</details>
+
+<details>
+  <summary>Merkle Tree Certificates（MTCs）是什麼，為什麼它對後量子時代很重要？</summary>
+  <p>MTCs 是一種以 Merkle 樹結構壓縮憑證資訊的機制，可大幅減少 TLS 連線時需傳輸的憑證大小，是支援後量子驗證的關鍵技術。Chrome 與其他主要瀏覽器都已宣布支援，預計明年初提供，相關互通測試正在進行中。</p>
+</details>
+
+</div>
+
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-04-9cef87e0fc-p3-l.html">← 上一頁</a>
+<span class="pager-next pager-off">下一頁 →</span>
+<span class="pager-num">第 4 / 4 頁</span>
+</nav>
+
+
+
+</div>
+</body>
+</html>
