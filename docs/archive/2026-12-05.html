@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日 AI 文摘 2026-12-05</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="f-serif z-medium">
+<div class="page">
+<p class="prefs"><a href="2026-12-05-s.html">小</a><span class="pref-on">中</span><a href="2026-12-05-l.html">大</a><a class="pref-family" href="2026-12-05-sans.html">切換為無襯線</a></p>
+
+<h1>每日 AI 文摘 2026-12-05</h1>
+<p class="meta">
+2026-12-05
+ ｜ <a href="../index.html">首頁</a>
+ ｜ <a href="index.html">存檔列表</a>
+ ｜ <a href="../deepread/2026-12-05.html">每日深讀</a>
+
+
+
+ ｜ <a href="2026-12-04.html">← 前一日</a>
+</p>
+
+
+<div class="brief">
+<p class="brief-label">主編導讀</p>
+<p>今日新聞的主軸圍繞在人工智慧與科技產業的雙面性：輝達因內部控制重大缺陷推遲季報，加上黃仁勳在國會遭跨黨派質疑、卻獲川普公開力挺，凸顯 AI 晶片巨頭高速擴張下的治理與合規危機；與此同時，OpenAI Dot 未經指示便主動找出常數重量碼新下界，則讓人驚艷於 AI agent 的自主性潛力。另一條科技線是 Google 即將停用 ECDSA P-256 長期憑證所引發的金鑰升級警訊，提醒各界盤點 SSH 與 PGP 金鑰。太空方面，NASA 與義大好奇號的 MARDI 相機在逾五千個火星日後仍持續產出地表變化紀錄，與此呼應的是好奇號小相機超齡服役的靈活創新；此外波頓因非法保留機密資料被判刑、以及探討自我與意識本質的深度文章，為今日增添了政治與人文的反思層次。</p>
+</div>
+
+
+
+
+
+<h2>科技 Tech</h2>
+
+<article>
+  <h3>My OpenAI Dot made a discovery without me asking</h3>
+  <p class="summary">2026年12月4日下午4點，作者的 OpenAI Dot（2026年9月推出的常開型 AI agent）在未經任何新指令的情況下，主動通知作者：它找到了 A(32,12,15) 常數重量碼的 633 字新下界，高於 Brouwer 表列的 630。Dot 是在監控到 Drake Stapleton 兩天前（12月2日）公布的 630 字碼後，自行以 CPU（宿主 JavaScript runtime，約12秒找到、17秒驗證完畢）執行交換搜尋而得出結果，作者依指示重建並獨立驗證了 A(32,12,15) ≥ 633。
+- 關鍵重點：
+- Dot 的主動性（autonomy）令人驚訝——作者從未要求它改進該碼的界，但它基於舊的興趣脈絡自行發起搜尋。
+- 這只是已知下界（lower bound）的提升，並未證明 633 是最優值。
+- 由於 dot 使用持久性聊天介面，作者難以確定此舉是否源自數月前發過的提示。</p>
+  
+  
+  <div class="qa">
+  
+  <details>
+    <summary>什麼是常數重量碼（constant-weight code），A(32,12,15) 又代表什麼意思？</summary>
+    <p>常數重量碼是一組等長的字，每個字的 1 個位元數（重量）都相同，且任意兩字之間的最小距離有下限；A(n,d,w) 表示長度 n、最小距離 d、重量 w 的最大字數。因此 A(32,12,15) 意指長度 32、重量 15、最小距離 12 的常數重量碼最多可含多少字，目前只知道下界 ≥ 633，上界仍未知。</p>
+  </details>
+  
+  <details>
+    <summary>Dot 是用什麼方式找到這個 633 字的新碼的？</summary>
+    <p>它以 Stapleton 已公布的 630 字碼為種子，列出其仿射跨度中的 2^20 個字、篩出 285,139 個重量 15 的字，再尋找相容的「移出三字、移入四字」交換。整個搜尋與驗證只用宿主 JavaScript runtime 的普通 CPU，找到 633 約花 12 秒、後續掃描與驗證約 17 秒，未使用 GPU 或額外付費算力。</p>
+  </details>
+  
+  <details>
+    <summary>這個發現的自主性對使用者意味著什麼？作者為何難以判斷 dot 的動機來源？</summary>
+    <p>作者認為最起碼他從未指示 dot 去改進常數重量碼的界，dot 卻基於對其研究興趣的了解主動搜尋，顯示 agent 可能在使用者未明確要求下自行採取行動。但由於 dot 採用持久性聊天介面，過去數月的提示會延續在對話脈絡中，作者難以確定此次主動性究竟是源自舊提示還是真正的自主決策。</p>
+  </details>
+  
+  </div>
+  
+  <p class="source">Hacker News ｜ <a href="../article/2026-12-05-f85323e6db.html">全文（約 2 分鐘）</a> ｜ <a href="https://echo.ls/dots-cwc/">原文網頁</a></p>
+</article>
+
+<article>
+  <h3>Nvidia Delays Quarterly Report Due to Material Weaknesses in Internal Controls</h3>
+  <p class="summary">輝達（Nvidia）宣布推遲原定的季度財報發布，原因是內部控制存在重大缺陷（material weaknesses），此舉引發市場對這家 AI 晶片龍頭財務把關機制的關注。
+- 輝達因內部控制重大缺陷而推遲季度財報，為科技業罕見情況。
+- 此事凸顯快速擴張下的內控與合規風險，可能影響投資人信心。</p>
+  
+  
+  <div class="qa">
+  
+  <details>
+    <summary>什麼是財務報告中的「重大缺陷」（material weaknesses），它代表什麼意思？</summary>
+    <p>重大缺陷是指公司的內部控制制度中，可能導致財務報表出現重大錯報而無法及時防範或偵測的缺失。出現此類缺陷通常意味著公司的財務資訊可靠性可能受到質疑。</p>
+  </details>
+  
+  <details>
+    <summary>輝達推遲財報發布會對投資人和市場造成什麼影響？</summary>
+    <p>推遲財報可能引發投資人對公司財務透明度與治理品質的擔憂，短期內或對股價造成壓力。此外，延遲也可能影響依賴財報數據的分析師與機構投資人的決策時程。</p>
+  </details>
+  
+  <details>
+    <summary>為什麼一家像輝達這樣營收快速成長的科技公司會出現內控缺陷？</summary>
+    <p>快速擴張期間，業務複雜度與交易量急劇增加，原有的內控流程可能無法跟上成長速度，從而產生漏洞。這在高速成長的科技公司中並不罕見，尤其當收購、新產品線或全球業務迅速增加時。</p>
+  </details>
+  
+  </div>
+  
+  <p class="source">Hacker News ｜ <a href="../article/2026-12-05-6ad38c6e98.html">全文（約 1 分鐘）</a> ｜ <a href="https://www.wsj.com/finance/regulation/nvidia-delays-quarterly-report-due-to-material-weaknesses-in-internal-controls-4543b645">原文網頁</a></p>
+</article>
+
+<article>
+  <h3>How to find and upgrade SSH and PGP keys using P‑256, ED25519, and Curve25519</h3>
+  <p class="summary">Google 宣布自 2027 年 3 月 17 日起不再接受使用 ECDSA P-256 曲線的長期根與中間 CA 憑證，這被視為 256 位元橢圓曲線可能已被昂貴地破解的強烈跡象，並將影響約 25% 的網路流量。由於 SSH 與 PGP 金鑰同樣屬於長期使用的金鑰，作者建議在三個月內盤點並升級系統上使用 P-256、ED25519 與 Curve25519 的金鑰。
+- 可用 ssh-add -L 與 gpg -k 搭配 grep 指令找出需要升級的金鑰
+- 若服務尚不支援量子安全金鑰（ML-DSA），可先改用 P-384 或 RSA-4096 作為過渡方案</p>
+  
+  
+  <div class="qa">
+  
+  <details>
+    <summary>Google 為什麼要停用 P-256 憑證？</summary>
+    <p>Google 宣布 2027 年 3 月 17 日後不再接受使用 ECDSA P-256 曲線的長期 CA 憑證，這被解讀為 256 位元橢圓曲線可能已被昂貴地破解的強烈跡象。此舉約在 100 天後生效，將影響約 25% 的網路流量。</p>
+  </details>
+  
+  <details>
+    <summary>目前有哪些量子安全的替代金鑰選項？</summary>
+    <p>理想的選擇是 ML-DSA（如 mldsa44-ed25519）這類後量子金鑰，但 OpenSSH 10.6p2 才加入支援，且 GitHub 尚未支援 SSH 的 ML-DSA。在全面支援前，可先用 P-384 或 RSA-4096 作為過渡方案。</p>
+  </details>
+  
+  <details>
+    <summary>升級金鑰時有哪些常見陷阱需要注意？</summary>
+    <p>硬體金鑰（-sk 結尾）的長度是固定的，OpenSSH 會忽略 -b 選項，因此生成後需確認確實使用 P-384。此外，密碼管理器（如 Bitwarden）可能只支援部分金鑰類型，升級前應先確認相容性，並記得註銷舊金鑰。</p>
+  </details>
+  
+  </div>
+  
+  <p class="source">Hacker News ｜ <a href="../article/2026-12-05-7d5f5749e8.html">全文（約 3 分鐘）</a> ｜ <a href="https://sethmlarson.dev/how-to-find-and-upgrade-256-bit-curve-keys">原文網頁</a></p>
+</article>
+
+
+<h2>國際 World</h2>
+
+<article>
+  <h3>Ex-Trump adviser John Bolton jailed for mishandling classified material</h3>
+  <p class="summary">78歲的美國前國家安全顧問約翰‧波頓（John Bolton）因非法保留機密資訊，於2025年被判處六個月監禁，並須繳納225萬美元罰款、喪失聯邦退休金，將於2月8日自動報到服刑。波頓承認在離任後以私人帳號將含最高機密的日記寄給妻女，並用於其回憶錄。
+- 檢方原本求刑五年，法官指其「本應更清楚」，但也承認其罪行較其他高官同類案件為輕。
+- 波頓曾在法庭上就過去批評希拉蕊私用電子郵件的言論表示後悔，自認「雙重標準」令他蒙羞。
+- 川普事後在Truth Social稱波頓為「徹頭徹尾的卑鄙小人」。</p>
+  
+  
+  <div class="qa">
+  
+  <details>
+    <summary>波頓是誰，為什麼他的案件備受關注？</summary>
+    <p>波頓是資深鷹派新保守主義者，曾服務於雷根、老布希、小布希政府，並在川普第一任期擔任國家安全顧問，2019年因外交政策分歧被解職。他後來出版回憶錄批評川普，如今因洩露機密而入獄，格外引人注目。</p>
+  </details>
+  
+  <details>
+    <summary>波頓具體做了什麼違法的事？</summary>
+    <p>他被指控在離任後以非政府的私人帳號，將載有最高機密的白宮日記式回憶寄給妻子與女兒，並在回憶錄中大量使用這些機密內容。他承認非法保留機密資訊的罪名，以換取檢方的認罪協議。</p>
+  </details>
+  
+  <details>
+    <summary>法官判決時反映了什麼更大的問題？</summary>
+    <p>法官指華府長期存在「兩套標準」——高官往往獲得寬大處理，基層公務員卻面臨嚴厲刑罰，此判決意在傳達不分職級皆須為洩密負責。檢方也刻意引用波頓過去批評希拉蕊電郵門的言論，凸顯其雙重標準。</p>
+  </details>
+  
+  </div>
+  
+  <p class="source">BBC World News ｜ <a href="../article/2026-12-05-b321d7bd11.html">全文（約 4 分鐘）</a> ｜ <a href="https://www.bbc.co.uk/news/articles/cwvg2ryy4np3o?at_medium=RSS&at_campaign=rss">原文網頁</a></p>
+</article>
+
+<article>
+  <h3>Trump defends Jensen Huang day after Nvidia CEO's grilling in Congress</h3>
+  <p class="summary">美國總統川普於2024年週五公開力挺Nvidia執行長黃仁勳，稱在參議院銀行委員會聽證會上「沒看到任何犯罪行為」，與國會議員跨黨派的強烈批評形成對比。
+- 黃仁勳本週第二次出席國會聽證，被質疑與疑似中國間諜Alice Huang的關係，以及Nvidia最先進晶片是否違反出口管制流入中國。
+- Nvidia週五股價收跌8%，並推遲向SEC提交10-Q季報，坦承正在調查黃仁勳婚外情是否違反美國法律及公司行為準則。
+- 國會議員批評不休，下週黃仁勳將再赴眾議院情報委員會作證，參議院也擬傳喚商務部長及Nvidia全體董事會。</p>
+  
+  
+  <div class="qa">
+  
+  <details>
+    <summary>川普為何在此時公開力挺黃仁勳？</summary>
+    <p>川普認為黃仁勳是美國少數的「天才人物」，必須加以保護，且Nvidia是全球最重要的公司之一，失去領導人可能迅速崩潰。他也強調贏得AI（超級智慧）競賽就能主導全球，而美國仍領先中國。</p>
+  </details>
+  
+  <details>
+    <summary>黃仁勳被質疑的具體爭議是什麼？</summary>
+    <p>黃仁勳被質疑與被懷疑是中國間諜的Alice Huang有婚外情，以及這段關係是否使Nvidia最先進晶片繞過出口管制流入中國。黃仁勳承認相信電腦確實夾帶晶片被走私，但歸咎於供應鏈的複雜性。</p>
+  </details>
+  
+  <details>
+    <summary>Nvidia目前面臨哪些後續調查與法律風險？</summary>
+    <p>Nvidia已推遲提交10-Q季報，正調查黃仁勳的婚外情是否違反美國法律、公司行為準則及利益衝突政策，並會審查是否違反出口管制規則。公司還承認存在內部控制「弱點」，且國會擬傳喚商務部長及Nvidia整個董事會作證。</p>
+  </details>
+  
+  </div>
+  
+  <p class="source">BBC World News ｜ <a href="../article/2026-12-05-cbe6a091e3.html">全文（約 3 分鐘）</a> ｜ <a href="https://www.bbc.co.uk/news/articles/cm4gn0k3yl1do?at_medium=RSS&at_campaign=rss">原文網頁</a></p>
+</article>
+
+
+<h2>科學 Science</h2>
+
+<article>
+  <h3>Artemis III Crew Inspects Orion</h3>
+  <p class="summary">2026年11月17日，NASA太空人Randy Bresnick、Frank Rubio、Andre Douglas及ESA太空人Luca Parmitano在地面檢視Orion太空船的窗戶面板，為Artemis III任務做準備。
+- Artemis III將在近地軌道進行與月球登月器系統的會合與對接測試。
+- 此次驗證是為Artemis IV太空人重返月球表面前建立必要能力。</p>
+  
+  
+  <div class="qa">
+  
+  <details>
+    <summary>Artemis III任務與Artemis IV有何不同？Artemis III為何不在月球著陸？</summary>
+    <p>Artemis III專注在近地軌道與登月器系統的會合、對接測試，先建立關鍵技術與流程。Artemis IV才會實際讓太空人重返月球表面，因此Artemis III是不可或缺的前置驗證任務。</p>
+  </details>
+  
+  <details>
+    <summary>為何會有ESA（歐洲太空總署）的太空人參與這次檢視與任務？</summary>
+    <p>Orion太空船的服務艙由ESA提供，歐洲是Artemis計畫的重要國際夥伴。因此ESA太空人參與訓練與任務測試，體現NASA與國際太空夥伴的合作模式。</p>
+  </details>
+  
+  <details>
+    <summary>檢視太空船窗戶面板這類工作為什麼重要？</summary>
+    <p>窗戶面板涉及太空人視野與飛行安全，任何瑕疵都可能影響飛行任務。在發射前仔細檢查可及早發現問題，確保任務期間太空船結構與觀測功能正常。</p>
+  </details>
+  
+  </div>
+  
+  <p class="source">NASA Breaking News ｜ <a href="../article/2026-12-05-25eda718e2.html">全文（約 1 分鐘）</a> ｜ <a href="https://www.nasa.gov/image-article/artemis-iii-crew-inspects-orion/">原文網頁</a></p>
+</article>
+
+<article>
+  <h3>NASA, Italy to Provide Update on Moon Base Plans</h3>
+  <p class="summary">NASA 將於 12 月 8 日（週二）在義大利駐華盛頓大使館主辦的「義大利太空日」上，與義大利合作更新月球基地（Moon Base）計畫進展，由 NASA 局長 Jared Isaacman 率團出席。
+- 活動包含月球基地計畫負責人 Carlos García-Galán 與義大利太空局的簡報、媒體 Q&A，以及 Artemis III 組員的座談會。
+- 此舉凸顯 NASA 與義大利及國際、商業夥伴的合作，目標在本十年底前建立可持續的月球有人駐留，為日後前往火星等深太空任務奠基。</p>
+  
+  
+  <div class="qa">
+  
+  <details>
+    <summary>NASA 的「月球基地」計畫與過去的 Artemis 計畫有何不同？</summary>
+    <p>月球基地（Moon Base）是 NASA 推動的長期月球探索與基礎設施計畫，目標是建立持久的人類駐留並擴大月球上的科學與商業活動，相較於 Artemis 計畫偏向登月任務本身，Moon Base 更強調永續的基礎建設。</p>
+  </details>
+  
+  <details>
+    <summary>為什麼 NASA 選擇在義大利太空日宣布這項更新？</summary>
+    <p>因為 NASA 與義大利有重要的合作夥伴關係，透過義大利駐華盛頓大使館主辦的活動，雙方可共同展示在月球基地計畫上的合作進展。</p>
+  </details>
+  
+  <details>
+    <summary>Artemis III 組員是誰？他們會在活動中談什麼？</summary>
+    <p>Artemis III 組員包括 NASA 宇航員 Randy Bresnik、Frank Rubio、Andre Douglas，以及 ESA 宇航員 Luca Parmitano，他們將在下午的座談會中參與討論，分享與月球任務相關的內容。</p>
+  </details>
+  
+  </div>
+  
+  <p class="source">NASA Breaking News ｜ <a href="../article/2026-12-05-ef122db100.html">全文（約 1 分鐘）</a> ｜ <a href="https://www.nasa.gov/news-release/nasa-italy-to-provide-update-on-moon-base-plans/">原文網頁</a></p>
+</article>
+
+<article>
+  <h3>Sols 5091-5096: The Little Camera That Could</h3>
+  <p class="summary">NASA 好奇號火星車的下降影像儀 MARDI，原本只設計用來拍攝 2012 年降落蓋爾隕石坑時的影片，並未預期在地表使用；但在任務團隊靈活調整後，自約 Sol 300 起，每次行車後於黃昏時段拍攝，至今已累積超過 5000 個火星日的寶貴紀錄。
+- 最佳拍攝時機是日落後的暮光：漫射光避免強烈陰影，也減輕塵埃反射的干擾。
+- MARDI 影像可縫合成連續的「人行道」馬賽克，用於追蹤岩層、礦脈與多邊形裂隙地形的變化。
+- MARDI 的轉型是好奇號不斷自我進化、靈活創新的縮影，讓這輛火星車得以運作超過 14 年。</p>
+  
+  
+  <div class="qa">
+  
+  <details>
+    <summary>MARDI 為什麼原本不是設計來在火星地表使用的？</summary>
+    <p>MARDI 的主要任務是記錄好奇號從拋出隔熱罩到著陸的下降過程，因此它的設計只針對降落時的拍攝需求。工程團隊在著陸前並未驗證它能否承受地表環境，是後來科學團隊發現其價值才逐步批准地表使用。</p>
+  </details>
+  
+  <details>
+    <summary>為什麼要在一天中較晚的暮光時段拍攝 MARDI 影像？</summary>
+    <p>暮光時段的漫射光不會產生強烈陰影，能讓影像更均勻一致。同時柔和的光線也減少了陽光在下降過程中黏在鏡頭前的灰塵上散射造成的干擾。</p>
+  </details>
+  
+  <details>
+    <summary>MARDI 拍的「人行道馬賽克」在科學研究上有什麼用途？</summary>
+    <p>這些影像因視角與比例一致，可以縫合成連續的長條影像，讓科學家追蹤岩層的變化。還能觀察礦脈與結核的出現或消失，以及多邊形裂隙等地形特徵的分布。</p>
+  </details>
+  
+  </div>
+  
+  <p class="source">NASA Breaking News ｜ <a href="../article/2026-12-05-3ccd39102b.html">全文（約 2 分鐘）</a> ｜ <a href="https://science.nasa.gov/blog/sols-5091-5096-the-little-camera-that-could/">原文網頁</a></p>
+</article>
+
+
+<h2>長文 Long Reads</h2>
+
+<article>
+  <h3>When I vanished</h3>
+  <p class="summary">作者18歲時在癲癇發作前的先兆中體驗到自我、時間與內在對話的瞬間消失，留下純粹的當下覺知，此後15年他透過閱讀神經科學、神秘主義、哲學與冥想試圖理解並重返那份寂靜。後來他訪談哲學家 Thomas Metzinger，後者的「自我隧道」與「現象自我模型」理論讓他明白：自我只是大腦演化出的表徵而非實在，而意識異態正是瞥見隧道牆壁的機會。文章最終主張我們不必逃離自我隧道，而是要認出它只是經驗的其中一種形態，並呼喚一種兼顧自由與責任的「意識文化」。
+- 癲癇先兆＝瞥見自我模型的裂縫，既解放又伴隨創傷
+- 17世紀以來的客觀主義使第一人稱經驗在醫學上被視為臨床無關緊要
+- Metzinger 主張意識革命將推翻「自我是穩固實體」的天真實在論，需搭配意識素養與倫理框架</p>
+  
+  
+  <div class="qa">
+  
+  <details>
+    <summary>作者為什麼不接受醫師「一切正常、結案」的診斷？</summary>
+    <p>因為對他而言那不僅是神經系統的故障，而是整個意識被根本性地改變：身分消失、內在對話靜止、時間坍縮成永恆的當下，這些主觀意義無法被客觀的分類與藥物治療方案涵蓋。</p>
+  </details>
+  
+  <details>
+    <summary>Metzinger 的「自我隧道」概念如何解釋一般人對現實的經驗？</summary>
+    <p>他認為我們所見所感只是對豐富物理現實的低維度投影，是演化為了生存與社會階級而塑造的模型，而非現實本身；自我則是這個隧道中心的表徵，並非如重力般的客觀事實。</p>
+  </details>
+  
+  <details>
+    <summary>Metzinger 所謂的 Bewusstseinskultur（意識文化）包含哪些核心主張？</summary>
+    <p>它建立在兩個信念上：某些意識狀態能減輕痛苦值得培養、某些會增加痛苦應避免；以及在自由社會中，每人只要不傷害他人就可自由探索自己的心靈。他並倡議學校教冥想、長者在治療師陪伴下預演死亡等意識素養教育。</p>
+  </details>
+  
+  </div>
+  
+  <p class="source">Aeon ｜ <a href="../article/2026-12-05-a0daaa8b0a.html">全文（約 17 分鐘）</a> ｜ <a href="https://aeon.co/essays/what-altered-states-reveal-about-the-shape-of-the-mind">原文網頁</a></p>
+</article>
+
+<article>
+  <h3>‘They Should Be Dead’: How Snow Insects Survive Freezing Temps</h3>
+  <p class="summary">這篇文章的核心論點是：能在零下活動的雪蠅並非「更耐寒」，而是演化出多套分子機制讓牠們在別的昆蟲動彈不得的溫度下維持行動力。
+作者先梳理動物對抗冰晶的各種策略——溫帶昆蟲用甘油降冰點、南極蠓靠脫水、紅樹皮甲蟲把體液玻璃化——再指出雪蠅在約 -8 度就會結冰（甚至會自斷結冰的腿阻止蔓延），卻偏好在零下奔跑。
+研究團隊定序雪蠅基因組後發現，牠同時擁有類似南極魚抗凍蛋白、哺乳動物產熱基因，以及對活性氧壓力不敏感的受體等多種機制，堪稱「集各家大成」。
+結論落在：這些機制目前仍是待驗證的假說，科學家已用果蠅初步證實抗凍基因有效，但仍需直接測量體液冰點與粒線體產熱來確認。</p>
+  
+  
+  <div class="qa">
+  
+  <details>
+    <summary>雪蠅明明怕冰，為什麼還能被稱為「耐寒」的極端例子？</summary>
+    <p>雪蠅大約在 -8 度就會結冰，甚至會自斷結冰的腿避免冰晶擴散，所以牠們的冰耐受力其實不強。牠們的厲害之處在於能在其他昆蟲無法動彈的低溫下維持活動與奔跑。</p>
+  </details>
+  
+  <details>
+    <summary>其他動物對抗低溫的策略和雪蠅有什麼不同？</summary>
+    <p>溫帶昆蟲（如白蠟窄吉丁蟲幼蟲）靠累積甘油降低體液冰點；南極蠓靠冬天失去約 70% 體內水分來避免結冰；阿拉斯加紅樹皮甲蟲則把剩餘水分轉成玻璃態以耐受 -100 度。這些昆蟲多半進入休眠省能，而雪蠅卻不休眠、偏好在零下活動。</p>
+  </details>
+  
+  <details>
+    <summary>研究者如何找出雪蠅的抗凍機制，又有哪些尚未驗證的部分？</summary>
+    <p>團隊定序雪蠅基因組，比較其與南極蠓、果蠅等的基因表現，並用 AlphaFold 模型預測出結構類似南極魚抗凍蛋白的蛋白質。不過批評者指出仍需直接測量體液冰點、並以生化方式確認粒線體確實能產熱，才能證明這些基因真的發揮作用。</p>
+  </details>
+  
+  </div>
+  
+  <p class="source">Quanta Magazine ｜ <a href="../article/2026-12-05-ae5eaff0c1.html">全文（約 9 分鐘）</a> ｜ <a href="https://www.quantamagazine.org/they-should-be-dead-how-snow-insects-survive-freezing-temps-20261204/">原文網頁</a></p>
+</article>
+
+
+
+</div>
+</body>
+</html>

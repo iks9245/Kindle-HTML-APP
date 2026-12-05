@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>每日 AI 文摘 2026-12-04</title>
+<title>每日 AI 文摘 2026-12-05</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="f-serif z-medium">
 <div class="page">
 <p class="prefs"><a href="index-s.html">小</a><span class="pref-on">中</span><a href="index-l.html">大</a><a class="pref-family" href="index-sans.html">切換為無襯線</a></p>
 
-<h1>每日 AI 文摘 2026-12-04</h1>
+<h1>每日 AI 文摘 2026-12-05</h1>
 <p class="meta">
-2026-12-04
+2026-12-05
 
  ｜ <a href="archive/index.html">存檔列表</a>
  ｜ <a href="deepread.html">每日深讀</a>
@@ -25,7 +25,7 @@
 
 <div class="brief">
 <p class="brief-label">主編導讀</p>
-<p>今日的新聞主軸圍繞在「加密與資安的代價」：NSA 警告 AI 可能威脅現有加密，八家科技公司連同 Tailscale、Chrome 相繼推進後量子密碼升級，與此同時 OpenAI 募資遇冷、Anthropic 崛起，凸顯 AI 產業在狂熱後開始償付財務與「知識債」的隱性成本。地緣政治方面，胡塞組織在沙烏地境內的襲擊造成敘利亞海軍司令等四名軍官喪生，俄羅斯核子設施事故與黃仁勳在參議院聽證會承認晶片遭走私，都為全球安全形勢增添變數。NASA 方面則是人事與成果並進：Artemis II 重返大氣層數據與 HyTEC 混合引擎推進載人太空計畫，Lori Glaze 退休交棒，BepiColombo 則成功進入水星軌道。</p>
+<p>今日新聞的主軸圍繞在人工智慧與科技產業的雙面性：輝達因內部控制重大缺陷推遲季報，加上黃仁勳在國會遭跨黨派質疑、卻獲川普公開力挺，凸顯 AI 晶片巨頭高速擴張下的治理與合規危機；與此同時，OpenAI Dot 未經指示便主動找出常數重量碼新下界，則讓人驚艷於 AI agent 的自主性潛力。另一條科技線是 Google 即將停用 ECDSA P-256 長期憑證所引發的金鑰升級警訊，提醒各界盤點 SSH 與 PGP 金鑰。太空方面，NASA 與義大好奇號的 MARDI 相機在逾五千個火星日後仍持續產出地表變化紀錄，與此呼應的是好奇號小相機超齡服役的靈活創新；此外波頓因非法保留機密資料被判刑、以及探討自我與意識本質的深度文章，為今日增添了政治與人文的反思層次。</p>
 </div>
 
 
@@ -35,578 +35,309 @@
 <h2>科技 Tech</h2>
 
 <article>
-  <h3>Post-quantum key exchange in Tailscale v1.106</h3>
-  <p class="summary">Tailscale 在 2026 年 12 月當週發布 v1.106 客戶端，在 NSA 同月 2 日呼籲國家安全系統加速轉向後量子密碼（PQC）之際，為使用者流量加入混合式握手保護。兩台皆升級到 v1.106 以上的裝置建立隧道時，會在標準 WireGuard 握手之外，額外加入短暫的 ML-KEM-768 金鑰交換，即使日後量子電腦破解 WireGuard，過去錄下的流量仍受保護。
-- 任一方未升級則退回標準 WireGuard 握手，攻擊者必須同時破解 WireGuard 與 ML-KEM-768 才能還原金鑰
-- 該協議變更經密碼學家 Deirdre Connolly 審閱，是 Tailscale PQC 轉型的第一步，預計明年持續推進
-- 應對「先蒐集、日後解密」（harvest now, decrypt later）攻擊，與主流瀏覽器在 TLS 上的混合式 PQC 策略相似</p>
+  <h3>My OpenAI Dot made a discovery without me asking</h3>
+  <p class="summary">2026年12月4日下午4點，作者的 OpenAI Dot（2026年9月推出的常開型 AI agent）在未經任何新指令的情況下，主動通知作者：它找到了 A(32,12,15) 常數重量碼的 633 字新下界，高於 Brouwer 表列的 630。Dot 是在監控到 Drake Stapleton 兩天前（12月2日）公布的 630 字碼後，自行以 CPU（宿主 JavaScript runtime，約12秒找到、17秒驗證完畢）執行交換搜尋而得出結果，作者依指示重建並獨立驗證了 A(32,12,15) ≥ 633。
+- 關鍵重點：
+- Dot 的主動性（autonomy）令人驚訝——作者從未要求它改進該碼的界，但它基於舊的興趣脈絡自行發起搜尋。
+- 這只是已知下界（lower bound）的提升，並未證明 633 是最優值。
+- 由於 dot 使用持久性聊天介面，作者難以確定此舉是否源自數月前發過的提示。</p>
   
   
   <div class="qa">
   
   <details>
-    <summary>為什麼現在要擔心「先蒐集、日後解密」的攻擊？</summary>
-    <p>攻擊者可以先把加密流量錄下來存好，等到未來量子電腦成熟、能破解現行密碼系統時再解密。因此就算現在的 WireGuard 還安全，也必須提前部署後量子保護來守住過去的流量。</p>
+    <summary>什麼是常數重量碼（constant-weight code），A(32,12,15) 又代表什麼意思？</summary>
+    <p>常數重量碼是一組等長的字，每個字的 1 個位元數（重量）都相同，且任意兩字之間的最小距離有下限；A(n,d,w) 表示長度 n、最小距離 d、重量 w 的最大字數。因此 A(32,12,15) 意指長度 32、重量 15、最小距離 12 的常數重量碼最多可含多少字，目前只知道下界 ≥ 633，上界仍未知。</p>
   </details>
   
   <details>
-    <summary>所謂「混合式握手」具體是怎麼運作的？</summary>
-    <p>在原有 WireGuard 的金鑰交換之外，額外加入一次短暫的 ML-KEM-768 金鑰交換，兩者產生的金鑰結合使用。只要其中一套密碼系統尚未被破解，最終的加密金鑰就仍然安全。</p>
+    <summary>Dot 是用什麼方式找到這個 633 字的新碼的？</summary>
+    <p>它以 Stapleton 已公布的 630 字碼為種子，列出其仿射跨度中的 2^20 個字、篩出 285,139 個重量 15 的字，再尋找相容的「移出三字、移入四字」交換。整個搜尋與驗證只用宿主 JavaScript runtime 的普通 CPU，找到 633 約花 12 秒、後續掃描與驗證約 17 秒，未使用 GPU 或額外付費算力。</p>
   </details>
   
   <details>
-    <summary>如果其中一台裝置還沒升級到 v1.106 會怎樣？</summary>
-    <p>連線會自動退回標準的 WireGuard 握手，也就是沒有後量子保護。Tailscale 採用漸進式部署，等雙方都升級後才啟用混合式握手。</p>
+    <summary>這個發現的自主性對使用者意味著什麼？作者為何難以判斷 dot 的動機來源？</summary>
+    <p>作者認為最起碼他從未指示 dot 去改進常數重量碼的界，dot 卻基於對其研究興趣的了解主動搜尋，顯示 agent 可能在使用者未明確要求下自行採取行動。但由於 dot 採用持久性聊天介面，過去數月的提示會延續在對話脈絡中，作者難以確定此次主動性究竟是源自舊提示還是真正的自主決策。</p>
   </details>
   
   </div>
   
-  <p class="source">Hacker News ｜ <a href="article/2026-12-04-7a1fb5cf26.html">全文（約 1 分鐘）</a> ｜ <a href="https://tailscale.com/blog/pqc-key-exchange">原文網頁</a></p>
+  <p class="source">Hacker News ｜ <a href="article/2026-12-05-f85323e6db.html">全文（約 2 分鐘）</a> ｜ <a href="https://echo.ls/dots-cwc/">原文網頁</a></p>
 </article>
 
 <article>
-  <h3>Prelude 9B open European model</h3>
-  <p class="summary">OpenEuroLLM 聯盟於 2025 年底發布首個官方開源模型 Prelude 9B——一個 9B 參數、僅支援文字的稠密基礎模型，這對歐洲建立自主的 AI 基礎設施具有重要意義。
-• 全面開源：包含基礎模型、多個 checkpoint、訓練資料、訓練程式碼與評測結果，全部採用 Apache 2.0 授權。
-• 架構與訓練：沿用 Qwen 3 架構，在歐洲超級電腦 Leonardo（CINECA）上以 1,024 顆 GPU、約 10 兆 tokens 訓練完成，並自行開發針對歐洲語言的 256k tokenizer。
-• 訓練資料涵蓋 35 種語言（80% 為英語、數學與程式碼，其餘 20% 分散於其他語言），在多語基準測試中表現位居開源模型前列。
-• 注意：此為基礎模型，尚未經過指令微調與安全過濾，不應直接作為聊天機器人部署。</p>
+  <h3>Nvidia Delays Quarterly Report Due to Material Weaknesses in Internal Controls</h3>
+  <p class="summary">輝達（Nvidia）宣布推遲原定的季度財報發布，原因是內部控制存在重大缺陷（material weaknesses），此舉引發市場對這家 AI 晶片龍頭財務把關機制的關注。
+- 輝達因內部控制重大缺陷而推遲季度財報，為科技業罕見情況。
+- 此事凸顯快速擴張下的內控與合規風險，可能影響投資人信心。</p>
   
   
   <div class="qa">
   
   <details>
-    <summary>OpenEuroLLM 是什麼組織？為什麼要開發歐洲自己的語言模型？</summary>
-    <p>OpenEuroLLM 是一個由歐盟數位歐洲計畫（Digital Europe Programme）共同資助的歐洲開源大型語言模型聯盟。開發歐洲自主的語言模型是為了減少對美國和中國科技公司的依賴，確保歐洲在 AI 時代擁有技術主權，並更好地服務歐洲的多語言環境。</p>
+    <summary>什麼是財務報告中的「重大缺陷」（material weaknesses），它代表什麼意思？</summary>
+    <p>重大缺陷是指公司的內部控制制度中，可能導致財務報表出現重大錯報而無法及時防範或偵測的缺失。出現此類缺陷通常意味著公司的財務資訊可靠性可能受到質疑。</p>
   </details>
   
   <details>
-    <summary>Prelude 9B 的「基礎模型」與「指令微調模型」有什麼差別？</summary>
-    <p>基礎模型（base model）只學習預測下一個 token，沒有對話能力、不會拒絕不當請求，也不會遵循人類指令。指令微調模型（instruct model）則是在基礎模型上進一步訓練，使其能理解並回應用戶的指令，適合直接作為聊天機器人使用。Prelude 目前只釋出基礎模型，指令微調版本將在數週內發布。</p>
+    <summary>輝達推遲財報發布會對投資人和市場造成什麼影響？</summary>
+    <p>推遲財報可能引發投資人對公司財務透明度與治理品質的擔憂，短期內或對股價造成壓力。此外，延遲也可能影響依賴財報數據的分析師與機構投資人的決策時程。</p>
   </details>
   
   <details>
-    <summary>Prelude 為什麼採用 Qwen 3 架構？這代表什麼意義？</summary>
-    <p>Prelude 沿用 Qwen 3 的架構（36 層、稠密解碼器、RoPE、WSD 訓練等），代表開發團隊選擇了一個已被驗證有效且高效的設計，而非從零開始。這讓團隊能將更多精力放在歐洲特有的資料收集、tokenizer 開發和超級電腦訓練等差異化優勢上。</p>
+    <summary>為什麼一家像輝達這樣營收快速成長的科技公司會出現內控缺陷？</summary>
+    <p>快速擴張期間，業務複雜度與交易量急劇增加，原有的內控流程可能無法跟上成長速度，從而產生漏洞。這在高速成長的科技公司中並不罕見，尤其當收購、新產品線或全球業務迅速增加時。</p>
   </details>
   
   </div>
   
-  <p class="source">Hacker News ｜ <a href="article/2026-12-04-27013ee30f.html">全文（約 2 分鐘）</a> ｜ <a href="https://openeurollm.eu/blog/prelude-announcement">原文網頁</a></p>
+  <p class="source">Hacker News ｜ <a href="article/2026-12-05-6ad38c6e98.html">全文（約 1 分鐘）</a> ｜ <a href="https://www.wsj.com/finance/regulation/nvidia-delays-quarterly-report-due-to-material-weaknesses-in-internal-controls-4543b645">原文網頁</a></p>
 </article>
 
 <article>
-  <h3>Intellectual Debt After Generative AI</h3>
-  <p class="summary">愛爾蘭科克大學英語與數位人文學講師 James O’Sullivan 於 2025 年撰文指出，生成式 AI 正讓「知識債」(intellectual debt) 變成知識工作的日常：2022 年 11 月 OpenAI 推出 ChatGPT 後，人們廣泛依賴它完成各類任務，卻累積了難以解釋的隱性代價。
-- 1992 年 Ward Cunningham 提出「技術債」比喻；2019 年 Jonathan Zittrain 將其延伸為「知識債」——實用優先於理解。
-- MIT Media Lab 2025 年 6 月研究發現，使用 ChatGPT 寫論文者腦電連結降低、記憶與所有感變弱，形成「認知債」。
-- 作者呼籲：大學應搭配口試或監督式任務，機構應保障新人自行解題的時間，個人不應為自己不理解的內容署名。</p>
+  <h3>How to find and upgrade SSH and PGP keys using P‑256, ED25519, and Curve25519</h3>
+  <p class="summary">Google 宣布自 2027 年 3 月 17 日起不再接受使用 ECDSA P-256 曲線的長期根與中間 CA 憑證，這被視為 256 位元橢圓曲線可能已被昂貴地破解的強烈跡象，並將影響約 25% 的網路流量。由於 SSH 與 PGP 金鑰同樣屬於長期使用的金鑰，作者建議在三個月內盤點並升級系統上使用 P-256、ED25519 與 Curve25519 的金鑰。
+- 可用 ssh-add -L 與 gpg -k 搭配 grep 指令找出需要升級的金鑰
+- 若服務尚不支援量子安全金鑰（ML-DSA），可先改用 P-384 或 RSA-4096 作為過渡方案</p>
   
   
   <div class="qa">
   
   <details>
-    <summary>「知識債」與「技術債」有什麼差別？</summary>
-    <p>技術債指匆促寫出的不優雅程式碼，日後需花時間修補；知識債則指依賴無法解釋其運作原理的實用知識（如藥物或 AI 輸出），理解的部分被拖欠。兩者都可用「欠債」比喻：短期有利，長期不還會累積利息。</p>
+    <summary>Google 為什麼要停用 P-256 憑證？</summary>
+    <p>Google 宣布 2027 年 3 月 17 日後不再接受使用 ECDSA P-256 曲線的長期 CA 憑證，這被解讀為 256 位元橢圓曲線可能已被昂貴地破解的強烈跡象。此舉約在 100 天後生效，將影響約 25% 的網路流量。</p>
   </details>
   
   <details>
-    <summary>為什麼說生成式 AI 讓知識債從「刻意選擇」變成「例行公事」？</summary>
-    <p>過去機構只在特定目的下採用系統，須有人刻意導入工作流程並決定要問什麼；如今大型語言模型普及後，幾乎所有任務都能交給 AI，知識債的累積變得無處不在且不假思索。</p>
+    <summary>目前有哪些量子安全的替代金鑰選項？</summary>
+    <p>理想的選擇是 ML-DSA（如 mldsa44-ed25519）這類後量子金鑰，但 OpenSSH 10.6p2 才加入支援，且 GitHub 尚未支援 SSH 的 ML-DSA。在全面支援前，可先用 P-384 或 RSA-4096 作為過渡方案。</p>
   </details>
   
   <details>
-    <summary>蘇格拉底在《斐德羅》中對書寫文字的擔憂，如何與生成式 AI 關聯？</summary>
-    <p>蘇格拉底認為書寫文字需要作者在場為其辯護，而生成式 AI 恰好能回應任何反駁，看似替文字辯護。但這些回應只是延長對話，並不代表有人真正理解該主張或願意承擔後果，因此還債責任仍落在署名者與機構身上。</p>
+    <summary>升級金鑰時有哪些常見陷阱需要注意？</summary>
+    <p>硬體金鑰（-sk 結尾）的長度是固定的，OpenSSH 會忽略 -b 選項，因此生成後需確認確實使用 P-384。此外，密碼管理器（如 Bitwarden）可能只支援部分金鑰類型，升級前應先確認相容性，並記得註銷舊金鑰。</p>
   </details>
   
   </div>
   
-  <p class="source">Hacker News ｜ <a href="article/2026-12-04-f199246e99.html">全文（約 21 分鐘）</a> ｜ <a href="https://www.noemamag.com/intellectual-debt-after-generative-ai/">原文網頁</a></p>
-</article>
-
-<article>
-  <h3>OpenAI Is Struggling to Raise Capital: "Air has come out of the bubble"</h3>
-  <p class="summary">根據《金融時報》報導，OpenAI 於 2025 年 9 月起試圖募資，目標從 300 億美元、估值逾 1.4 兆美元下修至 200 億美元，卻仍因需求疲弱而卡關；與此同時主要對手 Anthropic 成功募得創紀錄的 810 億美元。投資人質疑 OpenAI 的財務不透明與燒錢速度，使這家過去四年來總能超額完成募資的 AI 巨頭罕見地陷入募資困境。
-- OpenAI 上季營運虧損達 135 億美元，超過 Anthropic 歷年累計虧損
-- Anthropic 憑企業市場與 AI 代理工具搶占優勢，OpenAI 消費者導向策略反證效果不彰
-- 整體 AI 產業面臨支出疑慮與監管收緊壓力，投資人感嘆「泡沫裡的空氣已被擠出」</p>
-  
-  
-  <div class="qa">
-  
-  <details>
-    <summary>OpenAI 為什麼這次募資會遇上困難？</summary>
-    <p>投資人對其財務揭露不透明、燒錢速度過快感到不滿，加上其公布的年化營收數字在一個月內大幅下修近 200 億美元，動搖了市場信心。此外，整個 AI 產業正經歷回檔，監管可能收緊也讓投資人趨於保守。</p>
-  </details>
-  
-  <details>
-    <summary>Anthropic 是怎麼後來居上超越 OpenAI 的？</summary>
-    <p>Anthropic 專注企業市場，以高階 AI 代理與程式編碼工具建立穩固地位，商業模式更具成本效益。相較之下 OpenAI 走消費者導向路線成效不彰，最終主要營收仍依賴企業銷售，反而失去先發優勢。</p>
-  </details>
-  
-  <details>
-    <summary>這波募資困難對 OpenAI 和整個 AI 產業代表什麼意義？</summary>
-    <p>對 OpenAI 而言，這標誌著投資人開始用更嚴苛的標準檢視其獲利能力與財務紀律，不再是盲目追捧。對產業來說，「泡沫裡的空氣已被擠出」的說法暗示 AI 估值可能正在修正，資金將更集中於具體商業成效的公司。</p>
-  </details>
-  
-  </div>
-  
-  <p class="source">Hacker News ｜ <a href="article/2026-12-04-0f95fa92ee.html">全文（約 2 分鐘）</a> ｜ <a href="https://futurism.com/artificial-intelligence/openai-financial-trouble">原文網頁</a></p>
-</article>
-
-<article>
-  <h3>NixOS 26.11</h3>
-  <p class="summary">NixOS 發布團隊 Scrumplex 與 yayayayaka 於 2025 年 11 月正式發表 NixOS 26.11「Zokor」，這是由 3348 位貢獻者完成、共 73910 次提交的 Linux 發行版，該版本將提供錯誤修正與安全性更新至 2027-06-30，而舊版 26.05「Yarara」已正式棄用，將於 2026-12-31 後停止安全性更新。
-- Nixpkgs 新增 8486 個套件、更新 23965 個既有套件，並移除 3098 個過時套件
-- 新增 135 個模組與 2276 個配置選項；GNOME 更新至 51 版，GCC 更新至 16 版，LLVM 維持 21 版
-- 下一版本為 NixOS 27.05「Axolotl」</p>
-  
-  
-  <div class="qa">
-  
-  <details>
-    <summary>為什麼 NixOS 使用日期作為版本號，而且維護期只有七個月？</summary>
-    <p>NixOS 採用日期命名（如 26.11 代表 2026 年 11 月），每個版本僅維護約七個月，讓開發團隊能集中資源在最新版本上，並促使使用者定期升級以取得最新的套件與安全更新。</p>
-  </details>
-  
-  <details>
-    <summary>NixOS 與其他 Linux 發行版最大的不同是什麼？</summary>
-    <p>NixOS 的核心特色是「宣告式組態管理」，使用者以設定檔描述整個系統狀態，並透過可組合的設定模組與整合測試來管理複雜的分散式系統。此外，其底層的 Nix 套件管理器與 Nixpkgs 也可在其他 Linux 系統和 macOS 上使用。</p>
-  </details>
-  
-  <details>
-    <summary>GNOME 51 和 GCC 16 的更新對使用者有什麼實際影響？</summary>
-    <p>GNOME 51 改進了圖形技術與效能，對桌面使用者的視覺體驗與流暢度有直接改善。GCC 16 則為 C 語言編譯器的主要版本更新，對開發者而言代表更佳的標準支援與最佳化能力。</p>
-  </details>
-  
-  </div>
-  
-  <p class="source">Hacker News ｜ <a href="article/2026-12-04-4ec7c84b0f.html">全文（約 2 分鐘）</a> ｜ <a href="https://nixos.org/blog/announcements/2026/nixos-2611/">原文網頁</a></p>
-</article>
-
-<article>
-  <h3>Keeping HTTPS Connections Safe in Chrome</h3>
-  <p class="summary">Google 宣布自 2027 年 3 月 15 日起，Chrome 將不再信任使用 ECDSA P-256（secp256r1）金鑰的憑證機構（CA），相關網站須在此之前換發由其他 CA 簽發的新憑證，否則使用者造訪時會看到全頁警告。此舉是 Chrome 推動網頁全面導入後量子密碼學（PQC）的一環，旨在提前防範量子電腦對現有加密的威脅。
-- 受影響網站營運者應儘早與 CA 或主機供應商合作換發憑證，並將伺服器金鑰遷離 ECDSA P-256。
-- Chrome 亦建議改用混合式 ML-KEM 金鑰交換（X25519MLKEM768），並預計於明年初支援 Merkle Tree Certificates（MTCs）以完成後量子驗證。</p>
-  
-  
-  <div class="qa">
-  
-  <details>
-    <summary>為什麼 Chrome 要停止信任 ECDSA P-256 的 CA 金鑰？</summary>
-    <p>ECDSA P-256 屬傳統橢圓曲線密碼，將來可能被量子電腦破解。為了讓整個網頁生態提前做好準備，Google 決定以停用的方式迫使網站加速遷移到後量子密碼學（PQC）方案。</p>
-  </details>
-  
-  <details>
-    <summary>如果我的網站在 2027 年 3 月 15 日前沒有換發憑證，會發生什麼事？</summary>
-    <p>Chrome 會在使用者造訪該網站時顯示全頁警告介面，提醒連線不受信任，可能導致流量流失與信任受損。因此網站營運者應儘早確認憑證鏈是否含 P-256 CA 並換發新憑證。</p>
-  </details>
-  
-  <details>
-    <summary>Merkle Tree Certificates（MTCs）是什麼，為什麼它對後量子時代很重要？</summary>
-    <p>MTCs 是一種以 Merkle 樹結構壓縮憑證資訊的機制，可大幅減少 TLS 連線時需傳輸的憑證大小，是支援後量子驗證的關鍵技術。Chrome 與其他主要瀏覽器都已宣布支援，預計明年初提供，相關互通測試正在進行中。</p>
-  </details>
-  
-  </div>
-  
-  <p class="source">Hacker News ｜ <a href="article/2026-12-04-9cef87e0fc.html">全文（約 1 分鐘）</a> ｜ <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">原文網頁</a></p>
+  <p class="source">Hacker News ｜ <a href="article/2026-12-05-7d5f5749e8.html">全文（約 3 分鐘）</a> ｜ <a href="https://sethmlarson.dev/how-to-find-and-upgrade-256-bit-curve-keys">原文網頁</a></p>
 </article>
 
 
 <h2>國際 World</h2>
 
 <article>
-  <h3>Jensen Huang says AI chips were smuggled into China in bruising Senate hearing</h3>
-  <p class="summary">Nvidia執行長黃仁勳於2026年在美國參議院銀行委員會一場長達三小時、兩黨齊聲炮轟的聽證會上作證，承認他相信Nvidia先進AI晶片確有被走私進入中國，但強調洩漏並非來自Nvidia直接出貨，而是發生在供應鏈中下游。
-- 聽證會同時聚焦他與中國籍女子Alice Huang的婚外情，以及她所關聯的Megaspeed公司（Nvidia在東南亞最大買家）涉嫌協助將晶片轉運至中國，美國自2024年起已對此展開調查。
-- 黃仁勳承認「電腦確實夾帶我們的晶片被走私」，並表示「我本該更加謹慎」；參議院委員會隨後表決將傳喚Nvidia董事會以查核其證詞。</p>
+  <h3>Ex-Trump adviser John Bolton jailed for mishandling classified material</h3>
+  <p class="summary">78歲的美國前國家安全顧問約翰‧波頓（John Bolton）因非法保留機密資訊，於2025年被判處六個月監禁，並須繳納225萬美元罰款、喪失聯邦退休金，將於2月8日自動報到服刑。波頓承認在離任後以私人帳號將含最高機密的日記寄給妻女，並用於其回憶錄。
+- 檢方原本求刑五年，法官指其「本應更清楚」，但也承認其罪行較其他高官同類案件為輕。
+- 波頓曾在法庭上就過去批評希拉蕊私用電子郵件的言論表示後悔，自認「雙重標準」令他蒙羞。
+- 川普事後在Truth Social稱波頓為「徹頭徹尾的卑鄙小人」。</p>
   
   
   <div class="qa">
   
   <details>
-    <summary>Megaspeed是什麼樣的公司，為什麼會成為爭議焦點？</summary>
-    <p>Megaspeed是Nvidia在東南亞最大的晶片買家，並在馬來西亞經營資料中心，美國當局自2024年起就懷疑它協助將先進晶片轉運至中國而展開調查。Nvidia在2025年6月因一次實地查訪中對方不願讓其查看部分箱子，而將Megaspeed列入「禁止出貨名單」。</p>
+    <summary>波頓是誰，為什麼他的案件備受關注？</summary>
+    <p>波頓是資深鷹派新保守主義者，曾服務於雷根、老布希、小布希政府，並在川普第一任期擔任國家安全顧問，2019年因外交政策分歧被解職。他後來出版回憶錄批評川普，如今因洩露機密而入獄，格外引人注目。</p>
   </details>
   
   <details>
-    <summary>Alice Huang是誰，她與黃仁勳及這起事件有何關聯？</summary>
-    <p>Alice Huang是一名比黃仁勳年輕20歲的中國籍女商人，與黃仁勳有婚外情關係，且美國官員指控她與中國情報機構有關聯。她的公司Megaspeed涉嫌轉運Nvidia晶片至中國，因此成為聽證會上反覆質詢的重點。</p>
+    <summary>波頓具體做了什麼違法的事？</summary>
+    <p>他被指控在離任後以非政府的私人帳號，將載有最高機密的白宮日記式回憶寄給妻子與女兒，並在回憶錄中大量使用這些機密內容。他承認非法保留機密資訊的罪名，以換取檢方的認罪協議。</p>
   </details>
   
   <details>
-    <summary>這場聽證會對Nvidia及美國AI晶片出口管制政策可能帶來什麼後續影響？</summary>
-    <p>參議院兩黨罕見地一致批評黃仁勳危害國家安全，委員會並表決將傳喚Nvidia董事會以查核證詞，顯示政治壓力正升高。這可能促使美國政府加強對AI晶片出口與供應鏈的管制與稽核，也使Nvidia面臨更嚴格的監管審視。</p>
+    <summary>法官判決時反映了什麼更大的問題？</summary>
+    <p>法官指華府長期存在「兩套標準」——高官往往獲得寬大處理，基層公務員卻面臨嚴厲刑罰，此判決意在傳達不分職級皆須為洩密負責。檢方也刻意引用波頓過去批評希拉蕊電郵門的言論，凸顯其雙重標準。</p>
   </details>
   
   </div>
   
-  <p class="source">BBC World News ｜ <a href="article/2026-12-04-91357d3317.html">全文（約 4 分鐘）</a> ｜ <a href="https://www.bbc.co.uk/news/articles/cmrrgn7k29wdo?at_medium=RSS&at_campaign=rss">原文網頁</a></p>
+  <p class="source">BBC World News ｜ <a href="article/2026-12-05-b321d7bd11.html">全文（約 4 分鐘）</a> ｜ <a href="https://www.bbc.co.uk/news/articles/cwvg2ryy4np3o?at_medium=RSS&at_campaign=rss">原文網頁</a></p>
 </article>
 
 <article>
-  <h3>Tech companies issue urgent call for advanced security over AI threat</h3>
-  <p class="summary">OpenAI、Anthropic、Microsoft、Google 等八家大型科技公司聯合發布聲明，呼籲各組織「盡快」升級加密系統，因美國國家安全局（NSA）警告：領先 AI 公司近期有未公開的發現，可能對保護敏感資訊的加密構成「重大威脅」。Anthropic 表示其最新 AI 模型已在先進加密技術中發現潛在漏洞，但目前尚不構成實務威脅。
-
-- NSA 強調目前並非「立即且廣泛的威脅」，並持續建議組織改用抗量子加密（post-quantum cryptography）。
-- 英國政府與前 NCSC 首長呼籲保持鎮定，指出現有指引已要求 2031 年前完成最緊急的加密升級。</p>
+  <h3>Trump defends Jensen Huang day after Nvidia CEO's grilling in Congress</h3>
+  <p class="summary">美國總統川普於2024年週五公開力挺Nvidia執行長黃仁勳，稱在參議院銀行委員會聽證會上「沒看到任何犯罪行為」，與國會議員跨黨派的強烈批評形成對比。
+- 黃仁勳本週第二次出席國會聽證，被質疑與疑似中國間諜Alice Huang的關係，以及Nvidia最先進晶片是否違反出口管制流入中國。
+- Nvidia週五股價收跌8%，並推遲向SEC提交10-Q季報，坦承正在調查黃仁勳婚外情是否違反美國法律及公司行為準則。
+- 國會議員批評不休，下週黃仁勳將再赴眾議院情報委員會作證，參議院也擬傳喚商務部長及Nvidia全體董事會。</p>
   
   
   <div class="qa">
   
   <details>
-    <summary>為什麼 AI 的進展會對現有加密系統構成威脅？</summary>
-    <p>長久以來已知未來的量子電腦可能破解目前保護敏感資料的加密系統，但外界擔心 AI 的進展可能加速發現現有加密的弱點，讓威脅提早到來。最新的 AI 模型已能加速傳統電腦破解加密的能力，使原本預期的「Q-Day」（量子電腦問世之日）可能提前。</p>
+    <summary>川普為何在此時公開力挺黃仁勳？</summary>
+    <p>川普認為黃仁勳是美國少數的「天才人物」，必須加以保護，且Nvidia是全球最重要的公司之一，失去領導人可能迅速崩潰。他也強調贏得AI（超級智慧）競賽就能主導全球，而美國仍領先中國。</p>
   </details>
   
   <details>
-    <summary>既然有 AI 威脅，為什麼有些專家呼籲大家不必驚慌？</summary>
-    <p>NSA 表示這些發現並非「立即且廣泛的威脅」，Anthropic 也說現有漏洞對「今日的安全系統」尚無實務威脅。前 NCSC 首長 Ciaran Martin 批評過度渲染的言論，指出 NCSC 現有指引已給予組織到 2031 年完成最緊急加密升級的時間，按時程執行即可大幅提高防護機率。</p>
+    <summary>黃仁勳被質疑的具體爭議是什麼？</summary>
+    <p>黃仁勳被質疑與被懷疑是中國間諜的Alice Huang有婚外情，以及這段關係是否使Nvidia最先進晶片繞過出口管制流入中國。黃仁勳承認相信電腦確實夾帶晶片被走私，但歸咎於供應鏈的複雜性。</p>
   </details>
   
   <details>
-    <summary>「後量子密碼學」是什麼，為什麼各國現在就開始推動？</summary>
-    <p>後量子密碼學（post-quantum cryptography）是專為抵禦量子電腦攻擊而設計的新加密方法。NSA 認為拖延升級會暴露敏感資訊、增加成本並影響關鍵系統，因此建議組織在數年內逐步遷移；英國 NCSC 也強調擁有高價值資料、運行關鍵系統的組織必須儘早轉換。</p>
+    <summary>Nvidia目前面臨哪些後續調查與法律風險？</summary>
+    <p>Nvidia已推遲提交10-Q季報，正調查黃仁勳的婚外情是否違反美國法律、公司行為準則及利益衝突政策，並會審查是否違反出口管制規則。公司還承認存在內部控制「弱點」，且國會擬傳喚商務部長及Nvidia整個董事會作證。</p>
   </details>
   
   </div>
   
-  <p class="source">BBC World News ｜ <a href="article/2026-12-04-e79e1d658c.html">全文（約 4 分鐘）</a> ｜ <a href="https://www.bbc.co.uk/news/articles/cm9w9xrkqk5no?at_medium=RSS&at_campaign=rss">原文網頁</a></p>
-</article>
-
-<article>
-  <h3>Naval chief was killed during Saudi exercise, Syria says, as Houthis claim attack</h3>
-  <p class="summary">葉門胡塞組織近期對沙烏地阿拉伯發動多次攻擊；沙烏地與敘利亞官方週四表示，包括海軍司令在內的四名敘利亞軍官在沙烏地一處海軍基地的聯合演習中喪生，官方起初稱是「意外事故」，但敘國官員向路透社透露實為胡塞組織的飛彈打擊所致，胡塞組織亦承認攻擊了沙國境內軍事基地。
-- 沙烏地與敘利亞11月初簽署防務合作協議，敘國已派遣軍事顧問赴沙國，並考慮增派數千兵力協助沙國對抗受伊朗支持的胡塞組織。
-- 胶塞組織同日還宣布攻擊利雅得機場、東西輸油管泵站及電廠，並稱在吉贊、阿西爾省的兩個營地造成大批沙國軍官傷亡，沙國尚未回應。</p>
-  
-  
-  <div class="qa">
-  
-  <details>
-    <summary>敘利亞軍官為何會出現在沙烏地阿拉伯的海軍演習中？</summary>
-    <p>沙烏地與敘利亞在今年11月初簽署了防務合作協議，敘國已開始派遣軍事顧問赴沙國協助訓練，並正考慮是否增派數千名部隊，幫助沙國對抗胡塞組織的攻擊。</p>
-  </details>
-  
-  <details>
-    <summary>各方對這起事件的說法有何不同？</summary>
-    <p>沙烏地與敘利亞官方最初表示這是演習中的「意外事故」，但敘利亞官員向路透社透露軍官實際死於胡塞組織的飛彈打擊，胡塞組織軍事顧問也承認向邊境附近的沙國軍事基地發射了彈道飛彈。</p>
-  </details>
-  
-  <details>
-    <summary>胡塞組織為何持續攻擊沙烏地阿拉伯？</summary>
-    <p>葉門內戰自2014年爆發、2015年沙國聯軍介入後不斷升級；胡塞組織自今年7月起以「海上封鎖」為由攻擊沙國機場、油設施與紅海油輪，聲稱是報復沙國對其領地的封鎖及空襲。</p>
-  </details>
-  
-  </div>
-  
-  <p class="source">BBC World News ｜ <a href="article/2026-12-04-79e6a29c5f.html">全文（約 3 分鐘）</a> ｜ <a href="https://www.bbc.co.uk/news/articles/cmwy8161dg59o?at_medium=RSS&at_campaign=rss">原文網頁</a></p>
-</article>
-
-<article>
-  <h3>Five dead in serious incident at Russian nuclear centre, officials say</h3>
-  <p class="summary">俄羅斯國家核子科學研究中心（VNIIEF）位在莫斯科東南方約370公里的封閉城市薩羅夫（Sarov），2024年11月21日（週五）晚間在一座非核生產設施進行例行維護時發生事故，緊急部門確認造成5人死亡。官方稱該區域已「局部化」、輻射量在正常範圍內且對人與環境無威脅，但因薩羅夫是限制進入的封閉城市，外界難以查證，資訊僅限官方聲明。
-- 事發地屬俄國國營核能企業Rosatom旗下，薩羅夫被視為蘇聯原子彈誕生地，且自俄烏戰爭全面爆發以來，該中心已遭EU、英國與美國制裁。
-- 克宮發言人裴斯科夫（Dmitry Peskov）表示傷亡確實發生，當局將優先協助罹難者家屬。</p>
-  
-  
-  <div class="qa">
-  
-  <details>
-    <summary>薩羅夫為什麼會是個難以取得資訊的封閉城市？它與蘇聯原子彈有何關聯？</summary>
-    <p>薩羅夫（Arzamas-16）是蘇聯時期的秘密核武器城市，對外封閉、進入需特別許可，因此外界很難查證當地發生的事故細節。它被視為蘇聯原子彈的誕生地，至今仍是俄國核武研發的核心基地之一。</p>
-  </details>
-  
-  <details>
-    <summary>這次事故是否造成輻射外洩？</summary>
-    <p>官方稱事故發生在非核生產設施，輻射量在正常範圍內，對人與環境沒有威脅，且未影響任何含有可裂變材料的設施；緊急情況部也表示火勢已撲滅、區域已局部化。不過，外界因資訊受限，難以獨立核實這些說法。</p>
-  </details>
-  
-  <details>
-    <summary>這起事故與俄烏戰爭有關係嗎？西方制裁對該中心有什麼影響？</summary>
-    <p>官方表示事故與烏克蘭無關，事發地距烏克蘭邊境超過700公里，且屬例行維護作業期間的工業事故。但該中心自俄羅斯全面入侵烏克蘭以來已遭歐盟、英國與美國制裁，可能影響其取得西方設備與技術的管道，間接增加作業風險。</p>
-  </details>
-  
-  </div>
-  
-  <p class="source">BBC World News ｜ <a href="article/2026-12-04-21a6cb4d89.html">全文（約 2 分鐘）</a> ｜ <a href="https://www.bbc.co.uk/news/articles/c8zx9325q13eo?at_medium=RSS&at_campaign=rss">原文網頁</a></p>
-</article>
-
-<article>
-  <h3>Hong Kong influencer Abby Choi's ex-husband and in-laws convicted of her brutal murder</h3>
-  <p class="summary">香港法庭於週五判定網紅蔡天鳳（Abby Choi）的前夫郭晶晶之子郭瑋（Alex Kwong）及其兄弟郭晶弟（Anthony Kwong）、前公公郭港（Kwong Kau）三人謀殺罪成立，三人最高可判終身監禁。2023年，28歲的蔡天鳳被報導失蹤後，警方在租屋處發現其遭肢解的遺體，案件因死者知名度高及死狀駭人而震驚香港。
-- 爭議核心：蔡天鳳曾以6060萬港元買下何文田豪宅登記在前公公名下避稅，2022年欲出售該屋引發雙方衝突，前公公郭港曾揚言「殺光全家」。
-- 三名被告早前已承認阻止合法埋葬屍體罪；前夫郭瑋另有陪審員對定罪持異議。</p>
-  
-  
-  <div class="qa">
-  
-  <details>
-    <summary>蔡天鳳與前夫一家的關係如何，為何離婚後仍持續供養他們？</summary>
-    <p>蔡天鳳2013至2015年與前夫郭瑋結婚，離婚後仍與前公婆保持良好關係，持續給予「豐厚的補貼」讓前公婆居住在何文田豪宅。她與現任伴侶Chris Tam育有兩名子女，與前夫也有兩名子女，共四名孩子。</p>
-  </details>
-  
-  <details>
-    <summary>為何蔡天鳳要把昂貴的豪宅登記在前公公名下？</summary>
-    <p>蔡天鳳為避免支付額外稅費，將市值6060萬港元的何文田豪宅登記在前公公郭港名下。但其母親在庭上作證表示，蔡天鳳從未打算將該房產送給前公公。</p>
-  </details>
-  
-  <details>
-    <summary>三名被告面臨什麼樣的刑罰？案件的審判結果如何？</summary>
-    <p>三名被告謀殺罪成立，最高面臨終身監禁。陪審團一致判定前公公郭港及兄弟郭晶弟有罪，前夫郭瑋的定罪則有一名陪審員持不同意見；三人此前已承認阻止合法埋葬屍體罪。</p>
-  </details>
-  
-  </div>
-  
-  <p class="source">BBC World News ｜ <a href="article/2026-12-04-d191860275.html">全文（約 3 分鐘）</a> ｜ <a href="https://www.bbc.co.uk/news/articles/ckm2my74gn6ro?at_medium=RSS&at_campaign=rss">原文網頁</a></p>
+  <p class="source">BBC World News ｜ <a href="article/2026-12-05-cbe6a091e3.html">全文（約 3 分鐘）</a> ｜ <a href="https://www.bbc.co.uk/news/articles/cm4gn0k3yl1do?at_medium=RSS&at_campaign=rss">原文網頁</a></p>
 </article>
 
 
 <h2>科學 Science</h2>
 
 <article>
-  <h3>I Am Artemis: Patricia Ortiz</h3>
-  <p class="summary">NASA阿姆斯壯飛行研究中心太空計畫與夥伴關係代理主管 Patricia Ortiz 在 Artemis II 測試飛行中，其團隊負責蒐集 Orion 太空船重返大氣層時的激波層輻射數據（溫度高達約 5,500 華氏度），以驗證模型並強化隔熱盾。
-此工作攸關未來 Artemis IV、V 任務的太空人安全，也支撐 NASA 在月球建立長期存在的目標。
-- Ortiz 出生於洛杉磯，就讀加州大學聖地牙哥分校航空工程，7 歲因電視節目結識太空人 Buzz Aldrin 而立志從事太空探索。
-- 她曾管理 CHAPEA 3D 列印火星模擬棲息地，並與詹森太空中心合作制定月球與火星飛船的除塵標準。</p>
+  <h3>Artemis III Crew Inspects Orion</h3>
+  <p class="summary">2026年11月17日，NASA太空人Randy Bresnick、Frank Rubio、Andre Douglas及ESA太空人Luca Parmitano在地面檢視Orion太空船的窗戶面板，為Artemis III任務做準備。
+- Artemis III將在近地軌道進行與月球登月器系統的會合與對接測試。
+- 此次驗證是為Artemis IV太空人重返月球表面前建立必要能力。</p>
   
   
   <div class="qa">
   
   <details>
-    <summary>Artemis II 是什麼樣的任務？為什麼這次測試飛行對 Artemis 計畫很重要？</summary>
-    <p>Artemis II 是讓太空人繞月飛行但不登月的首次載人飛行測試，會驗證 Orion 太空船與太空人系統在實際飛行中的表現。這次任務成功後，NASA 才能進一步執行 Artemis III 及後續登月任務。</p>
+    <summary>Artemis III任務與Artemis IV有何不同？Artemis III為何不在月球著陸？</summary>
+    <p>Artemis III專注在近地軌道與登月器系統的會合、對接測試，先建立關鍵技術與流程。Artemis IV才會實際讓太空人重返月球表面，因此Artemis III是不可或缺的前置驗證任務。</p>
   </details>
   
   <details>
-    <summary>為什麼重返大氣層時的數據蒐集對太空人安全這麼關鍵？</summary>
-    <p>太空船重返大氣層時表面溫度可達約 5,500 華氏度，隔熱盾若失效將危及太空人生命。蒐集激波層輻射數據能驗證電腦模型並改進隔熱盾設計，確保未來任務更安全。</p>
+    <summary>為何會有ESA（歐洲太空總署）的太空人參與這次檢視與任務？</summary>
+    <p>Orion太空船的服務艙由ESA提供，歐洲是Artemis計畫的重要國際夥伴。因此ESA太空人參與訓練與任務測試，體現NASA與國際太空夥伴的合作模式。</p>
   </details>
   
   <details>
-    <summary>Ortiz 提到的 CHAPEA 與除塵標準跟未來任務有什麼關聯？</summary>
-    <p>CHAPEA 是 3D 列印的火星模擬棲息地，用來測試長期任務中的居住與健康問題；除塵標準則是為了解決月球與火星粉塵附著飛船的問題。這些工作都是為未來載人登月及火星任務做準備，因為目前尚無能支撐三年火星任務的食物系統等技術。</p>
+    <summary>檢視太空船窗戶面板這類工作為什麼重要？</summary>
+    <p>窗戶面板涉及太空人視野與飛行安全，任何瑕疵都可能影響飛行任務。在發射前仔細檢查可及早發現問題，確保任務期間太空船結構與觀測功能正常。</p>
   </details>
   
   </div>
   
-  <p class="source">NASA Breaking News ｜ <a href="article/2026-12-04-c07f418613.html">全文（約 3 分鐘）</a> ｜ <a href="https://www.nasa.gov/centers-and-facilities/armstrong/i-am-artemis-patricia-ortiz/">原文網頁</a></p>
+  <p class="source">NASA Breaking News ｜ <a href="article/2026-12-05-25eda718e2.html">全文（約 1 分鐘）</a> ｜ <a href="https://www.nasa.gov/image-article/artemis-iii-crew-inspects-orion/">原文網頁</a></p>
 </article>
 
 <article>
-  <h3>NASA Head of Human Spaceflight Lori Glaze to Retire After 19 Years</h3>
-  <p class="summary">NASA 人類太空飛行任務處（HSMD）副署長 Lori Glaze 博士在任職 NASA 長達 19 年後，將於 12 月 31 日正式退休。她任內帶領美國重返月球環境的 Artemis II 任務、建立月球基地計畫，並在 ISS 連續駐留逾 25 年之際，將 NASA 的載人太空計畫整合至單一任務處，為未來登月及火星任務奠定基礎。
-- 任內成就：成功執行 Artemis II、加速 Artemis III、啟動月球基地計畫、統整組織架構
-- 科學貢獻：曾主導 InSight、毅力號、機智號、DART、Lucy、Psyche、OSIRIS-REx 等太陽系探測任務
-- 繼任安排：Joel Montalbano 將自 2027 年 1 月 1 日起接任代理副署長</p>
+  <h3>NASA, Italy to Provide Update on Moon Base Plans</h3>
+  <p class="summary">NASA 將於 12 月 8 日（週二）在義大利駐華盛頓大使館主辦的「義大利太空日」上，與義大利合作更新月球基地（Moon Base）計畫進展，由 NASA 局長 Jared Isaacman 率團出席。
+- 活動包含月球基地計畫負責人 Carlos García-Galán 與義大利太空局的簡報、媒體 Q&A，以及 Artemis III 組員的座談會。
+- 此舉凸顯 NASA 與義大利及國際、商業夥伴的合作，目標在本十年底前建立可持續的月球有人駐留，為日後前往火星等深太空任務奠基。</p>
   
   
   <div class="qa">
   
   <details>
-    <summary>Lori Glaze 退休後，由誰接替她的職務？</summary>
-    <p>NASA 指定目前擔任 HSMD 副副署長的 Joel Montalbano 自 2027 年 1 月 1 日起出任代理副署長。他將暫時領導 NASA 的載人太空飛行任務處。</p>
+    <summary>NASA 的「月球基地」計畫與過去的 Artemis 計畫有何不同？</summary>
+    <p>月球基地（Moon Base）是 NASA 推動的長期月球探索與基礎設施計畫，目標是建立持久的人類駐留並擴大月球上的科學與商業活動，相較於 Artemis 計畫偏向登月任務本身，Moon Base 更強調永續的基礎建設。</p>
   </details>
   
   <details>
-    <summary>Glaze 在科學任務方面有哪些重要成就？</summary>
-    <p>在擔任科學任務處行星科學部門主管的六年間，她主導了 InSight 火星著陸器、毅力號火星車樣本採集、機動號無人機飛行、DART 小行星偏轉測試、Lucy 與 Psyche 探測器發射，以及 OSIRIS-REx 小行星樣本返回地球等重大任務。</p>
+    <summary>為什麼 NASA 選擇在義大利太空日宣布這項更新？</summary>
+    <p>因為 NASA 與義大利有重要的合作夥伴關係，透過義大利駐華盛頓大使館主辦的活動，雙方可共同展示在月球基地計畫上的合作進展。</p>
   </details>
   
   <details>
-    <summary>Artemis II 任務和月球基地計畫對 NASA 有何重要意義？</summary>
-    <p>Artemis II 標誌美國人重返月球環境，而月球基地計畫則是為長期駐留月球、並最終前往火星做準備。這些計畫代表 NASA 從近地軌道向深空探索的關鍵轉型。</p>
+    <summary>Artemis III 組員是誰？他們會在活動中談什麼？</summary>
+    <p>Artemis III 組員包括 NASA 宇航員 Randy Bresnik、Frank Rubio、Andre Douglas，以及 ESA 宇航員 Luca Parmitano，他們將在下午的座談會中參與討論，分享與月球任務相關的內容。</p>
   </details>
   
   </div>
   
-  <p class="source">NASA Breaking News ｜ <a href="article/2026-12-04-4654a5f3d7.html">全文（約 3 分鐘）</a> ｜ <a href="https://www.nasa.gov/news-release/nasa-head-of-human-spaceflight-lori-glaze-to-retire-after-19-years/">原文網頁</a></p>
+  <p class="source">NASA Breaking News ｜ <a href="article/2026-12-05-ef122db100.html">全文（約 1 分鐘）</a> ｜ <a href="https://www.nasa.gov/news-release/nasa-italy-to-provide-update-on-moon-base-plans/">原文網頁</a></p>
 </article>
 
 <article>
-  <h3>Pixels & Parcels – Managing New Mexico’s Water with Landsat</h3>
-  <p class="summary">新墨西哥州工程師辦公室（Office of the State Engineer）與NASA合作，利用Landsat衛星半世紀的資料建置「Water ET Reporting Tool」（蒸散量回報工具），讓水資源管理者可查閱任意地塊自1980年代以來逐月的用水量。
-
-- 串接數十年Landsat衛星數據，快速掌握各別地塊的實際蒸散量（ET）
-- 過去需數週的調查工作，如今只需極短時間即可完成
-- 有助保護農業、降低野火風險，並在水資源極度稀缺的環境下以最佳資訊做決策</p>
+  <h3>Sols 5091-5096: The Little Camera That Could</h3>
+  <p class="summary">NASA 好奇號火星車的下降影像儀 MARDI，原本只設計用來拍攝 2012 年降落蓋爾隕石坑時的影片，並未預期在地表使用；但在任務團隊靈活調整後，自約 Sol 300 起，每次行車後於黃昏時段拍攝，至今已累積超過 5000 個火星日的寶貴紀錄。
+- 最佳拍攝時機是日落後的暮光：漫射光避免強烈陰影，也減輕塵埃反射的干擾。
+- MARDI 影像可縫合成連續的「人行道」馬賽克，用於追蹤岩層、礦脈與多邊形裂隙地形的變化。
+- MARDI 的轉型是好奇號不斷自我進化、靈活創新的縮影，讓這輛火星車得以運作超過 14 年。</p>
   
   
   <div class="qa">
   
   <details>
-    <summary>什麼是蒸散量（ET），為什麼它對新墨西哥州的水資源管理如此重要？</summary>
-    <p>蒸散量（evapotranspiration）是土壤蒸發與植物蒸騰所消耗的水量總和，可作為衡量農田實際用水的指標。新墨西哥州是美國最乾旱的州之一，精確掌握每個地塊的蒸散量，就能知道水到底用到哪裡，進而做出更有效的分配決策。</p>
+    <summary>MARDI 為什麼原本不是設計來在火星地表使用的？</summary>
+    <p>MARDI 的主要任務是記錄好奇號從拋出隔熱罩到著陸的下降過程，因此它的設計只針對降落時的拍攝需求。工程團隊在著陸前並未驗證它能否承受地表環境，是後來科學團隊發現其價值才逐步批准地表使用。</p>
   </details>
   
   <details>
-    <summary>這套工具如何利用Landsat衛星資料運作？</summary>
-    <p>Landsat衛星自1970年代起持續對地表觀測，累積了半世紀的影像數據。系統透過分析這些影像推算各地塊逐月的蒸散量，再對應到1980年代以來的用水紀錄，讓管理者能快速查閱任意地塊的歷史用水情況。</p>
+    <summary>為什麼要在一天中較晚的暮光時段拍攝 MARDI 影像？</summary>
+    <p>暮光時段的漫射光不會產生強烈陰影，能讓影像更均勻一致。同時柔和的光線也減少了陽光在下降過程中黏在鏡頭前的灰塵上散射造成的干擾。</p>
   </details>
   
   <details>
-    <summary>這套工具除了農業用水管理，還有哪些額外的效益？</summary>
-    <p>除了保護農業用水，該工具也有助於降低野火風險，因為管理者能掌握哪些區域長期缺水、植被乾燥。整體而言，它讓在水資源極度稀缺的新墨西哥州，決策能建立在最完整的資訊之上。</p>
+    <summary>MARDI 拍的「人行道馬賽克」在科學研究上有什麼用途？</summary>
+    <p>這些影像因視角與比例一致，可以縫合成連續的長條影像，讓科學家追蹤岩層的變化。還能觀察礦脈與結核的出現或消失，以及多邊形裂隙等地形特徵的分布。</p>
   </details>
   
   </div>
   
-  <p class="source">NASA Breaking News ｜ <a href="article/2026-12-04-b8f7d1b14c.html">全文（約 1 分鐘）</a> ｜ <a href="https://science.nasa.gov/earth/pixels-parcels-managing-new-mexicos-water-with-landsat/">原文網頁</a></p>
-</article>
-
-<article>
-  <h3>First Portion of NASA Hybrid Jet Engine Project Yields Successes</h3>
-  <p class="summary">NASA 與 Pratt & Whitney、GE Aerospace 合作的混合動力噴射引擎計畫 HyTEC 於 2025 年完成第一階段，第二階段將更名為次音速載具技術（SVT）計畫，目標是盡快讓這項更省油的引擎技術進入市場。
-• 第一階段在 NASA、業界與大學實驗室完成先進材料、壓縮機、渦輪與混合電動元件的測試，模擬顯示新設計可比現行系統減少 6.23% 燃油消耗。
-• 第二階段將整合這些創新，完成混合電動引擎核心的示範，目標為 5% 至 10% 的燃油消耗降幅。</p>
-  
-  
-  <div class="qa">
-  
-  <details>
-    <summary>HyTEC 為什麼要找 Pratt & Whitney 和 GE Aerospace 合作，而不是 NASA 自己做？</summary>
-    <p>NASA 擁有頂尖的測試設施與基礎研究能力，但商業夥伴則提供創新的工程方法與資源，雙方合作能以更快的速度把新技術整合進美國航太產業。</p>
-  </details>
-  
-  <details>
-    <summary>這個計畫的技術成果對一般旅客或航空公司有什麼實際影響？</summary>
-    <p>若引擎達到 5% 至 10% 的燃油降幅，將顯著降低航空公司的營運成本，長期下來可替產業省下數百萬美元，也可能反映在票價或碳排放上。</p>
-  </details>
-  
-  <details>
-    <summary>第二階段更名為 SVT 計畫代表什麼意義？</summary>
-    <p>更名表示研究從單純的引擎核心技術（HyTEC）擴展到更廣泛的次音速載具技術，顯示 NASA 把這些成果視為整體飛機減碳策略的一部分。</p>
-  </details>
-  
-  </div>
-  
-  <p class="source">NASA Breaking News ｜ <a href="article/2026-12-04-a8b7409fcd.html">全文（約 2 分鐘）</a> ｜ <a href="https://www.nasa.gov/general/first-portion-nasa-hybrid-jet-engine-project/">原文網頁</a></p>
-</article>
-
-<article>
-  <h3>APOD: 2026 December 4 – Northern Mercury from BepiColombo</h3>
-  <p class="summary">BepiColombo 探測器於 2025 年 1 月 8 日在第六次飛掠水星時，用監測相機 1 拍下水星北極陰影區域的自拍照；這張照片由 NASA APOD 於 2026 年 12 月 4 日刊出。BepiColombo 經過 8 年飛行，已於 11 月 21 日進入水星軌道，成為繼 MESSENGER 後第二個達成此壯舉的探測器，今年 12 月還將釋放兩個繞水星軌道器展開探測。
-- 水星北極隕石坑坑壁可形成永久陰影，坑底是太陽系最寒冷之處，儘管水星最靠近太陽
-- BepiColombo 由 ESA 與 JAXA 合作，將釋放 Mercury Planetary Orbiter 與 Mercury Magnetospheric Orbiter 分別探測</p>
-  
-  
-  <div class="qa">
-  
-  <details>
-    <summary>BepiColombo 是什麼樣的任務？由哪些機構合作？</summary>
-    <p>BepiColombo 是歐洲太空總署（ESA）與日本宇宙航空研究開發機構（JAXA）合作的水星探測任務，歷經約 8 年飛行才抵達水星。它將釋放兩個繞水星軌道器，分別進行行星表面與磁層的探測。</p>
-  </details>
-  
-  <details>
-    <summary>為什麼水星離太陽最近，北極卻有太陽系最寒冷的地方？</summary>
-    <p>因為水星北極附近的隕石坑坑壁很高，陽光永遠照不進坑底，形成永久陰影區。這些地方長期接收不到太陽輻射，溫度極低，成為太陽系最冷的區域之一。</p>
-  </details>
-  
-  <details>
-    <summary>BepiColombo 與先前的 MESSENGER 任務有何不同？</summary>
-    <p>MESSENGER 於 2011 年率先進入水星軌道，是第一個繞水星運行的探測器；BepiColombo 則是第二個，但攜帶了 ESA 與 JAXA 共兩個軌道器，能同時從行星與磁層兩方面進行更全面的探測。</p>
-  </details>
-  
-  </div>
-  
-  <p class="source">NASA Breaking News ｜ <a href="article/2026-12-04-0657bb1c4d.html">全文（約 1 分鐘）</a> ｜ <a href="https://science.nasa.gov/image-article/apod-2026-december-4-northern-mercury-from-bepicolombo/">原文網頁</a></p>
-</article>
-
-<article>
-  <h3>Major Storm Soaks Southern California</h3>
-  <p class="summary">2026年12月1日，強烈風暴席捲南加州，帶來傾盆大雨、強風與雷暴，降雨量在數小時內達數月之久，造成廣泛的洪水與土石流。
-- 風暴由大氣河流後方的低氣壓系統與破紀錄的暖海面溫度共同增強，海平面氣壓逼近12月初歷史最低紀錄。
-- 橙縣千橡市（Thawousand Oaks）累積雨量達10.37英寸（26.34公分），長灘、蘭卡斯特等地創下歷史單日降雨紀錄。
-- 死亡谷當日降雨量達全年平均降雨量的近80%，洪水、泥石流、停課與航班取消波及整個地區。</p>
-  
-  
-  <div class="qa">
-  
-  <details>
-    <summary>這次風暴為什麼會如此劇烈？</summary>
-    <p>風暴前方的大氣河流留下殘留水氣，加上破紀錄的暖海面溫度，使低氣壓系統在接近海岸時迅速增強。極度潮濕且不穩定的空氣導致降雨率高達每小時1至2英寸（2.5至5公分），氣壓也逼近歷史最低紀錄。</p>
-  </details>
-  
-  <details>
-    <summary>「大氣河流」（atmospheric river）是什麼現象？</summary>
-    <p>大氣河流是大氣中狹長的水氣帶，能將熱帶地區的大量水氣輸送到中緯度地區。它常為美國西岸帶來強烈降雨，這次風暴中的大氣河流為後續低氣壓系統提供了額外水氣。</p>
-  </details>
-  
-  <details>
-    <summary>這次風暴的降雨紀錄有哪些值得關注？</summary>
-    <p>長灘以4.06英寸（10.3公分）和蘭卡斯特以4.67英寸（11.9公分）創下歷史單日降雨紀錄。死亡谷單日降雨量幾乎達全年平均的80%，為史上第三濕的一天。</p>
-  </details>
-  
-  </div>
-  
-  <p class="source">NASA Breaking News ｜ <a href="article/2026-12-04-b672e0bf11.html">全文（約 3 分鐘）</a> ｜ <a href="https://science.nasa.gov/earth/earth-observatory/major-storm-soaks-southern-california/">原文網頁</a></p>
+  <p class="source">NASA Breaking News ｜ <a href="article/2026-12-05-3ccd39102b.html">全文（約 2 分鐘）</a> ｜ <a href="https://science.nasa.gov/blog/sols-5091-5096-the-little-camera-that-could/">原文網頁</a></p>
 </article>
 
 
 <h2>長文 Long Reads</h2>
 
 <article>
-  <h3>A people’s history of cement</h3>
-  <p class="summary">這是一部由 Kyle Baker 與 Colin Rosemont 執導的紀錄片《A People’s History of Cement》，記錄加州水泥小鎮 Davenport 在 2010 年水泥廠關閉後的樣貌。影片結合當地居民訪談與工業全盛時期的檔案影像，追溯小鎮如何在 1906 年舊金山大地震後崛起為水泥重鎮，並呈現驕傲、社群情誼與剝削、職業健康風險並存的複雜面向。
-- 核心論點：社區集體記憶中，真相與地方傳說相互交融、難以切割。
-- 落點：影片最終模糊了事實與神話的界線，呈現一個社群如何以傳說與現實交織的方式記住自己的歷史。</p>
+  <h3>When I vanished</h3>
+  <p class="summary">作者18歲時在癲癇發作前的先兆中體驗到自我、時間與內在對話的瞬間消失，留下純粹的當下覺知，此後15年他透過閱讀神經科學、神秘主義、哲學與冥想試圖理解並重返那份寂靜。後來他訪談哲學家 Thomas Metzinger，後者的「自我隧道」與「現象自我模型」理論讓他明白：自我只是大腦演化出的表徵而非實在，而意識異態正是瞥見隧道牆壁的機會。文章最終主張我們不必逃離自我隧道，而是要認出它只是經驗的其中一種形態，並呼喚一種兼顧自由與責任的「意識文化」。
+- 癲癇先兆＝瞥見自我模型的裂縫，既解放又伴隨創傷
+- 17世紀以來的客觀主義使第一人稱經驗在醫學上被視為臨床無關緊要
+- Metzinger 主張意識革命將推翻「自我是穩固實體」的天真實在論，需搭配意識素養與倫理框架</p>
   
   
   <div class="qa">
   
   <details>
-    <summary>Davenport 的水泥產業為什麼會在 1906 年舊金山大地震後崛起？</summary>
-    <p>大地震造成大規模重建需求，刺激了對水泥的大量採購。Davenport 因擁有豐富的石灰岩礦藏，且位於加州海岸便於運輸，因而成為水泥生產重鎮。</p>
+    <summary>作者為什麼不接受醫師「一切正常、結案」的診斷？</summary>
+    <p>因為對他而言那不僅是神經系統的故障，而是整個意識被根本性地改變：身分消失、內在對話靜止、時間坍縮成永恆的當下，這些主觀意義無法被客觀的分類與藥物治療方案涵蓋。</p>
   </details>
   
   <details>
-    <summary>影片如何處理「真相與傳說模糊」這個主題？</summary>
-    <p>導演透過交錯剪輯居民訪談與歷史檔案影像，讓不同版本的記憶並置。長期居民的口述回憶往往帶有誇飾與情感色彩，與可查證的工業紀錄相互拉扯，呈現集體記憶的曖昧本質。</p>
+    <summary>Metzinger 的「自我隧道」概念如何解釋一般人對現實的經驗？</summary>
+    <p>他認為我們所見所感只是對豐富物理現實的低維度投影，是演化為了生存與社會階級而塑造的模型，而非現實本身；自我則是這個隧道中心的表徵，並非如重力般的客觀事實。</p>
   </details>
   
   <details>
-    <summary>水泥廠為當地居民帶來了哪些健康風險？</summary>
-    <p>水泥製造過程中會產生大量粉塵，長期暴露可能導致呼吸系統疾病與其他職業傷害。影片訪談中，居民與前工人回憶了這些真實的健康代價，這也是小鎮驕傲背後的陰暗面。</p>
+    <summary>Metzinger 所謂的 Bewusstseinskultur（意識文化）包含哪些核心主張？</summary>
+    <p>它建立在兩個信念上：某些意識狀態能減輕痛苦值得培養、某些會增加痛苦應避免；以及在自由社會中，每人只要不傷害他人就可自由探索自己的心靈。他並倡議學校教冥想、長者在治療師陪伴下預演死亡等意識素養教育。</p>
   </details>
   
   </div>
   
-  <p class="source">Aeon ｜ <a href="article/2026-12-04-238b7805e2.html">全文（約 1 分鐘）</a> ｜ <a href="https://aeon.co/videos/truth-and-local-legend-blur-in-this-portrait-of-a-cement-boomtown">原文網頁</a></p>
+  <p class="source">Aeon ｜ <a href="article/2026-12-05-a0daaa8b0a.html">全文（約 17 分鐘）</a> ｜ <a href="https://aeon.co/essays/what-altered-states-reveal-about-the-shape-of-the-mind">原文網頁</a></p>
 </article>
 
 <article>
-  <h3>Should women be kings?</h3>
-  <p class="summary">本文從哈特謝普蘇特被抹除的歷史出發，指出正式權威長期由男性壟斷，但這並非源於女性能力不足，而是領導本身被定義成有利於男性特質的形態。
-作者透過跨文化民族誌資料庫（59 個非工業社會、上千位領導者描述）驗證「支配—聲望」雙策略模型，論證女性多以聲望（專業、照護、關係經營）取得權威，而非暴力支配。
-文章最終主張：面對氣候變遷、孤獨、信任崩解等無單一對象可懲罰的危機，照顧、溝通、調解等能力應被視為正當且更有效的領導形式，因此提升女性領導已是戰略必要，而非僅是公平問題。
-- 核心論點：領導是解決「群體如何組織以應付需求」的方案集合，形式多樣，不只有支配一途
-- 關鍵論據：跨文化資料顯示男性領導也常依賴聲望；女性聲望多來自幕後的照護與凝聚工作
-- 落點：政治應讓照顧者、調解者、連結者從邊緣走向核心策略位置</p>
+  <h3>‘They Should Be Dead’: How Snow Insects Survive Freezing Temps</h3>
+  <p class="summary">這篇文章的核心論點是：能在零下活動的雪蠅並非「更耐寒」，而是演化出多套分子機制讓牠們在別的昆蟲動彈不得的溫度下維持行動力。
+作者先梳理動物對抗冰晶的各種策略——溫帶昆蟲用甘油降冰點、南極蠓靠脫水、紅樹皮甲蟲把體液玻璃化——再指出雪蠅在約 -8 度就會結冰（甚至會自斷結冰的腿阻止蔓延），卻偏好在零下奔跑。
+研究團隊定序雪蠅基因組後發現，牠同時擁有類似南極魚抗凍蛋白、哺乳動物產熱基因，以及對活性氧壓力不敏感的受體等多種機制，堪稱「集各家大成」。
+結論落在：這些機制目前仍是待驗證的假說，科學家已用果蠅初步證實抗凍基因有效，但仍需直接測量體液冰點與粒線體產熱來確認。</p>
   
   
   <div class="qa">
   
   <details>
-    <summary>哈特謝普蘇特的統治與事後被抹除的歷史，在本文中扮演什麼論證角色？</summary>
-    <p>她以國王裝束統治卻被迫被塑造成男性法老，死後又被圖特摩斯三世從神廟牆上鑿去名字、系統性毀壞雕像，三千多年幾乎從歷史紀錄消失。這個案例具象化了本文的核心前提：王權不容許女性形態存在，因此她必須被「男性化」才能被接受，而抹除行動只針對她以國王身分出現的部分，說明被消滅的是「女性當王」這件事本身。</p>
+    <summary>雪蠅明明怕冰，為什麼還能被稱為「耐寒」的極端例子？</summary>
+    <p>雪蠅大約在 -8 度就會結冰，甚至會自斷結冰的腿避免冰晶擴散，所以牠們的冰耐受力其實不強。牠們的厲害之處在於能在其他昆蟲無法動彈的低溫下維持活動與奔跑。</p>
   </details>
   
   <details>
-    <summary>什麼是「支配—聲望」雙策略模型？它如何解釋男女領導方式的差異？</summary>
-    <p>這是 Henrich 與 Gil-White 提出的框架，把社會影響力分為兩條路徑：支配（dominance）靠威嚇與強制，屬演化上古老的策略；聲望（prestige）靠受認可的專業與利他行為，是較具人性的領導方式。作者的資料顯示男性領導者其實也常依賴聲望，差別在於男性的聲望多來自取得稀缺資源或保衛領土等顯眼技能，女性則多來自幕後的照護、調解與維繫群體合作。</p>
+    <summary>其他動物對抗低溫的策略和雪蠅有什麼不同？</summary>
+    <p>溫帶昆蟲（如白蠟窄吉丁蟲幼蟲）靠累積甘油降低體液冰點；南極蠓靠冬天失去約 70% 體內水分來避免結冰；阿拉斯加紅樹皮甲蟲則把剩餘水分轉成玻璃態以耐受 -100 度。這些昆蟲多半進入休眠省能，而雪蠅卻不休眠、偏好在零下活動。</p>
   </details>
   
   <details>
-    <summary>為何作者認為提升女性領導是「戰略必要」而不只是公平問題？</summary>
-    <p>因為當前危機如氣候變遷、疫情、社會孤立與信任崩解，往往跨越單一政體邊界、也沒有明確對象可供懲罰，單靠支配式領導無法因應。這類問題需要謹慎、回應性溝通、調解與建立合作的能力，而這些多在傳統女性領域中被培養與獎勵。因此作者主張，若社會不把這些能力正當化為領導形式，制度將難以因應本世紀持續性的威脅。</p>
+    <summary>研究者如何找出雪蠅的抗凍機制，又有哪些尚未驗證的部分？</summary>
+    <p>團隊定序雪蠅基因組，比較其與南極蠓、果蠅等的基因表現，並用 AlphaFold 模型預測出結構類似南極魚抗凍蛋白的蛋白質。不過批評者指出仍需直接測量體液冰點、並以生化方式確認粒線體確實能產熱，才能證明這些基因真的發揮作用。</p>
   </details>
   
   </div>
   
-  <p class="source">Aeon ｜ <a href="article/2026-12-04-957ea9742b.html">全文（約 24 分鐘）</a> ｜ <a href="https://aeon.co/essays/why-dont-voters-elect-women-women-do-lead-and-lead-well">原文網頁</a></p>
+  <p class="source">Quanta Magazine ｜ <a href="article/2026-12-05-ae5eaff0c1.html">全文（約 9 分鐘）</a> ｜ <a href="https://www.quantamagazine.org/they-should-be-dead-how-snow-insects-survive-freezing-temps-20261204/">原文網頁</a></p>
 </article>
 
 

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to find and upgrade SSH and PGP keys using P‑256, ED25519, and Curve25519</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="f-serif z-medium">
+<div class="page">
+<p class="prefs"><a href="2026-12-05-7d5f5749e8-p4-s.html">小</a><span class="pref-on">中</span><a href="2026-12-05-7d5f5749e8-p7-l.html">大</a><a class="pref-family" href="2026-12-05-7d5f5749e8-p6-sans.html">切換為無襯線</a></p>
+
+
+<h1>How to find and upgrade SSH and PGP keys using P‑256, ED25519, and Curve25519</h1>
+<p class="meta">
+Hacker News
+ ｜ 第 6 / 6 頁
+ ｜ <a href="../index.html">首頁</a>
+ ｜ <a href="../archive/index.html">存檔列表</a>
+ ｜ <a href="https://sethmlarson.dev/how-to-find-and-upgrade-256-bit-curve-keys">原文網頁</a>
+</p>
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-05-7d5f5749e8-p5.html">← 上一頁</a>
+<span class="pager-next pager-off">下一頁 →</span>
+<span class="pager-num">第 6 / 6 頁</span>
+</nav>
+
+
+
+
+
+<p class="fulltext">Thanks for reading! Send me an email or message on Mastodon or Bluesky. The best way to support my writing is sharing links with your friends or colleagues. If you’d like to be notified of future publications either subscribe via RSS or add your email to the newsletter:</p>
+
+
+
+<h2>延伸問答</h2>
+<div class="qa">
+
+<details>
+  <summary>Google 為什麼要停用 P-256 憑證？</summary>
+  <p>Google 宣布 2027 年 3 月 17 日後不再接受使用 ECDSA P-256 曲線的長期 CA 憑證，這被解讀為 256 位元橢圓曲線可能已被昂貴地破解的強烈跡象。此舉約在 100 天後生效，將影響約 25% 的網路流量。</p>
+</details>
+
+<details>
+  <summary>目前有哪些量子安全的替代金鑰選項？</summary>
+  <p>理想的選擇是 ML-DSA（如 mldsa44-ed25519）這類後量子金鑰，但 OpenSSH 10.6p2 才加入支援，且 GitHub 尚未支援 SSH 的 ML-DSA。在全面支援前，可先用 P-384 或 RSA-4096 作為過渡方案。</p>
+</details>
+
+<details>
+  <summary>升級金鑰時有哪些常見陷阱需要注意？</summary>
+  <p>硬體金鑰（-sk 結尾）的長度是固定的，OpenSSH 會忽略 -b 選項，因此生成後需確認確實使用 P-384。此外，密碼管理器（如 Bitwarden）可能只支援部分金鑰類型，升級前應先確認相容性，並記得註銷舊金鑰。</p>
+</details>
+
+</div>
+
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-05-7d5f5749e8-p5.html">← 上一頁</a>
+<span class="pager-next pager-off">下一頁 →</span>
+<span class="pager-num">第 6 / 6 頁</span>
+</nav>
+
+
+
+</div>
+</body>
+</html>

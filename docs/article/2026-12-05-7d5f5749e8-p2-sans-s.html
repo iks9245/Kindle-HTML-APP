@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to find and upgrade SSH and PGP keys using P‑256, ED25519, and Curve25519</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="f-sans z-small">
+<div class="page">
+<p class="prefs"><span class="pref-on">小</span><a href="2026-12-05-7d5f5749e8-p2-sans.html">中</a><a href="2026-12-05-7d5f5749e8-p3-sans-l.html">大</a><a class="pref-family" href="2026-12-05-7d5f5749e8-p2-s.html">切換為襯線</a></p>
+
+
+<h1>How to find and upgrade SSH and PGP keys using P‑256, ED25519, and Curve25519</h1>
+<p class="meta">
+Hacker News
+ ｜ 第 2 / 4 頁
+ ｜ <a href="../index-sans-s.html">首頁</a>
+ ｜ <a href="../archive/index-sans-s.html">存檔列表</a>
+ ｜ <a href="https://sethmlarson.dev/how-to-find-and-upgrade-256-bit-curve-keys">原文網頁</a>
+</p>
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-05-7d5f5749e8-sans-s.html">← 上一頁</a>
+<a class="pager-next" href="2026-12-05-7d5f5749e8-p3-sans-s.html">下一頁 →</a>
+<span class="pager-num">第 2 / 4 頁</span>
+</nav>
+
+
+
+
+
+<p class="fulltext">gpg -k --keyid-format long | grep -E '^(pub|sub|sec|ssb)[#>]? +[^/ ]*(25519|256)' | grep -viE 'ky[0-9]|dil[0-9]|ml-?kem|ml-?dsa'</p>
+
+<p class="fulltext">Here's what running these commands returns on my computer as of this morning:</p>
+
+<p class="fulltext">ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINzmaKr8fHsDNPeht128GMbA+fe53pjYbPgS0V8dhjfK SSH</p>
+
+<p class="fulltext">Seems that my PGP key is using RSA-4096 which is not a concern for today.</p>
+
+<p class="fulltext">Okay, so let's upgrade the SSH key now. Unfortunately I'm not able to generate</p>
+
+<p class="fulltext">quantum-safe SSH keys yet (ssh -Q key | grep -i mldsa is empty), Ubuntu 26.04.1 ships</p>
+
+<p class="fulltext">10.2p1, but support for mldsa44-ed25519 in OpenSSH 10.6p2.</p>
+
+<p class="fulltext">GitHub doesn't support ML-DSA for SSH yet (SSH ML-DSA is still an IETF draft).</p>
+
+
+
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-05-7d5f5749e8-sans-s.html">← 上一頁</a>
+<a class="pager-next" href="2026-12-05-7d5f5749e8-p3-sans-s.html">下一頁 →</a>
+<span class="pager-num">第 2 / 4 頁</span>
+</nav>
+
+
+
+</div>
+</body>
+</html>

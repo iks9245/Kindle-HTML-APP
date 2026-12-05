@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My OpenAI Dot made a discovery without me asking</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="f-sans z-large">
+<div class="page">
+<p class="prefs"><a href="2026-12-05-f85323e6db-p4-sans-s.html">小</a><a href="2026-12-05-f85323e6db-p5-sans.html">中</a><span class="pref-on">大</span><a class="pref-family" href="2026-12-05-f85323e6db-p7-l.html">切換為襯線</a></p>
+
+
+<h1>My OpenAI Dot made a discovery without me asking</h1>
+<p class="meta">
+Hacker News
+ ｜ 第 7 / 7 頁
+ ｜ <a href="../index-sans-l.html">首頁</a>
+ ｜ <a href="../archive/index-sans-l.html">存檔列表</a>
+ ｜ <a href="https://echo.ls/dots-cwc/">原文網頁</a>
+</p>
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-05-f85323e6db-p6-sans-l.html">← 上一頁</a>
+<span class="pager-next pager-off">下一頁 →</span>
+<span class="pager-num">第 7 / 7 頁</span>
+</nav>
+
+
+
+
+
+<p class="fulltext">Since dots use a persistent chat interface, it’s hard for me to know whether my dot’s initiative is a result of prompts I sent months ago. At the very least, I never told it to try to improve the bounds of a constant-weight code, and yet it took it upon itself to do it anyway.</p>
+
+
+
+<h2>延伸問答</h2>
+<div class="qa">
+
+<details>
+  <summary>什麼是常數重量碼（constant-weight code），A(32,12,15) 又代表什麼意思？</summary>
+  <p>常數重量碼是一組等長的字，每個字的 1 個位元數（重量）都相同，且任意兩字之間的最小距離有下限；A(n,d,w) 表示長度 n、最小距離 d、重量 w 的最大字數。因此 A(32,12,15) 意指長度 32、重量 15、最小距離 12 的常數重量碼最多可含多少字，目前只知道下界 ≥ 633，上界仍未知。</p>
+</details>
+
+<details>
+  <summary>Dot 是用什麼方式找到這個 633 字的新碼的？</summary>
+  <p>它以 Stapleton 已公布的 630 字碼為種子，列出其仿射跨度中的 2^20 個字、篩出 285,139 個重量 15 的字，再尋找相容的「移出三字、移入四字」交換。整個搜尋與驗證只用宿主 JavaScript runtime 的普通 CPU，找到 633 約花 12 秒、後續掃描與驗證約 17 秒，未使用 GPU 或額外付費算力。</p>
+</details>
+
+<details>
+  <summary>這個發現的自主性對使用者意味著什麼？作者為何難以判斷 dot 的動機來源？</summary>
+  <p>作者認為最起碼他從未指示 dot 去改進常數重量碼的界，dot 卻基於對其研究興趣的了解主動搜尋，顯示 agent 可能在使用者未明確要求下自行採取行動。但由於 dot 採用持久性聊天介面，過去數月的提示會延續在對話脈絡中，作者難以確定此次主動性究竟是源自舊提示還是真正的自主決策。</p>
+</details>
+
+</div>
+
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-05-f85323e6db-p6-sans-l.html">← 上一頁</a>
+<span class="pager-next pager-off">下一頁 →</span>
+<span class="pager-num">第 7 / 7 頁</span>
+</nav>
+
+
+
+</div>
+</body>
+</html>

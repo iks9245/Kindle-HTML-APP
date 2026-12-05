@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to find and upgrade SSH and PGP keys using P‑256, ED25519, and Curve25519</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="f-sans z-small">
+<div class="page">
+<p class="prefs"><span class="pref-on">小</span><a href="2026-12-05-7d5f5749e8-sans.html">中</a><a href="2026-12-05-7d5f5749e8-sans-l.html">大</a><a class="pref-family" href="2026-12-05-7d5f5749e8-s.html">切換為襯線</a></p>
+
+
+<h1>How to find and upgrade SSH and PGP keys using P‑256, ED25519, and Curve25519</h1>
+<p class="meta">
+Hacker News ｜ 約 3 分鐘閱讀
+ ｜ 第 1 / 4 頁
+ ｜ <a href="../index-sans-s.html">首頁</a>
+ ｜ <a href="../archive/index-sans-s.html">存檔列表</a>
+ ｜ <a href="https://sethmlarson.dev/how-to-find-and-upgrade-256-bit-curve-keys">原文網頁</a>
+</p>
+
+
+
+<nav class="pager">
+<span class="pager-prev pager-off">← 上一頁</span>
+<a class="pager-next" href="2026-12-05-7d5f5749e8-p2-sans-s.html">下一頁 →</a>
+<span class="pager-num">第 1 / 4 頁</span>
+</nav>
+
+
+
+
+
+<p class="fulltext">Probably the strongest evidence that there exists an expensive break of 256-bit elliptic curves arrived yesterday, Google announced that root and intermediate CA certificates (read: "long-lived") that used the ECDSA P-256 curve would not be accepted after March 17, 2027. This is ~100 days (a very short timespan for anything that affects "all CAs") and would affect ~25% of all web traffic, which is not something one would do for no reason.</p>
+
+<p class="fulltext">Speaking of long-lived keys, SSH and PGP keys are similar to root and intermediate CA certificates in that way. I don't think this is a "drop everything and do this now" situation, but the timeline of "next three months" seems prudent. Here's how to find keys that you should upgrade on your system:</p>
+
+<p class="fulltext">ssh-add -L | grep -E '^[^ ]*(nistp256|25519)' | grep -vE '^[^ ]*ml-?dsa'</p>
+
+<p class="fulltext">This command finds P-256, ED25519, and Curve25519 keys that are registered with your SSH agent. The same is true for PGP keys, if you have those on your system:</p>
+
+
+
+
+
+
+<nav class="pager">
+<span class="pager-prev pager-off">← 上一頁</span>
+<a class="pager-next" href="2026-12-05-7d5f5749e8-p2-sans-s.html">下一頁 →</a>
+<span class="pager-num">第 1 / 4 頁</span>
+</nav>
+
+
+
+</div>
+</body>
+</html>

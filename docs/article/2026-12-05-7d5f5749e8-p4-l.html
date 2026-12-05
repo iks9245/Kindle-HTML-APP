@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to find and upgrade SSH and PGP keys using P‑256, ED25519, and Curve25519</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="f-serif z-large">
+<div class="page">
+<p class="prefs"><a href="2026-12-05-7d5f5749e8-p2-s.html">小</a><a href="2026-12-05-7d5f5749e8-p3.html">中</a><span class="pref-on">大</span><a class="pref-family" href="2026-12-05-7d5f5749e8-p4-sans-l.html">切換為無襯線</a></p>
+
+
+<h1>How to find and upgrade SSH and PGP keys using P‑256, ED25519, and Curve25519</h1>
+<p class="meta">
+Hacker News
+ ｜ 第 4 / 7 頁
+ ｜ <a href="../index-l.html">首頁</a>
+ ｜ <a href="../archive/index-l.html">存檔列表</a>
+ ｜ <a href="https://sethmlarson.dev/how-to-find-and-upgrade-256-bit-curve-keys">原文網頁</a>
+</p>
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-05-7d5f5749e8-p3-l.html">← 上一頁</a>
+<a class="pager-next" href="2026-12-05-7d5f5749e8-p5-l.html">下一頁 →</a>
+<span class="pager-num">第 4 / 7 頁</span>
+</nav>
+
+
+
+
+
+<p class="fulltext">quantum-safe SSH keys yet (ssh -Q key | grep -i mldsa is empty), Ubuntu 26.04.1 ships</p>
+
+<p class="fulltext">10.2p1, but support for mldsa44-ed25519 in OpenSSH 10.6p2.</p>
+
+<p class="fulltext">GitHub doesn't support ML-DSA for SSH yet (SSH ML-DSA is still an IETF draft).</p>
+
+<p class="fulltext">If GitHub supports mldsa44-ed25519 SSH keys at the time you're reading this then use ssh-keygen -t mldsa44-ed25519 ..., otherwise proceed with P-384 or RSA-4096.</p>
+
+<p class="fulltext">You can generate a P-384 elliptic curve SSH key like so:</p>
+
+
+
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-05-7d5f5749e8-p3-l.html">← 上一頁</a>
+<a class="pager-next" href="2026-12-05-7d5f5749e8-p5-l.html">下一頁 →</a>
+<span class="pager-num">第 4 / 7 頁</span>
+</nav>
+
+
+
+</div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to find and upgrade SSH and PGP keys using P‑256, ED25519, and Curve25519</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="f-serif z-large">
+<div class="page">
+<p class="prefs"><a href="2026-12-05-7d5f5749e8-s.html">小</a><a href="2026-12-05-7d5f5749e8.html">中</a><span class="pref-on">大</span><a class="pref-family" href="2026-12-05-7d5f5749e8-p2-sans-l.html">切換為無襯線</a></p>
+
+
+<h1>How to find and upgrade SSH and PGP keys using P‑256, ED25519, and Curve25519</h1>
+<p class="meta">
+Hacker News
+ ｜ 第 2 / 7 頁
+ ｜ <a href="../index-l.html">首頁</a>
+ ｜ <a href="../archive/index-l.html">存檔列表</a>
+ ｜ <a href="https://sethmlarson.dev/how-to-find-and-upgrade-256-bit-curve-keys">原文網頁</a>
+</p>
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-05-7d5f5749e8-l.html">← 上一頁</a>
+<a class="pager-next" href="2026-12-05-7d5f5749e8-p3-l.html">下一頁 →</a>
+<span class="pager-num">第 2 / 7 頁</span>
+</nav>
+
+
+
+
+
+<p class="fulltext">Speaking of long-lived keys, SSH and PGP keys are similar to root and intermediate CA certificates in that way. I don't think this is a "drop everything and do this now" situation, but the timeline of "next three months" seems prudent. Here's how to find keys that you should upgrade on your system:</p>
+
+<p class="fulltext">ssh-add -L | grep -E '^[^ ]*(nistp256|25519)' | grep -vE '^[^ ]*ml-?dsa'</p>
+
+<p class="fulltext">This command finds P-256, ED25519, and Curve25519 keys that are registered with your SSH agent. The same is true for PGP keys, if you have those on your system:</p>
+
+
+
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-05-7d5f5749e8-l.html">← 上一頁</a>
+<a class="pager-next" href="2026-12-05-7d5f5749e8-p3-l.html">下一頁 →</a>
+<span class="pager-num">第 2 / 7 頁</span>
+</nav>
+
+
+
+</div>
+</body>
+</html>
