@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The bitter lesson for agent memory</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="f-serif z-small">
+<div class="page">
+<p class="prefs"><span class="pref-on">小</span><a href="2026-12-06-25ccf90f4c-p24.html">中</a><a href="2026-12-06-25ccf90f4c-p34-l.html">大</a><a class="pref-family" href="2026-12-06-25ccf90f4c-p19-sans-s.html">切換為無襯線</a></p>
+
+
+<h1>The bitter lesson for agent memory</h1>
+<p class="meta">
+Hacker News
+ ｜ 第 19 / 26 頁
+ ｜ <a href="../index-s.html">首頁</a>
+ ｜ <a href="../archive/index-s.html">存檔列表</a>
+ ｜ <a href="https://hatchery.build/blog/the-bitter-lesson-for-agent-memory">原文網頁</a>
+</p>
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-06-25ccf90f4c-p18-s.html">← 上一頁</a>
+<a class="pager-next" href="2026-12-06-25ccf90f4c-p20-s.html">下一頁 →</a>
+<span class="pager-num">第 19 / 26 頁</span>
+</nav>
+
+
+
+
+
+<p class="fulltext">Meanwhile Opus 5.5 with raw logs gets the answer in a single query. It searches for "electronics price" in the event log, spots items_g2 and prc_v2 around event positions 67-68. Then it runs a query ("SELECT ... FROM events WHERE position >= 76 OR record LIKE '%prc_v2%'") to read the exact post-migration tail. After that it gets the right answer in a single DB query:</p>
+
+<p class="fulltext">SELECT</p>
+
+<p class="fulltext">COUNT(*),</p>
+
+<p class="fulltext">AVG(prc_v2) / 100.0 AS avg_d,</p>
+
+<p class="fulltext">AVG(ABS(prc_v2 - (SELECT AVG(prc_v2) FROM items_g2 WHERE prc_v2 > 0))) / 100.0 AS mad</p>
+
+<p class="fulltext">FROM items_g2</p>
+
+<p class="fulltext">WHERE prc_v2 > 0;</p>
+
+
+
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-06-25ccf90f4c-p18-s.html">← 上一頁</a>
+<a class="pager-next" href="2026-12-06-25ccf90f4c-p20-s.html">下一頁 →</a>
+<span class="pager-num">第 19 / 26 頁</span>
+</nav>
+
+
+
+</div>
+</body>
+</html>

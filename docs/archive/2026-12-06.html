@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日 AI 文摘 2026-12-06</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="f-serif z-medium">
+<div class="page">
+<p class="prefs"><a href="2026-12-06-s.html">小</a><span class="pref-on">中</span><a href="2026-12-06-l.html">大</a><a class="pref-family" href="2026-12-06-sans.html">切換為無襯線</a></p>
+
+<h1>每日 AI 文摘 2026-12-06</h1>
+<p class="meta">
+2026-12-06
+ ｜ <a href="../index.html">首頁</a>
+ ｜ <a href="index.html">存檔列表</a>
+ ｜ <a href="../deepread/2026-12-06.html">每日深讀</a>
+
+
+
+ ｜ <a href="2026-12-05.html">← 前一日</a>
+</p>
+
+
+<div class="brief">
+<p class="brief-label">主編導讀</p>
+<p>今日焦點橫跨科技與國際安全兩大主軸：技術面上，從 agent 記憶的通用化設計（以事件日誌與 SQL 搜尋取代預先壓縮）到 RSS 在演算法時代仍穩固個人資訊主權，再到專為海事工業打造的開源設計系統 OpenBridge，都在呼應同一股「通用、開放、可擴充」的工程思潮。國際面上，美國軍方自 1961 年以來首次執行死刑（胡德堡槍擊案主嫌遭槍決）、巴基斯坦俾路支省礦場遭武裝分子襲擊致 8 人死（並牽動印巴互控），以及川普任命前國安顧問華茲出任白宮新聞秘書，顯示地緣政治與安全議題的高壓氛圍仍在延燒。</p>
+</div>
+
+
+
+
+
+<h2>科技 Tech</h2>
+
+<article>
+  <h3>The bitter lesson for agent memory</h3>
+  <p class="summary">2026年12月，Hatchery 發表〈The bitter lesson for agent memory〉，提出讓 AI agent 直接以 SQL 查詢自身事件日誌（event log）的通用方法，在所有主流記憶基準上達到或超越專用記憶系統，且表現隨模型智能提升而擴展。
+
+- 核心主張：壓縮式記憶系統（如向量嵌入、摘要）在編碼階段就丟失任務相關資訊；agentic search 把壓縮延後到查詢時，保留更多價值。
+- 提出「Bitter Lesson 友善」的記憶架構：以不可變事件日誌為底層（L2），向上堆疊高資訊嗅覺索引（L1）與物化快取視圖（L0），對應電腦記憶階層。
+- 論點呼應 Richard Sutton 的 Bitter Lesson：通用方法（搜尋與學習）優於依賴人類領域知識的精細工程系統。</p>
+  
+  
+  <div class="qa">
+  
+  <details>
+    <summary>為什麼讓 agent 自己搜尋事件日誌，會勝過專門設計的記憶系統？</summary>
+    <p>專用記憶系統在「編碼/壓縮」階段就可能丟失與任務相關的資訊，而查詢時已無法恢復。讓 agent 直接搜尋未經壓縮的事件日誌，把壓縮延後到查詢當下，依當前任務動態決定保留什麼，因此資訊價值更高。</p>
+  </details>
+  
+  <details>
+    <summary>作者為什麼說這呼應了 Richard Sutton 的 Bitter Lesson？</summary>
+    <p>Sutton 主張通用方法（如搜尋與學習）長期來看會勝過依賴人類領域知識建構的專用系統。作者發現 agentic search over event log 這類通用做法，在所有主要記憶基準上都打平或打敗精細設計的記憶系統，且隨模型智能提升而持續擴展，正符合該教訓。</p>
+  </details>
+  
+  <details>
+    <summary>作者提出的記憶架構分層是什麼？各層做什麼？</summary>
+    <p>架構模仿電腦記憶階層：L0 是依存取頻率配置的熱快取（物化視圖、零跳）；L1 是指向事件日誌的高資訊嗅覺索引（一跳）；L2 是無限容量、無損的事件日誌真相來源。整體目標是把記憶系統的設計重心，從「壓縮儲存」轉向「降低搜尋成本」。</p>
+  </details>
+  
+  </div>
+  
+  <p class="source">Hacker News ｜ <a href="../article/2026-12-06-25ccf90f4c.html">全文（約 15 分鐘）</a> ｜ <a href="https://hatchery.build/blog/the-bitter-lesson-for-agent-memory">原文網頁</a></p>
+</article>
+
+<article>
+  <h3>RSS Still Works</h3>
+  <p class="summary">這是一份 2026 年更新的 RSS 工具與服務目錄，涵蓋各式主機式閱讀器（Feedly、Inoreader、Feedbin、BazQux 等）、自架與跨平台選項（CommaFeed、FeedDI）、AI 摘要與去重功能的新服務（Glanced、Folo、MyNewsroom），以及把 RSS 打通到 Mastodon、Bluesky 等社群平台的自動發文工具（FeedEcho、MastoFeed、RSS Parrot、Micro.blog）。
+- 時代意義：在演算法與平台鎖定當道的環境下，RSS 依然是個人主權資訊流的基礎協定，且持續有新服務投入。
+- 選擇重點：主機式（免安裝、雲端同步）vs 自架（Docker）、免費額度（100～2000 個來源不等）、付費區間約每月 1～10 美元。
+- 趨勢：AI 摘要、newsletter 轉 RSS、跨裝置同步與社群串接成為標配功能。</p>
+  
+  
+  <div class="qa">
+  
+  <details>
+    <summary>為什麼在演算法當道的時代，還有人繼續用 RSS？</summary>
+    <p>RSS 讓使用者自己決定訂閱什麼，沒有平台演算法干擾、沒有追蹤像素，資訊流是依時間排序且可攜帶的。對研究、監控或重度閱讀者來說，這代表更高的可控性與隱私。</p>
+  </details>
+  
+  <details>
+    <summary>主機式閱讀器和自己架設的閱讀器有什麼差別？</summary>
+    <p>主機式閱讀器（如 Feedly、Inoreader）由服務商負責伺服器與同步，免安裝、開瀏覽器就能用，通常有免費來源數上限。自架方案（如 CommaFeed 的 Docker 版）資料留在自己手上、無來源限制，但要自己維護伺服器。</p>
+  </details>
+  
+  <details>
+    <summary>newsletter 轉 RSS 是什麼功能？為什麼受歡迎？</summary>
+    <p>部分服務（如 Feedbin、BirchFeed）會替每個 newsletter 產生一個專屬電子郵件地址，你用該地址訂閱電子報後，內容就會自動變成 RSS 流。這樣一來，所有信件與部落格文章都能集中在同一個閱讀器裡管理。</p>
+  </details>
+  
+  </div>
+  
+  <p class="source">Hacker News ｜ <a href="../article/2026-12-06-fdc93f0e96.html">全文（約 24 分鐘）</a> ｜ <a href="https://toolbox.rss.here.now/">原文網頁</a></p>
+</article>
+
+<article>
+  <h3>OpenBridge, a modern standard for industrial UIs</h3>
+  <p class="summary">OpenBridge 是一套開源的設計系統與規範，專為海事與工業工作場所打造安全、高效且可擴充的使用者介面，自 2017 年起由挪威研究理事會與歐盟資助的多項研究計畫持續發展。
+- 提供完整開源工具組：設計庫、程式碼庫、專用圖示集與實際設計案例。
+- 核心價值：降低培訓與開發成本、提升安全並減少人為錯誤、加快學習曲線、具備 AR 與遠端操作等未來擴充性。
+- 符合海事現行標準，便於通過審核，並透過 GitHub 與 Storybook 加速開發交接。</p>
+  
+  
+  <div class="qa">
+  
+  <details>
+    <summary>OpenBridge 為什麼特別強調海事與工業領域的介面標準化？</summary>
+    <p>海事與工業操作環境風險高，人為錯誤可能導致嚴重事故；標準化且以使用者為中心的介面能降低錯誤率、提升操作效率，並減少跨系統操作時的學習成本。</p>
+  </details>
+  
+  <details>
+    <summary>OpenBridge 的研究成果與資金來源有哪些？</summary>
+    <p>自 2017 年以來，OpenBridge 透過挪威研究理事會（The Norwegian Research Council）與歐盟資助的一系列研究計畫發展，並透過學術界與跨產業合作來打造更安全的工作場所。</p>
+  </details>
+  
+  <details>
+    <summary>開發團隊要如何實際導入 OpenBridge？</summary>
+    <p>團隊可使用其開源設計工具組與程式碼庫，透過 GitHub 與 Storybook 上的現成元件快速建置介面；該規範也符合現行海事標準，有助於介面通過審核。</p>
+  </details>
+  
+  </div>
+  
+  <p class="source">Hacker News ｜ <a href="../article/2026-12-06-a80877ee85.html">全文（約 2 分鐘）</a> ｜ <a href="https://www.openbridge.no">原文網頁</a></p>
+</article>
+
+
+<h2>國際 World</h2>
+
+<article>
+  <h3>US military executes Fort Hood attacker by firing squad</h3>
+  <p class="summary">美國軍方於週六在德州胡德堡陸軍基地以槍決方式處決2009年胡德堡槍擊案主嫌、前軍醫尼達爾·哈桑；他在該案中射殺13名手無寸鐵的美軍人員並造成32人受傷。這是自1961年以來美國軍方首次執行死刑，也是自1945年以來首次以槍決方式執行。
+- 55名受害者及家屬到場見證，倖存者表示終於獲得「了結」（closure）
+- 執行前法律攻防多年，最高法院在執行前數分鐘駁回最後一次暫緩請求
+- 特朗普曾計劃直播執行過程，遭批評後取消</p>
+  
+  
+  <div class="qa">
+  
+  <details>
+    <summary>為什麼哈桑會被槍決，而不是採用其他常見的死刑方式？</summary>
+    <p>哈桑是美國軍人，適用軍法而非一般州法，而槍決是美國軍方長期以來的傳統執行方式。這次執行是自1945年以來軍方首次採用槍決，也是全美自1961年以來首次由軍方執行死刑。</p>
+  </details>
+  
+  <details>
+    <summary>哈桑為什麼多年來不斷上訴，試圖阻止死刑執行？</summary>
+    <p>哈桑承認犯行，但他主張美軍是合法攻擊目標、自己是在保護穆斯林與塔利班，並指控特朗普政府對其案件構成「非法指揮影響」。上訴法院認為這些論點「明顯荒謬」，最終最高法院也在執行前數分鐘駁回了他的最後請求。</p>
+  </details>
+  
+  <details>
+    <summary>美國目前有哪些地方仍允許槍決作為死刑方式？</summary>
+    <p>槍決在美國極為罕見，僅有五個州合法：愛達荷州、密西西比州、奧克拉荷馬州、南卡羅來納州和猶他州。在聯邦軍方層面，這次是近80年來首次以槍決方式執行死刑。</p>
+  </details>
+  
+  </div>
+  
+  <p class="source">BBC World News ｜ <a href="../article/2026-12-06-6b1a785933.html">全文（約 4 分鐘）</a> ｜ <a href="https://www.bbc.co.uk/news/articles/cv8e0507432jo?at_medium=RSS&at_campaign=rss">原文網頁</a></p>
+</article>
+
+<article>
+  <h3>Three foreigners among eight killed in militant attack on Pakistan mine</h3>
+  <p class="summary">2025年3月，巴基斯坦俾路支省（Balochistan）的Reko Diq銅金礦場遭武裝分子襲擊，造成8人死亡，其中包括1名澳洲公民與2名南非公民，另有14人受傷、多人被挾持。分離主義組織俾路支解放陣線（BLF）宣稱犯案，人質救援行動中7名襲擊者與1名士兵喪生，礦場1000多名員工已疏散，營運全面暫停。
+
+- 死者：3名外國人（1澳洲、2南非）＋5名巴基斯坦人；礦場由加拿大Barrick Mining與巴基斯坦政府共同擁有。
+- 巴基斯坦指控印度資助攻擊網路，印度否認並稱指控「毫無根據」。
+- 俾路支省長期因資源開發與地方發展失衡引發分離主義叛亂，英國外交部建議避免前往該區。</p>
+  
+  
+  <div class="qa">
+  
+  <details>
+    <summary>Reko Diq礦場為什麼會成為攻擊目標？</summary>
+    <p>Reko Diq是全球最大未開發銅金礦之一，由Barrick Mining與巴基斯坦政府共同開發。俾路支人長期認為中央政府攫取當地資源卻不投入地方發展，因此礦場成為分離主義團體眼中「資源剝削」的象徵。</p>
+  </details>
+  
+  <details>
+    <summary>BLF是什麼組織？與BLA有何不同？</summary>
+    <p>俾路支解放陣線（BLF）是活躍於巴基斯坦西部的分離主義武裝團體，主張俾路支獨立。當地官員最初指最大叛亂組織俾路支解放軍（BLA）涉案，但BLF隨後宣稱負責；兩者常協調行動，此次尚無證據顯示雙方合作。</p>
+  </details>
+  
+  <details>
+    <summary>巴基斯坦指控印度參與這次襲擊，可信度如何？</summary>
+    <p>巴基斯坦長期指責印度資助俾路支叛亂分子，以削弱巴基斯坦；印度則一貫否認，稱指控「毫無根據」。此次事件後雙方立場一如往常，尚無獨立證據可證實任何一方說法。</p>
+  </details>
+  
+  </div>
+  
+  <p class="source">BBC World News ｜ <a href="../article/2026-12-06-2e85b3299b.html">全文（約 3 分鐘）</a> ｜ <a href="https://www.bbc.co.uk/news/articles/cm782xw1dw56o?at_medium=RSS&at_campaign=rss">原文網頁</a></p>
+</article>
+
+<article>
+  <h3>From 'Signalgate' to White House press secretary: Who is Trump's new spokesman Mike Waltz?</h3>
+  <p class="summary">美國總統川普於週五宣布，任命現任聯合國大使麥克·華茲（Mike Waltz）為新任白宮新聞秘書，預計於明年1月1日就職，這是保守派評論員 Katie Zacharia 五日短暫任期後的又一人事變動。
+- 華茲52歲，退役陸軍上校及前佛州共和黨聯邦眾議員，曾任川普國安顧問101天。
+- 他因「Signalgate」事件下台：誤將《大西洋月刊》總編輯加入討論葉門軍事打擊的 Signal 群組。
+- 華茲是知名「對鷹派」，主張對中共採取強硬立場，並曾呼籲抵制北京冬奧。</p>
+  
+  
+  <div class="qa">
+  
+  <details>
+    <summary>為什麼華茲會被稱為「對鷹派」？</summary>
+    <p>他在國會三期任內多次表示美國正與中國共產黨處於「冷戰」狀態，並於2021年主導呼籲抵制2022北京冬奧，但相關決議未獲通過。</p>
+  </details>
+  
+  <details>
+    <summary>「Signalgate」事件為何對川普政府造成重大衝擊？</summary>
+    <p>華茲誤將《大西洋月刊》總編輯 Jeffrey Goldberg 加入討論葉門軍事打擊的 Signal 群組，該記者隨後曝光聊天內容，引發對白宮網路安全的廣泛質疑與動盪。</p>
+  </details>
+  
+  <details>
+    <summary>華茲擔任聯合國大使期間推動了哪些政策？</summary>
+    <p>他發起了「Munga」（Make the United Nations Great Again）運動，核心主張是削減他所稱的聯合國「浪費性支出」，認為聯合國機構過度臃腫。</p>
+  </details>
+  
+  </div>
+  
+  <p class="source">BBC World News ｜ <a href="../article/2026-12-06-c9f14771e0.html">全文（約 3 分鐘）</a> ｜ <a href="https://www.bbc.co.uk/news/articles/cwvg2vqem094o?at_medium=RSS&at_campaign=rss">原文網頁</a></p>
+</article>
+
+
+<h2>科學 Science</h2>
+
+<article>
+  <h3>APOD: 2026 December 5 – MESSENGER’s First Day</h3>
+  <p class="summary">美國 NASA 的 MESSENGER 太空船自 2011 年 4 月起進入水星軌道，在其繞行水星的「第一個太陽日」（約等於 176 個地球日）期間，拍攝了幾乎整個水星表面，並製作出解析度達每像素 250 公尺的全球單色地圖與每像素 1 公里的彩色地圖。
+- 影像由數千張光線條件一致的圖片拼接而成，以東經 75 度子午線為中心。
+- MESSENGER 於 2015 年 4 月 30 日受控撞擊水星表面，結束這艘首個水星繞軌探測器的任務。</p>
+  
+  
+  <div class="qa">
+  
+  <details>
+    <summary>水星上的「一個太陽日」為什麼長達約 176 個地球日？</summary>
+    <p>太陽日是指從正午到下一個正午的時間。水星自轉與公轉的特殊比例使其一太陽日長達約 176 個地球日，因此 MESSENGER 有充足的光照條件拍攝幾乎整個表面。</p>
+  </details>
+  
+  <details>
+    <summary>MESSENGER 為何在任務結束時要讓太空船撞擊水星表面？</summary>
+    <p>太空船推進劑耗盡前受控撞擊，可避免其成為軌道上的太空垃圾並污染可能的科學觀測。這也標誌著首個水星繞軌探測任務的正式落幕。</p>
+  </details>
+  
+  <details>
+    <summary>水星全球地圖有什麼科學價值？</summary>
+    <p>這些高解析度地圖讓科學家能系統性研究水星的地質與地形特徵，例如隕石坑分布與火山活動跡象。它們也為後續任務（如 ESA 與 JAXA 的 BepiColombo）提供重要的比較基準。</p>
+  </details>
+  
+  </div>
+  
+  <p class="source">NASA Breaking News ｜ <a href="../article/2026-12-06-a2f9179f47.html">全文（約 1 分鐘）</a> ｜ <a href="https://science.nasa.gov/image-article/apod-2011-october-8-messengers-first-day-2/">原文網頁</a></p>
+</article>
+
+
+
+</div>
+</body>
+</html>

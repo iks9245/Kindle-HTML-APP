@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The bitter lesson for agent memory</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="f-sans z-small">
+<div class="page">
+<p class="prefs"><span class="pref-on">小</span><a href="2026-12-06-25ccf90f4c-p33-sans.html">中</a><a href="2026-12-06-25ccf90f4c-p45-sans-l.html">大</a><a class="pref-family" href="2026-12-06-25ccf90f4c-p26-s.html">切換為襯線</a></p>
+
+
+<h1>The bitter lesson for agent memory</h1>
+<p class="meta">
+Hacker News
+ ｜ 第 26 / 26 頁
+ ｜ <a href="../index-sans-s.html">首頁</a>
+ ｜ <a href="../archive/index-sans-s.html">存檔列表</a>
+ ｜ <a href="https://hatchery.build/blog/the-bitter-lesson-for-agent-memory">原文網頁</a>
+</p>
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-06-25ccf90f4c-p25-sans-s.html">← 上一頁</a>
+<span class="pager-next pager-off">下一頁 →</span>
+<span class="pager-num">第 26 / 26 頁</span>
+</nav>
+
+
+
+
+
+<p class="fulltext">@article{the-bitter-lesson-for-agent-memory,</p>
+
+<p class="fulltext">title = {The bitter lesson for agent memory},</p>
+
+<p class="fulltext">author = {Arjun Kumar},</p>
+
+<p class="fulltext">year = {2026},</p>
+
+<p class="fulltext">url = {https://hatchery.build/blog/the-bitter-lesson-for-agent-memory},</p>
+
+<p class="fulltext">date = {2026-12-02}</p>
+
+<p class="fulltext">}</p>
+
+
+
+<h2>延伸問答</h2>
+<div class="qa">
+
+<details>
+  <summary>為什麼讓 agent 自己搜尋事件日誌，會勝過專門設計的記憶系統？</summary>
+  <p>專用記憶系統在「編碼/壓縮」階段就可能丟失與任務相關的資訊，而查詢時已無法恢復。讓 agent 直接搜尋未經壓縮的事件日誌，把壓縮延後到查詢當下，依當前任務動態決定保留什麼，因此資訊價值更高。</p>
+</details>
+
+<details>
+  <summary>作者為什麼說這呼應了 Richard Sutton 的 Bitter Lesson？</summary>
+  <p>Sutton 主張通用方法（如搜尋與學習）長期來看會勝過依賴人類領域知識建構的專用系統。作者發現 agentic search over event log 這類通用做法，在所有主要記憶基準上都打平或打敗精細設計的記憶系統，且隨模型智能提升而持續擴展，正符合該教訓。</p>
+</details>
+
+<details>
+  <summary>作者提出的記憶架構分層是什麼？各層做什麼？</summary>
+  <p>架構模仿電腦記憶階層：L0 是依存取頻率配置的熱快取（物化視圖、零跳）；L1 是指向事件日誌的高資訊嗅覺索引（一跳）；L2 是無限容量、無損的事件日誌真相來源。整體目標是把記憶系統的設計重心，從「壓縮儲存」轉向「降低搜尋成本」。</p>
+</details>
+
+</div>
+
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-06-25ccf90f4c-p25-sans-s.html">← 上一頁</a>
+<span class="pager-next pager-off">下一頁 →</span>
+<span class="pager-num">第 26 / 26 頁</span>
+</nav>
+
+
+
+</div>
+</body>
+</html>
