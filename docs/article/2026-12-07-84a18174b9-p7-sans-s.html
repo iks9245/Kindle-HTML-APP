@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open source firmware for MediaTek MT7601U USB WiFi cards</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="f-sans z-small">
+<div class="page">
+<p class="prefs"><span class="pref-on">小</span><a href="2026-12-07-84a18174b9-p8-sans.html">中</a><a href="2026-12-07-84a18174b9-p11-sans-l.html">大</a><a class="pref-family" href="2026-12-07-84a18174b9-p7-s.html">切換為襯線</a></p>
+
+
+<h1>Open source firmware for MediaTek MT7601U USB WiFi cards</h1>
+<p class="meta">
+Hacker News
+ ｜ 第 7 / 7 頁
+ ｜ <a href="../index-sans-s.html">首頁</a>
+ ｜ <a href="../archive/index-sans-s.html">存檔列表</a>
+ ｜ <a href="https://github.com/matu6968/open-mt7601u-fw">原文網頁</a>
+</p>
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-07-84a18174b9-p6-sans-s.html">← 上一頁</a>
+<span class="pager-next pager-off">下一頁 →</span>
+<span class="pager-num">第 7 / 7 頁</span>
+</nav>
+
+
+
+
+
+<p class="fulltext">The firmware implements Andes LED command 16 for steady on, steady off, MAC activity, and hardware blink patterns. The companion Linux driver exposes manual brightness control when a board LED channel is selected. See the Linux LED setup.</p>
+
+<p class="fulltext">The station command interface implements queue selection, atomic TSSI, the bandwidth-filter selector, burst and tagged writes, bounded log reads, and calibration IDs 1, 4, 5, 6, 7, 8, and 9. An unsupported request fails when it requests a response. Sequence zero suppresses the response.</p>
+
+<p class="fulltext">See qualification status for exact-image testing and firmware diagnostics for event provenance. WEP40, WEP104, and TKIP/MIC have Linux hardware-key paths and await end-to-end validation.</p>
+
+<p class="fulltext">Firmware source is GPLv2 under COPYING with exceptions to allow embedding or using the interfaces from unmodified firmware built from source or from prebuilt binaries inside of a driver/program that isn't under the GPL. See NOTICES.txt for source provenance. Report issues at the project repository.</p>
+
+
+
+<h2>延伸問答</h2>
+<div class="qa">
+
+<details>
+  <summary>這個開源固件主要做什麼？和 Linux 驅動怎麼分工？</summary>
+  <p>它負責裝置啟動、USB 與 DMA、eFuse 讀取及無線電校正等硬體層工作，而 Linux 的 mt7601u 驅動則處理連線（association）、金鑰安裝、頻道選擇與速率控制，MAC 硬體負責加解密運算。這樣分工讓使用者能用開源固件取代 MediaTek 原廠閉源韌體。</p>
+</details>
+
+<details>
+  <summary>為什麼要交叉編譯 nds32be-elf 工具鏈？這顆晶片是什麼架構？</summary>
+  <p>MT7601U 內建的處理器是 Andes NDS32（N9 指令集）架構，所以必須用 nds32be-elf 交叉工具鏈來編譯能在其上執行的韌體。專案的 make toolchain 會從本地原始碼建置 GCC 16.2.1 與 binutils 2.47，也可指定現有的 NDS32_PREFIX 安裝目錄。</p>
+</details>
+
+<details>
+  <summary>安裝這個固件後，我能獲得哪些原本沒有的功能？</summary>
+  <p>除了基本 station 連線外，配套的 Linux 驅動補丁還提供單一 2.4 GHz AP 熱點介面、station 模式下的 magic packet 喚醒、LED 閃爍與亮度控制，韌體本身也支援 WoW 期間的 WPA/RSN 群組重新金鑰交換。不過 WEP40/WEP104 與 TKIP/MIC 雖有硬體金鑰路徑，仍待端到端驗證。</p>
+</details>
+
+</div>
+
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-07-84a18174b9-p6-sans-s.html">← 上一頁</a>
+<span class="pager-next pager-off">下一頁 →</span>
+<span class="pager-num">第 7 / 7 頁</span>
+</nav>
+
+
+
+</div>
+</body>
+</html>
