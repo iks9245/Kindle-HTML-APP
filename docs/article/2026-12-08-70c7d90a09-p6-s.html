@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>21-year-old Linux kernel flaw enables firewall bypass via crafted IPv6 packets</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="f-serif z-small">
+<div class="page">
+<p class="prefs"><span class="pref-on">小</span><a href="2026-12-08-70c7d90a09-p8.html">中</a><a href="2026-12-08-70c7d90a09-p9-l.html">大</a><a class="pref-family" href="2026-12-08-70c7d90a09-p6-sans-s.html">切換為無襯線</a></p>
+
+
+<h1>21-year-old Linux kernel flaw enables firewall bypass via crafted IPv6 packets</h1>
+<p class="meta">
+Hacker News
+ ｜ 第 6 / 6 頁
+ ｜ <a href="../index-s.html">首頁</a>
+ ｜ <a href="../archive/index-s.html">存檔列表</a>
+ ｜ <a href="https://orca.security/resources/blog/21-year-old-linux-kernel-flaw-enables-firewall-bypass-via-crafted-ipv6-packets/">原文網頁</a>
+</p>
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-08-70c7d90a09-p5-s.html">← 上一頁</a>
+<span class="pager-next pager-off">下一頁 →</span>
+<span class="pager-num">第 6 / 6 頁</span>
+</nav>
+
+
+
+
+
+<p class="fulltext">As a workaround, administrators can disable IPv6 on systems that do not require it, or drop IPv6 fragments at the network border to eliminate the attack path.</p>
+
+<p class="fulltext">How Orca helps you find and prioritize vulnerable Linux kernel assets</p>
+
+<p class="fulltext">Orca enables customers to quickly identify assets running vulnerable kernel versions, understand their exposure in context, including internet accessibility, runtime reachability, and asset criticality, and prioritize remediation based on real risk rather than CVSS alone. Orca’s platform highlights affected assets directly in the alert view, helping security teams focus on the most critical remediation paths first.</p>
+
+
+
+<h2>延伸問答</h2>
+<div class="qa">
+
+<details>
+  <summary>這個漏洞為什麼能存在 21 年才被發現？</summary>
+  <p>漏洞藏在 IPv6 連線追蹤的封包碎片重組程式碼中，屬於較冷門且需要特定 IPv6 擴展標頭鏈才能觸發的邊界情況，日常測試不易涵蓋。此外，利用需要攻擊者精確控制標頭鏈佈局，一般功能性測試不會模擬此類惡意封包。</p>
+</details>
+
+<details>
+  <summary>攻擊者實際上如何利用這個漏洞繞過防火牆？</summary>
+  <p>攻擊者建構一連串 IPv6 擴展標頭，使偏移量超過 255 並溢位歸零，讓 conntrack 誤判封包的傳輸層連線元組。例如防火牆記錄為 UDP 53（DNS）放行，實際投遞的卻是 UDP 9999 等被封鎖的服務，從而繞過 iptables/nftables 規則；整個過程無需驗證且是確定性的。</p>
+</details>
+
+<details>
+  <summary>在官方修補之前，有哪些可行的暫時性緩解措施？</summary>
+  <p>若系統不需要 IPv6，可直接停用 IPv6（移除或停用 nf_defrag_ipv6 模組）以消除攻擊路徑。若必須保留 IPv6，則建議在網路上層邊界丟棄 IPv6 封包碎片，並盡快升級至已修補的核心版本（如 6.1.193、6.6.163、7.3.6 等）。</p>
+</details>
+
+</div>
+
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-08-70c7d90a09-p5-s.html">← 上一頁</a>
+<span class="pager-next pager-off">下一頁 →</span>
+<span class="pager-num">第 6 / 6 頁</span>
+</nav>
+
+
+
+</div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding a zero-day RCE in Zoom's custom video codec</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="f-serif z-medium">
+<div class="page">
+<p class="prefs"><a href="2026-12-08-bde8a54719-p3-s.html">小</a><span class="pref-on">中</span><a href="2026-12-08-bde8a54719-p5-l.html">大</a><a class="pref-family" href="2026-12-08-bde8a54719-p4-sans.html">切換為無襯線</a></p>
+
+
+<h1>Finding a zero-day RCE in Zoom's custom video codec</h1>
+<p class="meta">
+Hacker News
+ ｜ 第 4 / 19 頁
+ ｜ <a href="../index.html">首頁</a>
+ ｜ <a href="../archive/index.html">存檔列表</a>
+ ｜ <a href="https://mrbruh.com/zoom/">原文網頁</a>
+</p>
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-08-bde8a54719-p3.html">← 上一頁</a>
+<a class="pager-next" href="2026-12-08-bde8a54719-p5.html">下一頁 →</a>
+<span class="pager-num">第 4 / 19 頁</span>
+</nav>
+
+
+
+
+
+<p class="fulltext">So I searched the strings for “codec”, and what do you know, I found a bunch of strings containing stuff like “Width”, “Height”, “Framerate” and reference to a video file format called .yuv. So at this point it was pretty clear zlt.dll is a video encoder/decoder.</p>
+
+<p class="fulltext">A custom video encoder/decoder made by Zoom is a goldmine for vulnerabilities, it is such a well known issue that in 2025 a $20k bounty was announced if someone was able to make the memory safe (rust) variant of FFMpegs AV1 encoder as quick as the existing C implementation.</p>
+
+<p class="fulltext">To be precise, this seems to be a custom implementation of an H.264 video decoder/encoder written by Zoom in C++.</p>
+
+
+
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-08-bde8a54719-p3.html">← 上一頁</a>
+<a class="pager-next" href="2026-12-08-bde8a54719-p5.html">下一頁 →</a>
+<span class="pager-num">第 4 / 19 頁</span>
+</nav>
+
+
+
+</div>
+</body>
+</html>

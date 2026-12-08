@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>21-year-old Linux kernel flaw enables firewall bypass via crafted IPv6 packets</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="f-serif z-large">
+<div class="page">
+<p class="prefs"><a href="2026-12-08-70c7d90a09-p3-s.html">小</a><a href="2026-12-08-70c7d90a09-p4.html">中</a><span class="pref-on">大</span><a class="pref-family" href="2026-12-08-70c7d90a09-p5-sans-l.html">切換為無襯線</a></p>
+
+
+<h1>21-year-old Linux kernel flaw enables firewall bypass via crafted IPv6 packets</h1>
+<p class="meta">
+Hacker News
+ ｜ 第 5 / 10 頁
+ ｜ <a href="../index-l.html">首頁</a>
+ ｜ <a href="../archive/index-l.html">存檔列表</a>
+ ｜ <a href="https://orca.security/resources/blog/21-year-old-linux-kernel-flaw-enables-firewall-bypass-via-crafted-ipv6-packets/">原文網頁</a>
+</p>
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-08-70c7d90a09-p4-l.html">← 上一頁</a>
+<a class="pager-next" href="2026-12-08-70c7d90a09-p6-l.html">下一頁 →</a>
+<span class="pager-num">第 5 / 10 頁</span>
+</nav>
+
+
+
+
+
+<p class="fulltext">No authentication is required to exploit this issue, and the attack is deterministic with no race condition; the attacker controls the header chain layout and therefore the wrapped offset.</p>
+
+<p class="fulltext">Which Linux kernel versions are affected?</p>
+
+<p class="fulltext">The following components are affected: the Linux kernel’s nf_conntrack_reasm.c module, in all versions from 2.6.15 through 7.3.x where IPv6 conntrack is enabled (nf_defrag_ipv6 module loaded). This module is loaded automatically when IPv6 connection tracking or filtering is configured. Virtually all Linux servers, VMs, and containers using IPv6 with stateful firewall rules are potentially impacted.</p>
+
+
+
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-08-70c7d90a09-p4-l.html">← 上一頁</a>
+<a class="pager-next" href="2026-12-08-70c7d90a09-p6-l.html">下一頁 →</a>
+<span class="pager-num">第 5 / 10 頁</span>
+</nav>
+
+
+
+</div>
+</body>
+</html>

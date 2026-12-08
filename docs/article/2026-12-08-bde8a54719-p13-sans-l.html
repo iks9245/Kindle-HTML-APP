@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding a zero-day RCE in Zoom's custom video codec</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="f-sans z-large">
+<div class="page">
+<p class="prefs"><a href="2026-12-08-bde8a54719-p7-sans-s.html">小</a><a href="2026-12-08-bde8a54719-p9-sans.html">中</a><span class="pref-on">大</span><a class="pref-family" href="2026-12-08-bde8a54719-p13-l.html">切換為襯線</a></p>
+
+
+<h1>Finding a zero-day RCE in Zoom's custom video codec</h1>
+<p class="meta">
+Hacker News
+ ｜ 第 13 / 26 頁
+ ｜ <a href="../index-sans-l.html">首頁</a>
+ ｜ <a href="../archive/index-sans-l.html">存檔列表</a>
+ ｜ <a href="https://mrbruh.com/zoom/">原文網頁</a>
+</p>
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-08-bde8a54719-p12-sans-l.html">← 上一頁</a>
+<a class="pager-next" href="2026-12-08-bde8a54719-p14-sans-l.html">下一頁 →</a>
+<span class="pager-num">第 13 / 26 頁</span>
+</nav>
+
+
+
+
+
+<p class="fulltext">What the Chinese model (no not Alice Huang) came up with was actually pretty smart. After the video frame in loaded in the buffer, is it then parsed by a subsequent function.</p>
+
+<p class="fulltext">What you could do is overwrite the vtable that pointed to that function’s location with the location of malicious shellcode, which you could also embed in the malicious video frame.</p>
+
+<p class="fulltext">After the buffer is overflowed with our malicious payload, it gets “parsed” but execution instead jumps into our malicious shellcode. Once that happens, you could do anything such as launching calculator, or installing remote access software onto their system.</p>
+
+
+
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-08-bde8a54719-p12-sans-l.html">← 上一頁</a>
+<a class="pager-next" href="2026-12-08-bde8a54719-p14-sans-l.html">下一頁 →</a>
+<span class="pager-num">第 13 / 26 頁</span>
+</nav>
+
+
+
+</div>
+</body>
+</html>

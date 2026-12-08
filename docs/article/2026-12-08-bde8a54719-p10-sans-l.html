@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding a zero-day RCE in Zoom's custom video codec</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="f-sans z-large">
+<div class="page">
+<p class="prefs"><a href="2026-12-08-bde8a54719-p5-sans-s.html">小</a><a href="2026-12-08-bde8a54719-p7-sans.html">中</a><span class="pref-on">大</span><a class="pref-family" href="2026-12-08-bde8a54719-p10-l.html">切換為襯線</a></p>
+
+
+<h1>Finding a zero-day RCE in Zoom's custom video codec</h1>
+<p class="meta">
+Hacker News
+ ｜ 第 10 / 26 頁
+ ｜ <a href="../index-sans-l.html">首頁</a>
+ ｜ <a href="../archive/index-sans-l.html">存檔列表</a>
+ ｜ <a href="https://mrbruh.com/zoom/">原文網頁</a>
+</p>
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-08-bde8a54719-p9-sans-l.html">← 上一頁</a>
+<a class="pager-next" href="2026-12-08-bde8a54719-p11-sans-l.html">下一頁 →</a>
+<span class="pager-num">第 10 / 26 頁</span>
+</nav>
+
+
+
+
+
+<p class="fulltext">An SPS frame contains metadata for the video frames that follow it, for example it contains the width and height of the video. SEI frames follow an SPS frame and contain additional video metadata such as captions or HDR information.</p>
+
+<p class="fulltext">For any non SPS frames, the width and height are pulled from the last SPS frame and bitpacked into “picDims”.</p>
+
+<p class="fulltext">Further through the function, for SPS frames they hardcode a 5120 byte buffer size. For all other frames, the buffer size is set to 2 * Width * Height that the previous SPS frame specified.</p>
+
+
+
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-08-bde8a54719-p9-sans-l.html">← 上一頁</a>
+<a class="pager-next" href="2026-12-08-bde8a54719-p11-sans-l.html">下一頁 →</a>
+<span class="pager-num">第 10 / 26 頁</span>
+</nav>
+
+
+
+</div>
+</body>
+</html>

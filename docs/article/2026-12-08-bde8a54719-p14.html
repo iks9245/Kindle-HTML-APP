@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding a zero-day RCE in Zoom's custom video codec</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="f-serif z-medium">
+<div class="page">
+<p class="prefs"><a href="2026-12-08-bde8a54719-p10-s.html">小</a><span class="pref-on">中</span><a href="2026-12-08-bde8a54719-p18-l.html">大</a><a class="pref-family" href="2026-12-08-bde8a54719-p14-sans.html">切換為無襯線</a></p>
+
+
+<h1>Finding a zero-day RCE in Zoom's custom video codec</h1>
+<p class="meta">
+Hacker News
+ ｜ 第 14 / 19 頁
+ ｜ <a href="../index.html">首頁</a>
+ ｜ <a href="../archive/index.html">存檔列表</a>
+ ｜ <a href="https://mrbruh.com/zoom/">原文網頁</a>
+</p>
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-08-bde8a54719-p13.html">← 上一頁</a>
+<a class="pager-next" href="2026-12-08-bde8a54719-p15.html">下一頁 →</a>
+<span class="pager-num">第 14 / 19 頁</span>
+</nav>
+
+
+
+
+
+<p class="fulltext">Client does not have an overflow issue. The POC invokes the encoding interface directly via a hook, thereby bypassing the pre-encoding stream check;</p>
+
+<p class="fulltext">(and closed the report as Informative - Closed)</p>
+
+<p class="fulltext">In short, Zoom was saying that this buffer overflow was not exploitable because the attacker does sanitisation before encoding the video to make sure that it’s not corrupted in any way.</p>
+
+<p class="fulltext">The problem is that this does not matter in the slightest, as any real attacker can just bypass or disable any client side sanitisation.</p>
+
+<p class="fulltext">I confirmed that there was no sanitisation that I had missed on the victim’s end, and there is nothing that would prevent a custom crafted video frame from reaching them.</p>
+
+
+
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-08-bde8a54719-p13.html">← 上一頁</a>
+<a class="pager-next" href="2026-12-08-bde8a54719-p15.html">下一頁 →</a>
+<span class="pager-num">第 14 / 19 頁</span>
+</nav>
+
+
+
+</div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding a zero-day RCE in Zoom's custom video codec</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="f-sans z-large">
+<div class="page">
+<p class="prefs"><a href="2026-12-08-bde8a54719-p3-sans-s.html">小</a><a href="2026-12-08-bde8a54719-p4-sans.html">中</a><span class="pref-on">大</span><a class="pref-family" href="2026-12-08-bde8a54719-p6-l.html">切換為襯線</a></p>
+
+
+<h1>Finding a zero-day RCE in Zoom's custom video codec</h1>
+<p class="meta">
+Hacker News
+ ｜ 第 6 / 26 頁
+ ｜ <a href="../index-sans-l.html">首頁</a>
+ ｜ <a href="../archive/index-sans-l.html">存檔列表</a>
+ ｜ <a href="https://mrbruh.com/zoom/">原文網頁</a>
+</p>
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-08-bde8a54719-p5-sans-l.html">← 上一頁</a>
+<a class="pager-next" href="2026-12-08-bde8a54719-p7-sans-l.html">下一頁 →</a>
+<span class="pager-num">第 6 / 26 頁</span>
+</nav>
+
+
+
+
+
+<p class="fulltext">A custom video encoder/decoder made by Zoom is a goldmine for vulnerabilities, it is such a well known issue that in 2025 a $20k bounty was announced if someone was able to make the memory safe (rust) variant of FFMpegs AV1 encoder as quick as the existing C implementation.</p>
+
+<p class="fulltext">To be precise, this seems to be a custom implementation of an H.264 video decoder/encoder written by Zoom in C++.</p>
+
+<p class="fulltext">So after a bunch more digging, I found a video-decoder-related (virtual) function table that looked like this:</p>
+
+
+
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-08-bde8a54719-p5-sans-l.html">← 上一頁</a>
+<a class="pager-next" href="2026-12-08-bde8a54719-p7-sans-l.html">下一頁 →</a>
+<span class="pager-num">第 6 / 26 頁</span>
+</nav>
+
+
+
+</div>
+</body>
+</html>

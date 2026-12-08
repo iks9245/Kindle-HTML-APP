@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding a zero-day RCE in Zoom's custom video codec</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="f-serif z-medium">
+<div class="page">
+<p class="prefs"><a href="2026-12-08-bde8a54719-p14-s.html">小</a><span class="pref-on">中</span><a href="2026-12-08-bde8a54719-p25-l.html">大</a><a class="pref-family" href="2026-12-08-bde8a54719-p19-sans.html">切換為無襯線</a></p>
+
+
+<h1>Finding a zero-day RCE in Zoom's custom video codec</h1>
+<p class="meta">
+Hacker News
+ ｜ 第 19 / 19 頁
+ ｜ <a href="../index.html">首頁</a>
+ ｜ <a href="../archive/index.html">存檔列表</a>
+ ｜ <a href="https://mrbruh.com/zoom/">原文網頁</a>
+</p>
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-08-bde8a54719-p18.html">← 上一頁</a>
+<span class="pager-next pager-off">下一頁 →</span>
+<span class="pager-num">第 19 / 19 頁</span>
+</nav>
+
+
+
+
+
+<p class="fulltext">- 05/10/2026 - Zoom responds and closes report</p>
+
+<p class="fulltext">- 05/10/2026 - Follow up message sent to Zoom</p>
+
+<p class="fulltext">- 19/10/2026 - Follow up and intent to publish sent</p>
+
+<p class="fulltext">- 20/10/2026 - Zoom responds and says I need permission to publish</p>
+
+<p class="fulltext">- XX/12/2026 - Writeup published</p>
+
+<p class="fulltext">Donations</p>
+
+<p class="fulltext">If you would like to support me, consider buying me a coffee here.</p>
+
+
+
+<h2>延伸問答</h2>
+<div class="qa">
+
+<details>
+  <summary>為什麼 Zoom 自訂的視訊編解碼器特別容易藏漏洞？</summary>
+  <p>自訂編解碼器通常是用 C/C++ 這類記憶體不安全的語言從頭寫成，程式碼量大且缺乏社群審查。文章提到 2025 年曾有 2 萬美元賞金懸賞將 FFmpeg 的 AV1 編碼器改寫成記憶體安全的 Rust 版，可見這類元件的脆弱性是業界公認的問題。</p>
+</details>
+
+<details>
+  <summary>這個漏洞是怎麼被發現的，研究者用了什麼方法？</summary>
+  <p>研究者先用 IDA Pro 載入 300MB 的 Linux Zoom 主程式但太慢，於是改看 Windows、macOS、Android 版的模組化函式庫，利用 7 萬個匯出函式名稱快速定位到負責編解碼的 zlt.dll。再追蹤 Decode 函式到 FrameInit，發現 SPS 幀緩衝區被硬編碼為 5120 位元組而其他幀依寬高動態分配，因而找出緩衝區溢位。</p>
+</details>
+
+<details>
+  <summary>Zoom 對這個漏洞的處理態度為何，對使用者有什麼影響？</summary>
+  <p>Zoom 於 2026 年 10 月 5 日直接關閉回報且不願修補、不支付賞金，之後對後續郵件也只回應要求作者需經核准才能發布文章。作者指出即使目前可能無法直接利用，未修補的緩衝區溢位仍像定時炸彈，建議使用者自行評估是否繼續使用該軟體。</p>
+</details>
+
+</div>
+
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-08-bde8a54719-p18.html">← 上一頁</a>
+<span class="pager-next pager-off">下一頁 →</span>
+<span class="pager-num">第 19 / 19 頁</span>
+</nav>
+
+
+
+</div>
+</body>
+</html>
