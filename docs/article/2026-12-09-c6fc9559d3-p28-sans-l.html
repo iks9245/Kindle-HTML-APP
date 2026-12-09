@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anneal – Formal verification for Rust programs in Lean 4</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="f-sans z-large">
+<div class="page">
+<p class="prefs"><a href="2026-12-09-c6fc9559d3-p17-sans-s.html">小</a><a href="2026-12-09-c6fc9559d3-p21-sans.html">中</a><span class="pref-on">大</span><a class="pref-family" href="2026-12-09-c6fc9559d3-p28-l.html">切換為襯線</a></p>
+
+
+<h1>Anneal – Formal verification for Rust programs in Lean 4</h1>
+<p class="meta">
+Hacker News
+ ｜ 第 28 / 28 頁
+ ｜ <a href="../index-sans-l.html">首頁</a>
+ ｜ <a href="../archive/index-sans-l.html">存檔列表</a>
+ ｜ <a href="https://github.com/google/anneal">原文網頁</a>
+</p>
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-09-c6fc9559d3-p27-sans-l.html">← 上一頁</a>
+<span class="pager-next pager-off">下一頁 →</span>
+<span class="pager-num">第 28 / 28 頁</span>
+</nav>
+
+
+
+
+
+<p class="fulltext">lints, while cargo-anneal sandboxes target Lean elaboration on Linux</p>
+
+<p class="fulltext">(bwrap or Landlock+seccomp). Out-of-process proof replay across independent</p>
+
+<p class="fulltext">external kernels (nanoda and con-ron) is implemented on main for newer</p>
+
+<p class="fulltext">Lean toolchains (v4.35.0+, opt-in via --allow-unpinned-lean), and</p>
+
+<p class="fulltext">additional structural lints—such as exhaustive wildcard-match enforcement</p>
+
+<p class="fulltext">across trusted/ and split spec/model cone hashing—are in progress. ↩</p>
+
+
+
+<h2>延伸問答</h2>
+<div class="qa">
+
+<details>
+  <summary>Anneal 與 Rust 內建的型別系統在驗證範圍上有什麼關鍵差異？</summary>
+  <p>Rust 型別系統只保證 safe 程式碼的記憶體安全，unsafe 程式碼則不被檢查；Anneal 除了 Rust 型別外，還要求開發者提供形式規格與證明，可驗證 UB-free 並符合規格，甚至涵蓋記憶體安全以外的性質。</p>
+</details>
+
+<details>
+  <summary>為什麼開發者應該信任 Anneal 這樣的安全關鍵工具？</summary>
+  <p>Anneal 採用「找證明與檢查證明分離」的架構，所有驗證義務由 Lean 4 的小型 kernel 從第一原理檢查，不可信的 tactic 或證明庫無法繞過核心。此外 CI 強制 TCB 區隔、沙箱化與證明重放稽核，使可信計算基保持簡單、小且可稽核。</p>
+</details>
+
+<details>
+  <summary>目前使用 Anneal 有哪些限制或尚未完成的部分？</summary>
+  <p>目前仍是 alpha 品質、快速開發中，規格以外部 Lean 模組存放（尚未有 Rust 內聯規格語法）。驗證僅涵蓋 Profile v1 的純量設定，借用切片與原始指標等 Profile v2 語義尚未完全對應，FFI 與內嵌組語也仍需人工公理化。</p>
+</details>
+
+</div>
+
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-09-c6fc9559d3-p27-sans-l.html">← 上一頁</a>
+<span class="pager-next pager-off">下一頁 →</span>
+<span class="pager-num">第 28 / 28 頁</span>
+</nav>
+
+
+
+</div>
+</body>
+</html>

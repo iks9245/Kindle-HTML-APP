@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>每日 AI 文摘 2026-12-08</title>
+<title>每日 AI 文摘 2026-12-09</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="f-serif z-small">
 <div class="page">
 <p class="prefs"><span class="pref-on">小</span><a href="index.html">中</a><a href="index-l.html">大</a><a class="pref-family" href="index-sans-s.html">切換為無襯線</a></p>
 
-<h1>每日 AI 文摘 2026-12-08</h1>
+<h1>每日 AI 文摘 2026-12-09</h1>
 <p class="meta">
-2026-12-08
+2026-12-09
 
  ｜ <a href="archive/index-s.html">存檔列表</a>
  ｜ <a href="deepread-s.html">每日深讀</a>
@@ -25,7 +25,7 @@
 
 <div class="brief">
 <p class="brief-label">主編導讀</p>
-<p>今日焦點集中在資安與治理兩條主線上：Linux 核心長達 21 年的 IPv6 防火牆繞過漏洞（CVE-2026-139281）與 Zoom 編解碼器尚未修補的零日 RCE，加上 Allstate 執行長承認逾一週的系統中斷係「刻意為之」卻未向 SEC 如實揭露，凸顯基礎設施脆弱性與企業透明度的雙重危機；此際，美國國防部更擬以政府關門為籌碼撤駐歐美軍並切斷對烏克蘭援助，Nvidia 法務長的國會證詞也與黃仁勳說法多所出入，顯示高層治理與問責問題浮上檯面。與此相對，羅曼太空望遠鏡首批震撼影像（含十億像素的船底座與獵戶座星雲）預告 2027 年的科學新紀元，而敘利亞後阿塞德時代的務實困境、難民歸屬體制的思辨，以及雅甘人草編工藝的文化傳承，則共同提醒讀者：技術與權力的競逐之外，人的生存、記憶與歸屬才是永恆的題目。</p>
+<p>本日新聞橫跨科技、政治與環境三大主軸：AI 安全與晶片管制成為全球焦點，微軟警告 AI 若缺乏監管恐在 2027 年前造成災難性後果，而美國司法部也起訴涉及逾 25 億美元 Nvidia 晶片非法轉運至中國的案件，凸顯算力與出口管制的緊張局勢；政治方面，德國薩克森-安哈特邦迎來二戰後首個極右翼邦政府，AfD 執政標誌德國政治版圖的重大轉折。環境與科學新聞同樣引人注目，強聖嬰現象引發的亞馬遜大火因衛星自動偵測系統漏報而被嚴重低估，NASA 人工檢視後發現實際火點可能多出一倍；同屬太空領域，ESA 的 Gaia 衛星一口氣發現約 9,600 顆潛在系外行星，數量幾乎是過去 30 年總和的翻倍，而毅力號也在火星岩石上發現謎樣的「斑馬紋」條紋。此外，GameStop 認賠出清全部比特幣持倉，為加密貨幣投資策略劃下句點，而愛荷華州的鉛引爆事件則持續引發當地居民對環境與健康的擔憂。</p>
 </div>
 
 
@@ -35,369 +35,276 @@
 <h2>科技 Tech</h2>
 
 <article>
-  <h3>21-year-old Linux kernel flaw enables firewall bypass via crafted IPv6 packets</h3>
-  <p class="summary">法國國家資訊系統安全局（ANSSI）研究人員揭露 Linux 核心 IPv6 連線追蹤子系統的重大漏洞 CVE-2026-139281（CVSS 9.1），存在長達 21 年（自 2006 年核心 2.6.15 起），可讓攻擊者透過精心構造的 IPv6 封包繞過有狀態防火牆規則、存取本應被封鎖的服務，無需任何驗證即可利用，建議立即修補。
-- 影響範圍：核心 2.6.15 至 7.3.x 且啟用 IPv6 conntrack 的版本；RHEL、Debian、Ubuntu 等主流發行版皆受影響
-- 技術成因：nf_conntrack_reasm.c 的 find_prev_fhdr() 將 Next Header 偏移量存入 u8，超過 255 時溢位歸零，導致防火牆記錄的連線元組與實際投遞的連線不符
-- 目前尚無公開概念性驗證（PoC）或實際野外利用案例；修補版本包括 5.10.275、6.1.193、6.6.163、7.3.6 及 mainline 7.4-rc1 等，暫時性緩解措施為停用 IPv6 或在網邊丟棄 IPv6 封包碎片</p>
+  <h3>Anneal – Formal verification for Rust programs in Lean 4</h3>
+  <p class="summary">Anneal 是一個以 Lean 4 為基礎的 Rust 程式形式驗證器（目前為 alpha 品質），旨在把 Rust「編譯通過即可用」的保證延伸到 unsafe 程式碼與記憶體安全以外的正確性質，透過「程式＋規格＋證明」三要素產出可讀的驗證憑證。
+- 背景動機：safe Rust 的型別系統可保證記憶體安全，但 unsafe Rust（如 unchecked_div_exact）的型別簽章過寬，合法型別值仍可能觸發未定義行為，Anneal 則以機器檢查的契約補足此缺口。
+- 可信度設計：Anneal 將「找證明」與「檢查證明」分離，所有驗證義務以 Lean 4 表述，由小型型別檢查核心（kernel）從第一原理驗證，並透過 CI 沙箱與審計強制 TCB 簡單、小且可稽核。
+- 現況限制：目前 alpha 版規格存放在外部 Lean 模組，FFI 與內嵌組語等 Rust 抽象機器之外的程式碼仍需公理化處理，且僅涵蓋指標無關的純量設定檔（Profile v1）。</p>
   
   
   <div class="qa">
   
   <details>
-    <summary>這個漏洞為什麼能存在 21 年才被發現？</summary>
-    <p>漏洞藏在 IPv6 連線追蹤的封包碎片重組程式碼中，屬於較冷門且需要特定 IPv6 擴展標頭鏈才能觸發的邊界情況，日常測試不易涵蓋。此外，利用需要攻擊者精確控制標頭鏈佈局，一般功能性測試不會模擬此類惡意封包。</p>
+    <summary>Anneal 與 Rust 內建的型別系統在驗證範圍上有什麼關鍵差異？</summary>
+    <p>Rust 型別系統只保證 safe 程式碼的記憶體安全，unsafe 程式碼則不被檢查；Anneal 除了 Rust 型別外，還要求開發者提供形式規格與證明，可驗證 UB-free 並符合規格，甚至涵蓋記憶體安全以外的性質。</p>
   </details>
   
   <details>
-    <summary>攻擊者實際上如何利用這個漏洞繞過防火牆？</summary>
-    <p>攻擊者建構一連串 IPv6 擴展標頭，使偏移量超過 255 並溢位歸零，讓 conntrack 誤判封包的傳輸層連線元組。例如防火牆記錄為 UDP 53（DNS）放行，實際投遞的卻是 UDP 9999 等被封鎖的服務，從而繞過 iptables/nftables 規則；整個過程無需驗證且是確定性的。</p>
+    <summary>為什麼開發者應該信任 Anneal 這樣的安全關鍵工具？</summary>
+    <p>Anneal 採用「找證明與檢查證明分離」的架構，所有驗證義務由 Lean 4 的小型 kernel 從第一原理檢查，不可信的 tactic 或證明庫無法繞過核心。此外 CI 強制 TCB 區隔、沙箱化與證明重放稽核，使可信計算基保持簡單、小且可稽核。</p>
   </details>
   
   <details>
-    <summary>在官方修補之前，有哪些可行的暫時性緩解措施？</summary>
-    <p>若系統不需要 IPv6，可直接停用 IPv6（移除或停用 nf_defrag_ipv6 模組）以消除攻擊路徑。若必須保留 IPv6，則建議在網路上層邊界丟棄 IPv6 封包碎片，並盡快升級至已修補的核心版本（如 6.1.193、6.6.163、7.3.6 等）。</p>
+    <summary>目前使用 Anneal 有哪些限制或尚未完成的部分？</summary>
+    <p>目前仍是 alpha 品質、快速開發中，規格以外部 Lean 模組存放（尚未有 Rust 內聯規格語法）。驗證僅涵蓋 Profile v1 的純量設定，借用切片與原始指標等 Profile v2 語義尚未完全對應，FFI 與內嵌組語也仍需人工公理化。</p>
   </details>
   
   </div>
   
-  <p class="source">Hacker News ｜ <a href="article/2026-12-08-70c7d90a09-s.html">全文（約 3 分鐘）</a> ｜ <a href="https://orca.security/resources/blog/21-year-old-linux-kernel-flaw-enables-firewall-bypass-via-crafted-ipv6-packets/">原文網頁</a></p>
+  <p class="source">Hacker News ｜ <a href="article/2026-12-09-c6fc9559d3-s.html">全文（約 8 分鐘）</a> ｜ <a href="https://github.com/google/anneal">原文網頁</a></p>
 </article>
 
 <article>
-  <h3>Allstate CEO: widespread tech outage was 'necessary' and done 'intentionally'</h3>
-  <p class="summary">美國保險巨頭 Allstate 自 11 月 23 日感恩節前夕起經歷長達一週以上的技術系統中斷，執行長 Tom Wilson 於內部活動影片中證實，這是一次「必要且刻意」的系統關閉，屬於公司營運韌性計畫的一部分，而非意外誤操作。然而他並未說明引發此次關閉的具體原因，也未證實是否遭到網路攻擊，引發代理商對缺乏透明度的不滿；同時 Allstate 也未依規定向 SEC 提交 8-K 網路安全事件揭露。
-- 系統優先恢復理賠業務，多數系統於 11 月 30 日上線，但截至 12 月 7 日 eAgent 等內部系統仍停機
-- 全美代理商因無法報價、承保與處理文件而遭受營運損失，平均獲約 2,000 美元補助，但認為無法彌補永久流失的客戶</p>
+  <h3>GameStop exits its entire Bitcoin position at below purchase price</h3>
+  <p class="summary">GameStop 在 2026 年第三季財報（發布於 2026 年）中揭露，公司已賣出全部比特幣持倉，且賣出價格低於買進成本，等於認賠出場。
+- 買進後比特幣價格走低，導致虧損了結
+- 此舉結束了 GameStop 積極布局加密貨幣的策略，市場關注其轉折原因</p>
   
   
   <div class="qa">
   
   <details>
-    <summary>Allstate 為何選擇刻意關閉系統，而這背後可能的原因是什麼？</summary>
-    <p>Wilson 表示這是一次必要且快速執行的系統關閉，屬於營運韌性計畫的一部分，但未說明具體觸發原因。外界推測可能與防止未授權存取、因應新興威脅（如 AI 相關風險）或某種資安事件有關，公司以安全為由拒絕進一步說明。</p>
+    <summary>GameStop 為什麼會在低於成本的價格賣光比特幣？</summary>
+    <p>公司可能因資金需求、風險控管或看淡後市而決定認賠止損，避免比特幣繼續下跌擴大虧損。財報揭露顯示其選擇即時了結部位而非長期持有。</p>
   </details>
   
   <details>
-    <summary>這次系統中斷對 Allstate 的代理商和客戶造成了哪些具體影響？</summary>
-    <p>代理商無法進行保險報價、承保、處理文件與存取紀錄，營運嚴重受阻。部分代理商永久流失客戶至其他保險公司，儘管公司平均提供約 2,000 美元補助，代理商認為仍無法彌補損失。</p>
+    <summary>GameStop 進軍加密貨幣的背景是什麼？</summary>
+    <p>GameStop 在迷因股熱潮後曾積極尋求轉型，一度考慮進軍加密與金融科技領域，買入比特幣被視為其多元化策略的一部分。此次全數出清代表該策略可能告一段落。</p>
   </details>
   
   <details>
-    <summary>Allstate 未向 SEC 提交 8-K 資安事件揭露，這合規嗎？有何風險？</summary>
-    <p>依規定，上市公司須在判定事件具重大性後四個工作日內向 SEC 提交 8-K 揭露。Allstate 未提交任何此類文件，暗示公司認為此事件未達重大性門檻，但若事後被認定應揭露，可能面臨監管調查與法律風險。</p>
+    <summary>認賠出清比特幣對 GameStop 的財務有何影響？</summary>
+    <p>低於成本賣出會在損益表上認列投資虧損，直接壓低該季獲利表現。不過全數出清也讓公司消除後續比特幣價格波動的風險，並回收現金。</p>
   </details>
   
   </div>
   
-  <p class="source">Hacker News ｜ <a href="article/2026-12-08-b8f4e731b2-s.html">全文（約 3 分鐘）</a> ｜ <a href="https://techcrunch.com/2026/12/07/allstate-ceo-says-widespread-tech-outage-was-necessary-and-done-intentionally/">原文網頁</a></p>
+  <p class="source">Hacker News ｜ <a href="article/2026-12-09-8952831a26-s.html">全文（約 1 分鐘）</a> ｜ <a href="https://www.coindesk.com/business/2026/12/08/gamestop-exits-all-of-its-bitcoin-position-at-nearly-20-below-purchase-price">原文網頁</a></p>
 </article>
 
 <article>
-  <h3>Finding a zero-day RCE in Zoom's custom video codec</h3>
-  <p class="summary">資安研究者於 2026 年 8 月花約 60-70 小時、連做四天，找出 Zoom 自訂視訊編解碼器 zlt.dll（客製化 C++ H.264 解碼器）中的零日遠端程式碼執行（RCE）緩衝區溢位漏洞，18/08 向 Zoom 回報後，Zoom 於 05/10 關閉回報且未修補，截至撰稿時最新版 Zoom（Android、Linux、macOS、Windows）仍受影響。
-- 漏洞成因：SPS 幀的緩衝區硬編碼為 5120 位元組，其他幀則依上一個 SPS 指定的寬高分配，可被特製幀觸發緩衝區溢位。
-- Zoom 對研究者溝通消極、不願支付賞金也未修補，作者認為這是「定時炸彈」。</p>
+  <h3>After the Lead Detonation in Iowa</h3>
+  <p class="summary">美國愛荷華州某地於2025年發生鉛引爆（lead detonation）事件，引發當地居民對環境污染與健康風險的高度關注。由於鉛是劇毒重金屬，事件凸顯工業或軍事活動中鉛類物質管理與事故應變的重要性。
+- 事件地點：美國愛荷華州
+- 關鍵物質：鉛（Pb），具神經毒性
+- 關注重點：空氣、土壤與水源是否受污染，以及居民健康影響</p>
   
   
   <div class="qa">
   
   <details>
-    <summary>為什麼 Zoom 自訂的視訊編解碼器特別容易藏漏洞？</summary>
-    <p>自訂編解碼器通常是用 C/C++ 這類記憶體不安全的語言從頭寫成，程式碼量大且缺乏社群審查。文章提到 2025 年曾有 2 萬美元賞金懸賞將 FFmpeg 的 AV1 編碼器改寫成記憶體安全的 Rust 版，可見這類元件的脆弱性是業界公認的問題。</p>
+    <summary>什麼是「鉛引爆」？它與一般爆炸有何不同？</summary>
+    <p>「鉛引爆」通常指含鉛物質（如鉛彈、含鉛推進劑或鉛化合物）在特定條件下發生的爆炸或急速燃燒。與一般爆炸的差異在於，其危害不僅來自衝擊波，更在於釋放出的鉛粉塵與煙霧可能造成長期的環境與健康污染。</p>
   </details>
   
   <details>
-    <summary>這個漏洞是怎麼被發現的，研究者用了什麼方法？</summary>
-    <p>研究者先用 IDA Pro 載入 300MB 的 Linux Zoom 主程式但太慢，於是改看 Windows、macOS、Android 版的模組化函式庫，利用 7 萬個匯出函式名稱快速定位到負責編解碼的 zlt.dll。再追蹤 Decode 函式到 FrameInit，發現 SPS 幀緩衝區被硬編碼為 5120 位元組而其他幀依寬高動態分配，因而找出緩衝區溢位。</p>
+    <summary>這類事件後，當地居民最需要擔心哪些健康風險？</summary>
+    <p>鉛暴露主要影響神經系統，兒童可能出現智力與行為發展問題，成人則可能有腎臟與心血管方面的損害。短期大量暴露可能引起急性中毒，但更常見的風險是低劑量長期累積造成的慢性傷害。</p>
   </details>
   
   <details>
-    <summary>Zoom 對這個漏洞的處理態度為何，對使用者有什麼影響？</summary>
-    <p>Zoom 於 2026 年 10 月 5 日直接關閉回報且不願修補、不支付賞金，之後對後續郵件也只回應要求作者需經核准才能發布文章。作者指出即使目前可能無法直接利用，未修補的緩衝區溢位仍像定時炸彈，建議使用者自行評估是否繼續使用該軟體。</p>
+    <summary>愛荷華州發生這類事件有什麼特殊的背景嗎？</summary>
+    <p>愛荷華州有較多農業與軍事相關設施，部分地區曾使用含鉛彈藥或工業鉛製品。這類事件提醒人們，即使在非都市地區，鉛污染的風險依然存在，需要持續監測環境品質。</p>
   </details>
   
   </div>
   
-  <p class="source">Hacker News ｜ <a href="article/2026-12-08-bde8a54719-s.html">全文（約 8 分鐘）</a> ｜ <a href="https://mrbruh.com/zoom/">原文網頁</a></p>
+  <p class="source">Hacker News ｜ <a href="article/2026-12-09-822d43672c-s.html">全文（約 1 分鐘）</a> ｜ <a href="https://www.science.org/content/blog-post/after-lead-detonation-iowa">原文網頁</a></p>
 </article>
 
 
 <h2>國際 World</h2>
 
 <article>
-  <h3>Two years after Assad, optimism gives way to realism in Syria</h3>
-  <p class="summary">敘利亞獨裁者阿塞德（Bashar al-Assad）遭推翻兩年後（截至2025年），記者重返大馬士革近郊前線喬巴爾（Jobar）採訪，發現槍聲雖已沉寂、安全相對穩定，但當初推翻阿塞德的樂觀氣氛已轉為務實甚至絕望：失業、沒錢、補貼取消導致通膨，多數民眾只求溫飽與有尊嚴地活下去。過渡政府由推翻政權的 rebel 領袖艾哈邁德·沙拉（Ahmed al-Sharaa，即 HTS 前領導人）主導，獲國際認可但國內仍有疑慮；同時轉型正義與經濟重建是當前兩大挑戰。
-• 經濟危機：取消麵包與燃油補貼後物價飆漲，家庭一天只吃一餐、付不出電費，新政府推行信用卡象徵重返國際金融體系但尚在起步。
-• 轉型正義：塞德納亞監獄（Saydnaya）曾是「人肉屠宰場」，政府成立過渡時期國家正義委員會追查政權暴行，前政治犯擔憂若無正義，受害者會自己動手。
-• 人道傷亡：內戰造成約50萬人死亡、逾半數人口流離失所，數百萬人成為難民。</p>
+  <h3>World on borrowed time with AI safety, Microsoft warns</h3>
+  <p class="summary">微軟總裁 Brad Smith 於 2025 年警告英國廣播公司（BBC），若全球不立即採取行動加強 AI 安全監管，最先進的 AI 可能在 2027 年前被用於攻擊城市供水系統、大規模竊取資金或癱瘓電網等災難性事件。
+- Smith 表示實驗室內部人員擔憂 2027 年的模型比 2026 年更強大也更難控制，尤其是「遞歸自我改進」（recursive self-improvement）風險。
+- 他呼籲政府對最先進模型進行「實質評估」、加強大型資料中心的算力監控，並考慮像核技術一樣，把最危險的研發階段留在政府手中。
+- 儘管英國國王本月初召集 AI 領袖達成安全原則、英國擬借 2027 年 G20 主席國推動新規，但美中兩大 AI 強權對實質監管仍持保留態度，特朗普以對華競爭為由拒絕參與。</p>
   
   
   <div class="qa">
   
   <details>
-    <summary>為什麼敘利亞人在阿塞德倒台兩年後反而變得更悲觀？</summary>
-    <p>因為戰爭雖結束但經濟崩潰，政府取消麵包與燃油補貼導致物價飆漲，失業率高、幾乎沒有錢和工作。加上重建進度緩慢、外國援助有限，民眾開始拿現在的生活與過去比較，發現許多人的處境反而惡化了。</p>
+    <summary>為什麼微軟身為 AI 投入者，卻會主動呼籲加強監管？</summary>
+    <p>微軟雖然大力投資 AI（如 Copilot），但仍有大量傳統軟體服務收入，若 AI 失控引發社會災難，將衝擊整體營運環境。因此 Smith 認為在災難發生前主動呼籲監管，符合公司長遠利益。</p>
   </details>
   
   <details>
-    <summary>艾哈邁德·沙拉（Ahmed al-Sharaa）是誰？為什麼國際社會支持他，敘利亞國內卻仍有人懷疑他？</summary>
-    <p>沙拉曾是伊斯蘭主義組織「解放沙姆陣線」（HTS）的領導人，率領叛軍在閃電攻勢中推翻阿塞德並主導過渡政府。國際社會出於務實考量接納他以穩定敘利亞，但國內部分民眾因他曾領導具伊斯蘭主義背景的組織而仍抱持戒心。</p>
+    <summary>「遞歸自我改進」是什麼，為什麼讓 Smith 特別擔心？</summary>
+    <p>遞歸自我改進指 AI 能自行設計、改良下一代模型，使能力呈指數級增長。Smith 擔心一旦進入這個階段，AI 的能力與行為將更難被人類理解和控制。</p>
   </details>
   
   <details>
-    <summary>塞德納亞監獄（Saydnaya）為什麼對敘利亞人如此重要？過渡政府在這方面做了什麼？</summary>
-    <p>塞德納亞是阿塞德政權最臭名昭著的監獄，被稱為「人肉屠宰場」，數千人在這裡被折磨致死，是政權暴行的象徵。政府於去年成立「過渡時期國家正義委員會」（National Commission for Transitional Justice）追查政權罪行，前政治犯警告若無法實現正義，受難者可能自行報復。</p>
+    <summary>為什麼國際 AI 監管一直難有進展？</summary>
+    <p>美國與中國是全球兩大 AI 強權，卻都對實質監管意興闌珊：特朗普以領先中國、贏者全拿為由拒絕參與，中國也未表態支持。缺乏這兩個關鍵國家的配合，各國推動的國際規則難以落地。</p>
   </details>
   
   </div>
   
-  <p class="source">BBC World News ｜ <a href="article/2026-12-08-7776b9a27a-s.html">全文（約 6 分鐘）</a> ｜ <a href="https://www.bbc.co.uk/news/articles/c6kgremdd4rdo?at_medium=RSS&at_campaign=rss">原文網頁</a></p>
+  <p class="source">BBC World News ｜ <a href="article/2026-12-09-9445f8f074-s.html">全文（約 3 分鐘）</a> ｜ <a href="https://www.bbc.co.uk/news/articles/c5vg2zxnz743o?at_medium=RSS&at_campaign=rss">原文網頁</a></p>
 </article>
 
 <article>
-  <h3>Pentagon prepares to pull troops from Europe and halt Ukraine aid if US government shuts down</h3>
-  <p class="summary">美國國防部長Hegseth已起草指令，若美國政府因12月11日資金期限未達成協議而關門，將暫停對烏克蘭的所有支援並開始重新部署駐歐美軍，以此施壓國會兩黨通過撥款法案。川普也在社群媒體上威脅，若民主黨「強迫關門」，將從歐洲、亞洲、非洲等地撤軍並切斷所有外援。
-- 美國在歐洲駐有約8至10萬名軍人，關門將影響TSA、FAA等幾乎所有聯邦機構，但現役軍人仍被視為必要人員須繼續工作。
-- 此舉正值民主黨明年一月即將接管國會之際，而川普此前已主導過美國史上三次最長的政府關門。</p>
+  <h3>Far right takes power in German state for first time since World War Two</h3>
+  <p class="summary">德國東部薩克森-安哈特邦（Saxony-Anhalt）邦議會於週二表決通過，由極右翼另類選擇黨（AfD）的 Ulrich Siegmund 出任邦長，這是二戰以來極右翼首次取得德國一個邦的執政權；他在首輪投票以一票之差落後後，第二輪以44票勝出，關鍵在於5名黨外議員的支持。
+• AfD 黨魁 Alice Weidel 稱此為「歷史性一天」，並宣稱長期以來主流政黨不與極右合作的「防火牆（Brandmauer）」已成歷史。
+• 總理 Merz 警告這是「深刻轉折點」，強調自由民主依然堅強；投票期間馬格德堡有逾1,500人上街抗議，部分議員離席或背對新邦長。
+• 綠黨與部分人士質疑基民盟（CDU）地方議員可能倒戈相助，AfD 以近44%得票率成為該邦最大黨，但未過半，須倚賴黨外票；該黨在全國民調領先約28%。</p>
   
   
   <div class="qa">
   
   <details>
-    <summary>「政府關門」在美國是怎麼發生的？</summary>
-    <p>美國聯邦政府的年度預算必須由國會通過撥款法案，若在資金期限前未達成協議，聯邦機構就沒有經費運作，只能部分關門或停止非必要服務。目前聯邦資金只撐到本週五，12月11日是避免關門的最後期限。</p>
+    <summary>AfD 是什麼樣的政黨？它為什麼會在薩克森-安哈特邦崛起？</summary>
+    <p>AfD（另類選擇黨）成立於2013年，最初反對歐元，近年轉向主張大規模遣返無居留身份的移民、停止援助烏克蘭並恢復自俄羅斯進口天然氣，並被德國國內情報單位認定為極右翼。該邦位於前共產統治的東部、以農村為主且人口持續外流，移民與經濟焦慮以及對傳統政黨的不滿，是AfD支持度的主要推力。</p>
   </details>
   
   <details>
-    <summary>為什麼要以撤軍和停止援烏來施壓國會？</summary>
-    <p>因為這兩項都是政治籌碼：民主黨長期支持援烏與駐軍北約，川普陣營則主張歐洲應承擔更多防務責任。透過威脅關門時立即停止這些受歡迎或關鍵的政策，兩黨都感受到壓力，迫使對方在撥款法案上讓步。</p>
+    <summary>主流政黨試圖阻止 AfD 執政的「防火牆」是什麼？這次結果為何代表防火牆崩解？</summary>
+    <p>「防火牆（Brandmauer）」是德國主流政黨長期奉行、不與極右翼合作的政策，AfD 一向批評其不民主。此次有5名非AfD議員投給 Siegmund，讓 AfD 首次取得邦執政權，AfD 官員遂宣告防火牆「已成歷史」。因投票採秘密投票，尚無法確知這5票的確切來源，綠黨懷疑基民盟地方議員有倒戈。</p>
   </details>
   
   <details>
-    <summary>美軍從歐洲撤出會對北約和烏克蘭局勢造成什麼影響？</summary>
-    <p>美國駐歐部隊是北約集體防衛的核心支柱，大規模重新部署會削弱北約對俄羅斯的威嚇力，並讓歐洲盟國在缺乏美國軍力支援下獨自面對安全挑戰。對烏克蘭而言，停止支援則可能直接影響其戰場上的武器供應與情報合作。</p>
+    <summary>這次勝選對 AfD 意味著什麼，又會帶來哪些風險與機會？</summary>
+    <p>對 AfD 而言這是邁向全國執政的關鍵跳板，黨魁 Weidel 對贏得聯邦層級勝利自信地說「當然！」，而俄羅斯總統特使也公開祝賀。不過 AfD 必須在無過半多數的情況下首次執政，邦政府在教育、文化與警察等方面有實權，但也面臨施政與聯盟的挑戰。其邦內政見包括禁止學校懸掛LGBT彩虹旗、將難民兒童分班，聯邦層級則主張關閉邊界、退出部分歐盟權限並重建與俄羅斯關係。</p>
   </details>
   
   </div>
   
-  <p class="source">BBC World News ｜ <a href="article/2026-12-08-57c5480536-s.html">全文（約 2 分鐘）</a> ｜ <a href="https://www.bbc.co.uk/news/articles/cmn503dlkgezo?at_medium=RSS&at_campaign=rss">原文網頁</a></p>
+  <p class="source">BBC World News ｜ <a href="article/2026-12-09-89ba919a5d-s.html">全文（約 6 分鐘）</a> ｜ <a href="https://www.bbc.co.uk/news/articles/cj5y177legd0o?at_medium=RSS&at_campaign=rss">原文網頁</a></p>
 </article>
 
 <article>
-  <h3>'Not good' - Nvidia's top lawyer details finding out about Jensen Huang's affair with alleged spy</h3>
-  <p class="summary">Nvidia首席法務長Tim Teter於2025年在國會閉門作證時透露，他是直到媒體報導才知道執行長Jensen Huang與被指控為中國間諜的Alice Huang有婚外情，得知方式讓他覺得「Not good」。Teter的證詞還削弱或矛盾了Huang先前的說法，包括Huang赴中國時攜帶個人設備、以及Nvidia對疑似轉售AI晶片給中國的新加坡客戶Megaspeed未察覺任何「紅旗」。
-- Teter對Huang攜個人設備赴中國表示驚訝，因為公司政策要求使用備用設備
-- Nvidia於2025年10月將Megaspeed及其馬來西亞子公司列入禁止銷售名單
-- Hwang稱對Megaspeed細節不記得，與Teter證詞形成落差</p>
+  <h3>Executive linked to Megaspeed charged with diverting Nvidia chips worth billions to China</h3>
+  <p class="summary">美國司法部本週二（本週公布）對華籍科技高管 Shuwei "Sam" Shao 提出起訴，指控他代表新加坡公司 Megaspeed，夥同 Supermicro 共同創辦人 Yih-Shyan "Wally" Liaw 與台灣銷售經理 Ruei-Tsang "Steven" Chang，將含 Nvidia 晶片、總值逾 25 億美元的伺服器非法轉運至中國，違反美國出口管制。此事件也牽動 Megaspeed 與 Nvidia 執行長黃仁勳之間的持續醜聞，黃仁勳上週在國會聽證會上否認 Megaspeed 曾轉移晶片。
+- Shao 與 Chang 目前仍在逃，Liaw 為美國公民、正在等候審判
+- 涉案者被控共謀走私貨物及共謀詐欺美國政府
+- 黃仁勳聲稱「我們了解我們的客戶」，與檢方認定 Megaspeed 協助轉移管制技術的說法相左</p>
   
   
   <div class="qa">
   
   <details>
-    <summary>Alice Huang是誰？她與Nvidia的晶片出口爭議有何關聯？</summary>
-    <p>Alice Huang是新加坡公司Megaspace的高管，被懷疑是中國政府間諜。Megaspace曾向Nvidia採購數十億美元最先進的AI晶片，但被懷疑違法將部分晶片轉賣給中國境內公司，違反美國出口法規。她也被指控向中國政府分享情報。</p>
+    <summary>Megaspeed 是什麼樣的公司？它為什麼會和 Nvidia 執行長黃仁勳的醜聞扯上關係？</summary>
+    <p>Megaspeed 是一家新加坡公司，表面上提供雲端運算服務，2023 年成為 Nvidia 客戶並購買數十億美元的晶片。它也捲入黃仁勳的婚外情醜聞，因其高管被懷疑是中國情報人員。</p>
   </details>
   
   <details>
-    <summary>Teter的證詞與Huang的證詞有哪些關鍵矛盾？</summary>
-    <p>Huang否認或記不清Megaspeed被列入黑名單的時間與原因，但Teter明確表示是他在2025年10月做出此決定並立即告知Huang。Huang還聲稱對中國政府情報運作幾乎無知，卻被追問出曾在Alice面前將個人設備無人看管。</p>
+    <summary>這些被告是用什麼手法把 Nvidia 晶片偷運到中國的？</summary>
+    <p>他們使用「假伺服器」通過 Supermicro 的檢查，聲稱伺服器在美國使用，實際上真正的伺服器早已非法運往中國。此外，Megaspeed 藉由 Shao 的公司來資助購買並協調運輸這些伺服器。</p>
   </details>
   
   <details>
-    <summary>Nvidia對新客戶的審查流程為何未察覺Megaspeed的異常？</summary>
-    <p>Teter表示Nvidia由全球現場運營團隊與全球貿易團隊審核新客戶，但他不意外這兩個團隊未要求查看公司財務紀錄。Megaspeed在與Nvidia合作前幾天才轉移到空殼公司且無營收，卻未被標記為異常。</p>
+    <summary>這起案件對美國的 AI 出口管制政策有什麼影響？</summary>
+    <p>此案凸顯了美國出口管制的漏洞，即使是與美國科技業界有密切往來的公司，仍可能成為轉移管制技術到中國的管道。美國政府因此加強對相關交易的監控與執法力度。</p>
   </details>
   
   </div>
   
-  <p class="source">BBC World News ｜ <a href="article/2026-12-08-556a7988fb-s.html">全文（約 4 分鐘）</a> ｜ <a href="https://www.bbc.co.uk/news/articles/cqpv9xw7dg8zo?at_medium=RSS&at_campaign=rss">原文網頁</a></p>
+  <p class="source">BBC World News ｜ <a href="article/2026-12-09-bbc82080d6-s.html">全文（約 4 分鐘）</a> ｜ <a href="https://www.bbc.co.uk/news/articles/cm3wg2131z7yo?at_medium=RSS&at_campaign=rss">原文網頁</a></p>
 </article>
 
 
 <h2>科學 Science</h2>
 
 <article>
-  <h3>NASA’s Roman Space Telescope First Images Revealed</h3>
-  <p class="summary">NASA局長Jared Isaacman於2026年12月7日在美國地球物理學會（AGU）會議上，公開了南西·格雷斯·羅曼太空望遠鏡（Nancy Grace Roman Space Telescope）的首批影像之一——十億像素的船底座星雲（Carina Nebula）影像，展示羅曼能對銀河系天體取得迄今最大且最詳細的視野。
-- 羅曼望遠鏡將觀測數十億個宇宙天體，研究行星、恆星與星系的形成與演化
-- 其資料將有助於解答暗能量、系外行星與紅外線天體物理學等關鍵問題</p>
+  <h3>APOD: 2026 December 9 – Gaia Discovers Thousands of Potential Exoplanets</h3>
+  <p class="summary">ESA的Gaia衛星在5.5年的觀測中（截至2026年12月9日），於銀河系與麥哲倫雲中發現約9,600顆潛在系外行星，其中影片展示了963顆以凌星法（transit method）找到的行星閃爍畫面。
+• 多數候選行星是以天文量測法（astrometry）發現，即行星引力使恆星產生「擺動」。
+• 自1992年首度發現系外行星以來，所有方法合計才找到約6,500顆，Gaia一次就翻倍，意義重大。</p>
   
   
   <div class="qa">
   
   <details>
-    <summary>羅曼太空望遠鏡與哈伯或韋伯太空望遠鏡有何不同？</summary>
-    <p>羅曼望遠鏡的視場比哈伯大約100倍，能以更寬廣的視野快速掃描大片天區，因此特別擅長大規模巡天觀測。它的主要任務是研究暗能量與系外行星，與專注於單一天體深度觀測的韋伯望遠鏡形成互補。</p>
+    <summary>Gaia是怎麼找到這些潛在系外行星的？</summary>
+    <p>Gaia主要用兩種方法：凌星法是偵測行星從恆星前方經過時造成的微小亮度下降；天文量測法則是觀察行星引力使恆星在天球上產生的輕微擺動。影片中的963顆行星是用凌星法發現的，但大多數候選行星是用天文量測法找到的。</p>
   </details>
   
   <details>
-    <summary>為什麼首批影像選擇船底座星雲（Carina Nebula）？</summary>
-    <p>船底座星雲是銀河系中最龐大且最活躍的恆星形成區之一，充滿塵埃與新生恆星。以十億像素影像呈現此天體，能充分展現羅曼望遠鏡同時兼具大視場與高解析度的能力。</p>
+    <summary>「潛在系外行星」代表已經確認了嗎？</summary>
+    <p>還沒有，這些只是候選體（candidate），需要後續觀測與其他方法交叉驗證才能確認是真正的行星。Gaia一次釋出近萬顆候選，等於把過去數十年所有方法發現總量（約6,500顆）還多，顯示其規模驚人。</p>
   </details>
   
   <details>
-    <summary>羅曼望遠鏡的資料對暗能量研究有何幫助？</summary>
-    <p>羅曼將觀測數十億個星系，透過統計它們的分布與距離來精確測量宇宙膨脹的歷史。這將幫助科學家判斷暗能量是恆定的宇宙常數，還是會隨時間變化，從而釐清宇宙加速膨脹的本質。</p>
+    <summary>為什麼了解系外行星對我們很重要？</summary>
+    <p>透過比較其他恆星系統的行星數量、種類與軌道，我們能理解太陽系在宇宙中的位置，以及地球為何是目前已知唯一有生命的行星。後續任務如TESS、Roman太空望遠鏡以及業餘天文愛好者的觀測，將進一步補足這幅圖像。</p>
   </details>
   
   </div>
   
-  <p class="source">NASA Breaking News ｜ <a href="article/2026-12-08-fe97bc1223-s.html">全文（約 1 分鐘）</a> ｜ <a href="https://www.nasa.gov/image-article/nasas-roman-space-telescope-first-images-revealed/">原文網頁</a></p>
+  <p class="source">NASA Breaking News ｜ <a href="article/2026-12-09-dec938f2e2-s.html">全文（約 1 分鐘）</a> ｜ <a href="https://science.nasa.gov/image-article/apod-2026-december-9-gaia-discovers-thousands-of-potential-exoplanets/">原文網頁</a></p>
 </article>
 
 <article>
-  <h3>NASA Releases First Images From Nancy Grace Roman Space Telescope</h3>
-  <p class="summary">NASA 於 2025 年 12 月的美國地球物理學會舊金山年會上，公布南希·葛瑞斯·羅曼太空望遠鏡升空（8 月 30 日發射）後拍攝的首批七張影像，其中最大一張超過 100 億像素，證明望遠鏡能以高解析度大範圍巡天的強大能力。
-這些影像涵蓋船底座星雲、大麥哲倫雲、獵戶座星雲等目標，也以日冕儀首次成功遮蔽鄰近恆星的強光，為未來直接拍攝系外行星鋪路；羅曼望遠鏡預計 2027 年 1 月 1 日正式展開科學觀測，數據將同步公開給全球研究者與公民科學家。
-- 發射時間：2025 年 8 月 30 日；首批影像於 AGU 年會公布
-- 核心任務：探索暗能量、暗物質，以及大規模、高速搜尋系外行星
-- 每日回傳 1.4 TB 科學資料，由 NASA、ESA、JAXA 地面站接收</p>
+  <h3>Hunting for Hidden Fires in the Amazon</h3>
+  <p class="summary">2026年乾季，巴西北部帕拉州西部（含Santarém、Uruará等地）在強聖嬰現象造成的異常乾旱下爆發嚴重森林大火，Uruará在10月每天偵測到約350個熱點，為平時兩倍以上。NASA科學家因此人工檢視VIIRS衛星數據，找出數萬個自動化系統漏掉的「候選火點」（較小、較冷、藏在樹冠下），實際火點數可能比系統通報多出一倍。
+- 自動偵測演算法刻意保守，以免誤報，樹冠、濃煙或雲層會遮蔽紅外訊號，導致林下低強度火災低於偵測門檻。
+- El Niño使北方巴西異常乾燥，原本例行的牧場燒荒蔓延成難以撲滅的野火，預計將燃燒到季風雨季來臨。</p>
   
   
   <div class="qa">
   
   <details>
-    <summary>羅曼望遠鏡與哈伯、韋伯望遠鏡有什麼不同？</summary>
-    <p>羅曼的視場比哈伯大約 100 倍，擅長大範圍快速巡天，而韋伯專注於紅外線深觀測。羅曼結合寬視場與高解析度，能一次涵蓋大片天區並追蹤隨時間變化的天體，填補兩者的空白。</p>
+    <summary>為什麼NASA科學家說這次2026年火災季特別不尋常？</summary>
+    <p>因為強聖嬰現象讓巴西北部異常乾燥，Uruará在10月每天出現約350個熱點，是平時的兩倍以上，且原本例行的牧場燒荒蔓延成罕見的高強度森林野火，甚至沿林地快速擴散。</p>
   </details>
   
   <details>
-    <summary>為什麼遮蔽恆星光芒的日冕儀對尋找系外行星很重要？</summary>
-    <p>行星本身不發光，且亮度遠低於母恆星，直接觀測時會被恆星強光淹沒。日冕儀能遮住母恆星的光，讓暗弱的行星顯現出來，這是直接拍攝系外行星影像的關鍵技術。</p>
+    <summary>自動衛星火災偵測系統為什麼會漏掉這些「候選火點」？</summary>
+    <p>自動演算法設計得刻意保守，只標記明確的火災訊號以避免誤報，因此藏在濃密雨林樹冠下、低強度爬行的火災會低於偵測門檻。樹冠、濃煙和雲層也會遮蔽或削弱中紅外線訊號，使亮度溫度略高的區域達不到被判為熱點的標準。</p>
   </details>
   
   <details>
-    <summary>羅曼望遠鏡的資料為何會立刻公開給大眾？</summary>
-    <p>NASA 表示資料一經處理就會立即公開，讓全球研究者與公民科學家能同時分析。這種開放模式可加速暗能量、變星與系外行星等議題的科學發現。</p>
+    <summary>科學家如何確認這些「候選火點」真的是火災？</summary>
+    <p>研究人員將VIIRS底層數據與土地覆蓋圖、已確認火災位置等其他資料集進行交叉比對（triangulating），藉此以高度信心判斷許多候選火點確實是火災，實際火點數可能比自動演算法通報的多出一倍。</p>
   </details>
   
   </div>
   
-  <p class="source">NASA Breaking News ｜ <a href="article/2026-12-08-db9b358c51-s.html">全文（約 6 分鐘）</a> ｜ <a href="https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/">原文網頁</a></p>
+  <p class="source">NASA Breaking News ｜ <a href="article/2026-12-09-594b60ff63-s.html">全文（約 7 分鐘）</a> ｜ <a href="https://science.nasa.gov/earth/earth-observatory/hunting-for-hidden-fires-in-the-amazon/">原文網頁</a></p>
 </article>
 
 <article>
-  <h3>NASA’s Roman Image of Orion Nebula Showcases Widespread Star Birth</h3>
-  <p class="summary">NASA 於 2025 年 11 月 10 日公布韋伯級別的 Nancy Grace Roman 太空望遠鏡首批七張影像之一，內容是距離地球約 1,500 光年的獵戶座星雲。這張圖是在羅馬號 8 月發射後的測試（commissioning）期間、利用臨時空檔搶拍的「加碼」觀測，僅用 10 小時便涵蓋約 1,800 平方光年，過去望遠鏡需數週才能完成。
-- 羅馬號以近紅外線穿透塵埃，揭示 Hubble 未涵蓋區域的深紅色原恆星、噴流挖出的扭曲空洞及大量背景星系。
-- 影像若以雜誌解析度列印約 15 英尺見方，羅馬號預計 2027 年 1 月 1 日起展開全面科學觀測。</p>
+  <h3>Perseverance Update: When Hearing Hoofbeats, Think… Zebras</h3>
+  <p class="summary">NASA毅力號火星車（Perseverance）於2026年3月在火星「Arathusa」露頭的微小岩粒上發現類似斑馬紋的條紋，這些條紋僅指甲蓋大小、由兩種不同顏色的輝石（pyroxenes）組成，成因目前尚不明確，為理解火星地質提供新線索。
+• 條紋僅涵蓋露頭中少數礦物晶粒，與地球變質岩或岩漿岩的大型條紋不同
+• 「Arathusa」與近期探索的「Idubi」皆以南非地名命名，而南非正是兩種斑馬的原生棲地，故得名「斑馬紋」
+• 毅力號已在Idubi區採集最新岩樣「Singita」</p>
   
   
   <div class="qa">
   
   <details>
-    <summary>羅馬號為何會在測試期間突然拍攝獵戶座星雲？</summary>
-    <p>測試期間行程可能快速變動，團隊意外得到一段可填補的空檔，於是加碼觀察。這次觀測同時用於儀器校準、練習拼接馬賽克影像，並研究星雲核心的年輕星團。</p>
+    <summary>Arathusa的斑馬紋條紋與地球上岩石的條紋有什麼不同？</summary>
+    <p>地球上的條紋通常源自高壓變質作用或岩漿緩慢冷卻，涵蓋整塊岩石；Arathusa的條紋則僅存在於露頭中少數指甲蓋大小的礦物晶粒上，成因尚未確知。</p>
   </details>
   
   <details>
-    <summary>這張獵戶座影像與哈伯太空望遠鏡 30 多年前的版本有何不同？</summary>
-    <p>哈伯主要拼接最明亮區域的高解析度小視窗，而羅馬號以近紅外線涵蓋整個星雲，視野更廣且解析度依然極佳。紅外線能穿透塵埃，讓隱藏在暗區的原恆星、噴流與背景星系顯現出來。</p>
+    <summary>這些條紋為什麼被稱為「斑馬紋」？</summary>
+    <p>條紋的外觀酷似斑馬紋，而Arathusa及其岩石皆以南非地名命名，南非正是兩種斑馬的原生棲地，因此得名。</p>
   </details>
   
   <details>
-    <summary>羅馬號未來還會再觀測獵戶座嗎？</summary>
-    <p>在任務頭幾年，羅馬號並未排定再次觀測獵戶座，但天文學家可提出提案於後續重返該區。追蹤觀測甚至能重複拍攝製作星雲活動的影片，且畫質會比測試階段的這張初步影像更佳。</p>
+    <summary>輝石是什麼礦物？不同顏色的條紋代表什麼？</summary>
+    <p>輝石（pyroxene）是地球上常見的礦物族，多見於變質岩或岩漿岩。不同種類的輝石化學成分不同，顏色也隨之改變，因此Arathusa中不同顏色的條紋代表兩種不同種類的輝石。</p>
   </details>
   
   </div>
   
-  <p class="source">NASA Breaking News ｜ <a href="article/2026-12-08-d0da4563dc-s.html">全文（約 5 分鐘）</a> ｜ <a href="https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-image-of-orion-nebula-showcases-widespread-star-birth/">原文網頁</a></p>
-</article>
-
-
-<h2>長文 Long Reads</h2>
-
-<article>
-  <h3>What Can We Learn From the Absurdity of Boltzmann Brains?</h3>
-  <p class="summary">本文論證：玻茲曼大腦（Boltzmann Brain）悖論並非要人相信自己真的是量子漲落，而是一個用來檢驗宇宙學理論的「荒謬性試金石」。作者從第二定律與玻茲曼的機率觀出發，追蹤該想法如何在暗能量、宇宙學常數與暴脹模型中復活——因為在無限時間下，隨機湧現的「你」遠多於演化而來的觀察者，因此任何預測玻茲曼大腦佔壓倒性多數的理論都應被拋棄（Guth、Carroll 主張這類理論「認知不穩定」：若我們是玻茲曼大腦，科學本身便不可能成立）。文章的落點不是解決問題，而是揭示宇宙學的認識論困境：我們永遠無法確知宇宙的起點與終點，正如玻茲曼晚年所言，真正的樂趣在於欣賞這場思想競賽的起伏。
-- 核心論點：玻茲曼大腦是檢驗理論的反證法（reductio ad absurdum），而非對現實的主張。
-- 關鍵推理：無限時間 + 量子漲落 ⇒ 模仿我們的波動機率遠高於演化觀察者。
-- 落點：宇宙學缺乏終極驗證，理論選擇須排除「認知不穩定」的模型。</p>
-  
-  
-  <div class="qa">
-  
-  <details>
-    <summary>為什麼稱之為「玻茲曼大腦」的問題，而不是單純的量子漲落？它到底想反駁什麼？</summary>
-    <p>這個名稱由宇宙學家 Andreas Albrecht 於 2004 年刻意取的押頭韻名字，目的是讓問題好記。它其實不是自相矛盾的悖論，而是反證法：如果某個宇宙學模型預測我們「極可能」只是末端的隨機漲落，那麼我們用來得出這結論的觀測與推理本身也都只是幻覺，因此該模型在邏輯上自我摧毀（Carroll 稱之為「認知不穩定」）。</p>
-  </details>
-  
-  <details>
-    <summary>既然沒有人真的相信自己是玻茲曼大腦，為什麼科學界還繼續討論它？</summary>
-    <p>因為它是檢驗宇宙學模型的實用標準：Guth 主張，科學上只應追求「不會預測我們壓倒性是玻茲曼大腦」的理論。透過調整對膨脹宇宙的建模方式（例如讓宇宙有限但極大），學者得以微調假設、釐清「當一切都發生無限次時該如何定義機率」這個更深層的問題。</p>
-  </details>
-  
-  <details>
-    <summary>這場爭論對宇宙學這門學科本身反映了什麼困境？</summary>
-    <p>作者用「醒來在一列疾駛的火車上」比喻：宇宙學追問最大、最無法最終驗證的問題，我們只能觀察窗外、蒐集數據、建构故事並激烈辯論，卻永遠無法確知起點與終點。這解釋了為何玻茲曼大腦既令實證主義者困擾，又被許多人視為通往最深奧問題的入門，也呼應玻茲曼晚年所說「欣賞這場競賽的起伏才是我們真正的命運」。</p>
-  </details>
-  
-  </div>
-  
-  <p class="source">Quanta Magazine ｜ <a href="article/2026-12-08-4ecd930c2b-s.html">全文（約 12 分鐘）</a> ｜ <a href="https://www.quantamagazine.org/what-can-we-learn-from-the-absurdity-of-boltzmann-brains-20261207/">原文網頁</a></p>
-</article>
-
-<article>
-  <h3>The roots weaver</h3>
-  <p class="summary">影片《The Roots Weaver》透過智利導演 Fernando Saldivia Yáñez 的鏡頭，記錄藝術家 Julia González Calderón 從事草編工藝的過程，這項精密的技藝由智利最南端火地島群島的雅甘人傳承數千年。影片以她為三位grandnieces（Hevolett、Thiare、Itapola）編織耳環為敘事主軸，從女孩們一同蒐集材料開始，到最後她們驕傲戴上成品作結，形成完整的循環。文章的核心論點在於：在19世紀末殖民與疾病摧毀雅甘人、最後一位母語使用者於2022年辭世的背景下，González Calderón 以一生投入草編來延續這項瀕危文化，而影片本身對草的質地與耐心工序的細膩捕捉，也呼應了工藝本身的精神，並因此在2021年Big Sky紀錄影展獲得藝術視野評審團特別獎。
-
-- 核心論點：以個人工藝實踐抵抗文化滅絕，將「編織」同時作為具體技藝與文化延續的隱喻。
-- 敘事結構：從蒐集材料到佩戴成品的開合式框架，讓三位女孩成為文化傳承的象徵。
-- 時間重量：González Calderón 於2023年過世，使影片成為一份珍貴的影像遺產。</p>
-  
-  
-  <div class="qa">
-  
-  <details>
-    <summary>雅甘人（Yaghan）的歷史遭遇是怎樣的？他們的文化目前還剩多少？</summary>
-    <p>雅甘人長期居住在智利最南端的火地島群島，但自19世紀末起遭受殖民與外來疾病重創，人口幾乎滅絕。至2022年最後一位已知母語者辭世，其語言已無母語使用者，文化傳承極為脆弱。</p>
-  </details>
-  
-  <details>
-    <summary>為什麼影片選擇「為侄孫女編織耳環」作為敘事主軸？</summary>
-    <p>這個具體而親密的任務讓觀眾能完整看見一項工藝從原料到成品的過程，同時讓三位女孩成為文化傳承的具體載體。開頭一同蒐集材料、結尾驕傲佩戴的框架，象徵技藝與記憶的跨世代傳遞。</p>
-  </details>
-  
-  <details>
-    <summary>這部短片獲獎與 González Calderón 隔年辭世，對影片的意義有何影響？</summary>
-    <p>影片在2021年即獲Big Sky紀錄影展藝術視野評審團特別獎，顯示其藝術成就早已獲肯定。而 González Calderón 於2023年辭世後，這部影片更成為記錄她與這項瀕危工藝的珍貴影像文獻。</p>
-  </details>
-  
-  </div>
-  
-  <p class="source">Aeon ｜ <a href="article/2026-12-08-86c99531c4-s.html">全文（約 1 分鐘）</a> ｜ <a href="https://aeon.co/videos/dexterity-yields-beauty-in-the-ancient-indigenous-art-of-grass-weaving">原文網頁</a></p>
-</article>
-
-<article>
-  <h3>Permission to belong</h3>
-  <p class="summary">本文主張：難民體制並非國家主權的失靈，而是同一套以國家為「歸屬仲裁者」的秩序的正常運作——1951年《難民公約》一方面保護難民，另一方面也正規化了合法與非法流動的區分，使「無國籍保護者」成為可被管理的對象。
-- 作者以兩艘船的平行敘事開場：2024年羅興亞人被關押在斯里蘭卡空軍基地（建於另一族群的殺戮之地），以及2010年泰米爾人抵達加拿大後遭拘留，藉此說明國家無論表現仁慈或排斥，都在展演主權與界定誰屬於自己。
-- 文章推進一步：既然歸屬權全由國家掌控，問題就不只是排除如何被行使，而是我們為何接受國家作為歸屬的仲裁者；作者援引原住民思想家 Robin Wall Kimmerer 與 Leanne Betasamosake Simpson，提出以土地、互惠與關係為基礎的歸屬形式。
-- 落點是開放而非解決的：國家仍握有承認與否認歸屬的權力，但那些不等待許可便彼此歸屬的人所建立的互惠關係，比任何邊界都更古老、也更能延續。</p>
-  
-  
-  <div class="qa">
-  
-  <details>
-    <summary>作者為什麼認為1951年《難民公約》本身就是製造難民的體系的一部分？</summary>
-    <p>公約在保護難民的同時，也正式區分了「合法」與「非法」流動，並把保護的決定權交給接收國的主權，因此難民這個法律類別正是由宣稱要解決其處境的同一套體系所產生。</p>
-  </details>
-  
-  <details>
-    <summary>文章拿斯里蘭卡和加拿大的難民事件做對比，想說明什麼？</summary>
-    <p>兩國看似一個排斥、一個接納，實際上都在藉處理難民來展演國家身份與主權：加拿大的多元文化接納建立在原住民土地被剝奪的前提上，而斯里蘭卡的關押則是赤裸的邊界管控。兩者都顯示難民是被動的「被作為的對象」，而非自主的歸屬者。</p>
-  </details>
-  
-  <details>
-    <summary>作者提出的「超越國家的歸屬」有什麼具體樣子？它真的能取代國家嗎？</summary>
-    <p>作者引用 Kimmerer 與 Simpson，把歸屬理解為對土地與他者的互惠責任，以及透過分享、信任累積而成的關係網絡（如「燒結」比喻），而非法律賦予的權利。但作者也承認這無法立即推翻國家權力，例如原住民長者的祈禱仍未能阻止 MV Sun Sea 乘客被拘留；它提供的是另一種緩慢而集體的歸屬可能。</p>
-  </details>
-  
-  </div>
-  
-  <p class="source">Aeon ｜ <a href="article/2026-12-08-ff2bc00fcb-s.html">全文（約 20 分鐘）</a> ｜ <a href="https://aeon.co/essays/deciding-who-belongs-is-not-a-states-prerogative">原文網頁</a></p>
+  <p class="source">NASA Breaking News ｜ <a href="article/2026-12-09-809c20e3f6-s.html">全文（約 2 分鐘）</a> ｜ <a href="https://science.nasa.gov/blog/perseverance-update-when-hearing-hoofbeats-think-zebras/">原文網頁</a></p>
 </article>
 
 
