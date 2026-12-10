@@ -12,44 +12,44 @@
 
 <h1>每日深讀</h1>
 <p class="meta">
-2026-12-09 ｜ 本篇：Anneal – Formal verification for Rust programs in Lean 4
+2026-12-10 ｜ 本篇：AI Comes for Quantum Field Theory, Partially Solving Yang-Mills Millennium Problem
  ｜ <a href="index-sans-s.html">首頁</a>
- ｜ <a href="archive/2026-12-09-sans-s.html">當天文摘</a>
+ ｜ <a href="archive/2026-12-10-sans-s.html">當天文摘</a>
  ｜ <a href="archive/index-sans-s.html">存檔列表</a>
- ｜ <a href="article/2026-12-09-c6fc9559d3-sans-s.html">讀全文</a>
- ｜ <a href="https://github.com/google/anneal">原文網頁</a>
+ ｜ <a href="article/2026-12-10-9e3e05c57f-sans-s.html">讀全文</a>
+ ｜ <a href="https://www.quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209/">原文網頁</a>
 </p>
 
 
 
 <h2>脈絡</h2>
-<p>Anneal 是一套以 Lean 4 語言實作的 Rust 正式驗證器，目標在於把 Rust 的「能編譯就能運作」承諾，從安全（safe）Rust 延伸到不安全（unsafe）Rust，並超越記憶體安全，涵蓋開發者自訂的規格性質。它需要三個要素：程式、行為規格、以及程式符合規格的證明；驗證後會產出人類可讀的「收據」，說明何者已被證明正確、何者只是假設、何者尚未驗證。</p>
+<p>量子場論試圖以「場」的概念描述所有物質與光的本質，但其數學極其艱深，物理學家長期依靠近似法與重整化來計算，卻缺乏嚴格證明。2026 年秋季，OpenAI 與 Anthropic 等公司的 AI 模型協助數學家取得重大進展，包括完整解決較簡單的 sigma 模型，以及為 Yang-Mills 場（千禧年問題之一）建立嚴格的數學基礎。</p>
 
 
 <h2>重點</h2>
 <ul>
-<li>safe Rust 的型別系統保證所有合法值都合法，而 unsafe Rust 則存在型別合法但會觸發未定義行為（UB）的非法輸入。</li><li>Anneal 的驗證承諾是有條件的：程式必須在 TCB 審計清單中被正確審查、假設必須有效、且驗證器在未受破壞的環境中不輸出錯誤。</li><li>架構上 Anneal 分離「尋找證明」與「檢查證明」，由 Lean 4 的小型 typechecking kernel 檢查證明，以保持可信計算基底（TCB）的簡單、小且可稽核。</li><li>Rust Abstract Machine 之外的程式碼（如 FFI、inline asm）目前仍未被涵蓋，必須以公理化（axiomatize）方式處理。</li><li>在 alpha 階段，規格寫在 Lean 模組中（line 10），並透過未受信任的 Rust 語法轉換工具產生；line 1 的內嵌規格語法仍在路線圖上。</li>
+<li>AI 協助兩組數學家對 Yang-Mills 場作出嚴格建構，雖未完全解決千禧年問題，但證明物理學家長期以來的思路方向正確。</li><li>OpenAI 於 10 月發表的 sigma 模型完整證明，是 Yang-Mills 問題的熱身題，讓許多學者相信完整解方已在可及範圍內。</li><li>這些成果為 Wilson 的重整化理論提供嚴格的數學保證，使物理學家終於能安心地進行計算。</li><li>面對 AI 產出的艱澀證明，數學家改用大型協作與 AI 代理來解讀，研究模式正快速轉變。</li><li>學界普遍認為這只是開端，AI 可能催生一套適用於所有量子場的通用微積分，開創數學的新分支。</li>
 </ul>
 
 
 <h2>影響與延伸</h2>
-<p>對安全關鍵領域而言，這代表可以用機器檢查的契約來補足 unsafe 程式碼的人工審查，並在審計與威脅模型假設成立時提供 UB-free 的條件性保證。若要達到更廣泛的可信度，仍需持續強化與 Miri／rustc 的差分對照、擴展 Profile v2 的指標語義、並處理 FFI 與 inline asm 的公理化邊界。</p>
+<p>這意味著數學與物理的研究典範正在劇變：個人苦思的時代可能讓位於公開、即時、社群共同消化的「開源式」數學。若 AI 持續突破，千禧年問題乃至更廣泛的理論物理基礎都可能在數年內被重新奠定，其影響被多位學者類比為超越計算機發明的變革。</p>
 
 
 <h2>小辭典</h2>
 <dl class="glossary">
 
-<dt>TCB（可信計算基底，Trusted Computing Base）</dt>
-<dd>系統中被信任為正確、其錯誤會直接破壞安全性的最小核心；Anneal 強調要保持其小、簡單且可稽核。</dd>
+<dt>Yang-Mills 場（楊-米爾斯場）</dt>
+<dd>描述強核力（將質子與中子黏合的力）的量子場，也是克萊數學研究所七大千禧年問題之一的核心，其嚴格數學建構長期未解。</dd>
 
-<dt>未定義行為（UB）</dt>
-<dd>Rust/C 等語言中，程式在某些輸入下觸發語言未定義後果的情形（例如除以零的特定 unsafe 介面），可能導致任何執行結果。</dd>
+<dt>重整化（Renormalization）</dt>
+<dd>由費曼等人提出的數學程序，透過對量子場的微小漲落取平均，將無限大的量轉化為可計算的有限值；後由 Wilson 等人解釋其原理。</dd>
 
-<dt>Lean 4 typechecking kernel</dt>
-<dd>Lean 4 的小型、從第一原理檢查證明項的核心；Anneal 靠它來保證驗證結果的可靠性，而 tactic／證明腳本等較不可信的元件則用來尋找證明。</dd>
+<dt>sigma 模型（sigma model）</dt>
+<dd>一種較簡單的量子場論，被視為 Yang-Mills 問題的熱身題；OpenAI 於 2026 年 10 月發表了其完整的質量間隙證明。</dd>
 
-<dt>Rust Abstract Machine</dt>
-<dd>Rust 程式語意所定義的抽象機器模型；超出此模型的程式碼（如 FFI、inline asm）Anneal 目前不涵蓋，需以公理化處理。</dd>
+<dt>量子漲落（quantum fluctuations）</dt>
+<dd>量子場中隨機出現、幅度隨觀測尺度而變的波動，精細尺度下可出現無限長、無限尖的尖峰與深坑，是計算統計量的主要困難來源。</dd>
 
 </dl>
 

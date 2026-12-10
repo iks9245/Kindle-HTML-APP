@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>每日 AI 文摘 2026-12-09</title>
+<title>每日 AI 文摘 2026-12-10</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="f-serif z-small">
 <div class="page">
 <p class="prefs"><span class="pref-on">小</span><a href="index.html">中</a><a href="index-l.html">大</a><a class="pref-family" href="index-sans-s.html">切換為無襯線</a></p>
 
-<h1>每日 AI 文摘 2026-12-09</h1>
+<h1>每日 AI 文摘 2026-12-10</h1>
 <p class="meta">
-2026-12-09
+2026-12-10
 
  ｜ <a href="archive/index-s.html">存檔列表</a>
  ｜ <a href="deepread-s.html">每日深讀</a>
@@ -25,7 +25,7 @@
 
 <div class="brief">
 <p class="brief-label">主編導讀</p>
-<p>本日新聞橫跨科技、政治與環境三大主軸：AI 安全與晶片管制成為全球焦點，微軟警告 AI 若缺乏監管恐在 2027 年前造成災難性後果，而美國司法部也起訴涉及逾 25 億美元 Nvidia 晶片非法轉運至中國的案件，凸顯算力與出口管制的緊張局勢；政治方面，德國薩克森-安哈特邦迎來二戰後首個極右翼邦政府，AfD 執政標誌德國政治版圖的重大轉折。環境與科學新聞同樣引人注目，強聖嬰現象引發的亞馬遜大火因衛星自動偵測系統漏報而被嚴重低估，NASA 人工檢視後發現實際火點可能多出一倍；同屬太空領域，ESA 的 Gaia 衛星一口氣發現約 9,600 顆潛在系外行星，數量幾乎是過去 30 年總和的翻倍，而毅力號也在火星岩石上發現謎樣的「斑馬紋」條紋。此外，GameStop 認賠出清全部比特幣持倉，為加密貨幣投資策略劃下句點，而愛荷華州的鉛引爆事件則持續引發當地居民對環境與健康的擔憂。</p>
+<p>今日焦點橫跨科技治理與地緣政經：美國國會提出前沿 AI 聯邦監管法案，與 AI 攻克量子場論千禧年難題、Meta 開源大腦通用模型等進展形成「創新與管控並進」的張力；Nvidia 因中國間諜疑雲與出口管制調查遭重罰、黃仁勳薪資降至 1 美元，凸顯美中科技戰的現實代價，而以色列新政府上台亦預示區域政治重組。氣候方面，史上最強聖嬰現象主導全球天氣——四州交界區三個月內由極旱逆轉為豪雨洪災，卻也再度引發暖化是否加劇極端天氣的辯論；另有羅馬望遠鏡首批銀河中心影像、沙漠考察改寫人類遷徙理論等科學亮點點綴其間。</p>
 </div>
 
 
@@ -35,276 +35,338 @@
 <h2>科技 Tech</h2>
 
 <article>
-  <h3>Anneal – Formal verification for Rust programs in Lean 4</h3>
-  <p class="summary">Anneal 是一個以 Lean 4 為基礎的 Rust 程式形式驗證器（目前為 alpha 品質），旨在把 Rust「編譯通過即可用」的保證延伸到 unsafe 程式碼與記憶體安全以外的正確性質，透過「程式＋規格＋證明」三要素產出可讀的驗證憑證。
-- 背景動機：safe Rust 的型別系統可保證記憶體安全，但 unsafe Rust（如 unchecked_div_exact）的型別簽章過寬，合法型別值仍可能觸發未定義行為，Anneal 則以機器檢查的契約補足此缺口。
-- 可信度設計：Anneal 將「找證明」與「檢查證明」分離，所有驗證義務以 Lean 4 表述，由小型型別檢查核心（kernel）從第一原理驗證，並透過 CI 沙箱與審計強制 TCB 簡單、小且可稽核。
-- 現況限制：目前 alpha 版規格存放在外部 Lean 模組，FFI 與內嵌組語等 Rust 抽象機器之外的程式碼仍需公理化處理，且僅涵蓋指標無關的純量設定檔（Profile v1）。</p>
+  <h3>A bill to provide for federal oversight of frontier AI [pdf]</h3>
+  <p class="summary">美國聯邦眾議員 Sara Jacobs 於 2025 年提出 SAFE AI Act，旨在對「前沿 AI」（frontier AI）模型建立聯邦層級的監管機制，要求開發者在模型釋出前進行安全測試與風險評估。
+- 這是美國少數直接針對前沿 AI 模型的聯邦立法提案之一
+- 法案引發 Hacker News 等社群熱烈討論，獲 334 則讚與 225 則留言
+- 核心議題在於如何在促進創新的同時，降低大型 AI 模型潛在的安全風險</p>
   
   
   <div class="qa">
   
   <details>
-    <summary>Anneal 與 Rust 內建的型別系統在驗證範圍上有什麼關鍵差異？</summary>
-    <p>Rust 型別系統只保證 safe 程式碼的記憶體安全，unsafe 程式碼則不被檢查；Anneal 除了 Rust 型別外，還要求開發者提供形式規格與證明，可驗證 UB-free 並符合規格，甚至涵蓋記憶體安全以外的性質。</p>
+    <summary>什麼是「前沿 AI」（frontier AI）？法案為什麼特別針對它？</summary>
+    <p>前沿 AI 指的是能力最強、參數最多、最具潛在風險的頂級 AI 模型，通常由少數大型科技公司開發。法案特別針對它，是因為這些模型一旦出事，影響層面廣泛，且開發者具備資源進行安全測試，因此監管成本相對合理。</p>
   </details>
   
   <details>
-    <summary>為什麼開發者應該信任 Anneal 這樣的安全關鍵工具？</summary>
-    <p>Anneal 採用「找證明與檢查證明分離」的架構，所有驗證義務由 Lean 4 的小型 kernel 從第一原理檢查，不可信的 tactic 或證明庫無法繞過核心。此外 CI 強制 TCB 區隔、沙箱化與證明重放稽核，使可信計算基保持簡單、小且可稽核。</p>
+    <summary>這項法案與歐盟 AI 法案有何不同？</summary>
+    <p>歐盟 AI 法案採風險分級制度，涵蓋所有 AI 系統並以產品合規為核心。SAFE AI Act 則聚焦於美國聯邦層級對前沿模型的開發前安全審查，範圍較窄但監管介入更直接。</p>
   </details>
   
   <details>
-    <summary>目前使用 Anneal 有哪些限制或尚未完成的部分？</summary>
-    <p>目前仍是 alpha 品質、快速開發中，規格以外部 Lean 模組存放（尚未有 Rust 內聯規格語法）。驗證僅涵蓋 Profile v1 的純量設定，借用切片與原始指標等 Profile v2 語義尚未完全對應，FFI 與內嵌組語也仍需人工公理化。</p>
+    <summary>此法案通過的機率如何？可能遇到哪些阻力？</summary>
+    <p>目前法案仍在提案階段，尚未通過。可能的阻力來自科技產業對過度監管的擔憂、國會兩黨對 AI 政策的分歧，以及如何在不扼殺創新下界定「前沿」門檻的實務困難。</p>
   </details>
   
   </div>
   
-  <p class="source">Hacker News ｜ <a href="article/2026-12-09-c6fc9559d3-s.html">全文（約 8 分鐘）</a> ｜ <a href="https://github.com/google/anneal">原文網頁</a></p>
+  <p class="source">Hacker News ｜ <a href="article/2026-12-10-1eeca6e062-s.html">全文（約 1 分鐘）</a> ｜ <a href="https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf">原文網頁</a></p>
 </article>
 
 <article>
-  <h3>GameStop exits its entire Bitcoin position at below purchase price</h3>
-  <p class="summary">GameStop 在 2026 年第三季財報（發布於 2026 年）中揭露，公司已賣出全部比特幣持倉，且賣出價格低於買進成本，等於認賠出場。
-- 買進後比特幣價格走低，導致虧損了結
-- 此舉結束了 GameStop 積極布局加密貨幣的策略，市場關注其轉折原因</p>
+  <h3>Meta's Universal Brain Model: one encoder for five brain devices, 113k hours</h3>
+  <p class="summary">Meta 與研究團隊於 2026 年發表 Universal Brain Model（通稱「大腦通用模型」），以單一編碼器統一讀取 EEG、MEG、顱內 EEG、fMRI 與 fNIRS 五種腦訊號裝置的錄音，並以 113k 小時的腦活動資料進行預訓練。
+該模型透過遮罩重建腦訊號與預測刺激（文字、語音、影像、影片）來學習表徵，在 NeuralBench 的 74 項任務、60 個模型中，於每種裝置上均排名第一，且表現隨模型規模與運算量擴展。
+- 五種裝置共用同一編碼器，僅透過各自的輸入層轉換
+- 已開源從 xtiny（1.6M）到 base（85M）的權重，large（308M）即將推出</p>
   
   
   <div class="qa">
   
   <details>
-    <summary>GameStop 為什麼會在低於成本的價格賣光比特幣？</summary>
-    <p>公司可能因資金需求、風險控管或看淡後市而決定認賠止損，避免比特幣繼續下跌擴大虧損。財報揭露顯示其選擇即時了結部位而非長期持有。</p>
+    <summary>Universal Brain Model 是由誰發表的？什麼時候？</summary>
+    <p>這是由 Meta 的研究團隊與多位合作學者發表的成果，論文標註年份為 2026，官方網址為 aidemos.atmeta.com/universal-brain/。程式碼採用 MIT 授權，權重則是 CC BY-NC 4.0，僅供非商業使用。</p>
   </details>
   
   <details>
-    <summary>GameStop 進軍加密貨幣的背景是什麼？</summary>
-    <p>GameStop 在迷因股熱潮後曾積極尋求轉型，一度考慮進軍加密與金融科技領域，買入比特幣被視為其多元化策略的一部分。此次全數出清代表該策略可能告一段落。</p>
+    <summary>為什麼需要一個能同時讀取五種腦訊號裝置的統一模型？</summary>
+    <p>過去不同腦成像與電生理技術（如 EEG 與 fMRI）各自有專屬模型，資料與方法難以互通。統一模型可共享預訓練知識、降低重複建模成本，並讓跨裝置的下游任務更容易遷移。</p>
   </details>
   
   <details>
-    <summary>認賠出清比特幣對 GameStop 的財務有何影響？</summary>
-    <p>低於成本賣出會在損益表上認列投資虧損，直接壓低該季獲利表現。不過全數出清也讓公司消除後續比特幣價格波動的風險，並回收現金。</p>
+    <summary>這模型的預訓練方式有什麼特別之處？</summary>
+    <p>它採用自監督學習：一方面重建被遮罩的腦訊號片段，另一方面預測受試者當下接收到的刺激（文字、語音、影像、影片）。這種設計讓模型同時學到腦訊號的結構與其對外界刺激的對應關係。</p>
   </details>
   
   </div>
   
-  <p class="source">Hacker News ｜ <a href="article/2026-12-09-8952831a26-s.html">全文（約 1 分鐘）</a> ｜ <a href="https://www.coindesk.com/business/2026/12/08/gamestop-exits-all-of-its-bitcoin-position-at-nearly-20-below-purchase-price">原文網頁</a></p>
+  <p class="source">Hacker News ｜ <a href="article/2026-12-10-e48dacd509-s.html">全文（約 5 分鐘）</a> ｜ <a href="https://github.com/facebookresearch/universal-brain">原文網頁</a></p>
 </article>
 
 <article>
-  <h3>After the Lead Detonation in Iowa</h3>
-  <p class="summary">美國愛荷華州某地於2025年發生鉛引爆（lead detonation）事件，引發當地居民對環境污染與健康風險的高度關注。由於鉛是劇毒重金屬，事件凸顯工業或軍事活動中鉛類物質管理與事故應變的重要性。
-- 事件地點：美國愛荷華州
-- 關鍵物質：鉛（Pb），具神經毒性
-- 關注重點：空氣、土壤與水源是否受污染，以及居民健康影響</p>
+  <h3>Run iOS 27 as an App on Android</h3>
+  <p class="summary">新開源專案 iDroid（2026 年推出，官方網站 idroid.run）宣稱能在不 root 的 Android 手機上，以一般 App 形式原生執行未經修改的 iOS 27.2.1 韌體使用者空間，從 launchd、約 200 個守護行程到 SpringBoard 與主畫面，完全不使用 CPU 模擬或 hypervisor。
+- 核心是自製的 ikernel 以 seccomp 攔截 iOS 程序的 svc #0x80，代管 XNU 的系統呼叫與 Mach IPC；每個 iOS 程序都是一般 Linux fork 出的程序。
+- 韌體由 App 從 Apple 官方伺服器下載（不內建任何 Apple 程式碼），需求為 arm64、8GB 記憶體、50GB 空間與 Linux 5.13 以上，目前仍屬開發中階段。</p>
   
   
   <div class="qa">
   
   <details>
-    <summary>什麼是「鉛引爆」？它與一般爆炸有何不同？</summary>
-    <p>「鉛引爆」通常指含鉛物質（如鉛彈、含鉛推進劑或鉛化合物）在特定條件下發生的爆炸或急速燃燒。與一般爆炸的差異在於，其危害不僅來自衝擊波，更在於釋放出的鉛粉塵與煙霧可能造成長期的環境與健康污染。</p>
+    <summary>iDroid 為什麼不需要模擬器或 hypervisor 就能跑 iOS 程式？</summary>
+    <p>因為 iOS 韌體的程式碼本來就是 arm64 原生指令，和 Android 手機的 CPU 相同架構，所以可直接原生執行。專案只是用一個名為 ikernel 的小程式扮演 XNU 核心的角色，透過 seccomp 攔截並回答 iOS 程序的系統呼叫，而非模擬整顆 CPU。</p>
   </details>
   
   <details>
-    <summary>這類事件後，當地居民最需要擔心哪些健康風險？</summary>
-    <p>鉛暴露主要影響神經系統，兒童可能出現智力與行為發展問題，成人則可能有腎臟與心血管方面的損害。短期大量暴露可能引起急性中毒，但更常見的風險是低劑量長期累積造成的慢性傷害。</p>
+    <summary>這樣做有沒有法律與授權上的問題？</summary>
+    <p>iDroid 本身是 GPL 自由軟體，但不含任何 Apple 程式碼，韌體是由使用者裝置自行從 Apple 伺服器下載，因此是否符合 Apple 使用者授權 agreement 需由使用者自行負責。專案也聲明商標權不受 GPL 授與，改名版本須使用自己的名稱與圖示。</p>
   </details>
   
   <details>
-    <summary>愛荷華州發生這類事件有什麼特殊的背景嗎？</summary>
-    <p>愛荷華州有較多農業與軍事相關設施，部分地區曾使用含鉛彈藥或工業鉛製品。這類事件提醒人們，即使在非都市地區，鉛污染的風險依然存在，需要持續監測環境品質。</p>
+    <summary>一般使用者要什麼條件才能試用 iDroid？</summary>
+    <p>需要一台 arm64、配備 LSE atomics、Linux 5.13 以上（部分處理器可放寬至 5.10）、至少 8GB 記憶體與 50GB 可用空間的 Android 裝置。此外使用者得在開發者選項中放寬 App 子程序數量上限（預設僅 32 個，而一次開機需要數百個），並允許背景執行。</p>
   </details>
   
   </div>
   
-  <p class="source">Hacker News ｜ <a href="article/2026-12-09-822d43672c-s.html">全文（約 1 分鐘）</a> ｜ <a href="https://www.science.org/content/blog-post/after-lead-detonation-iowa">原文網頁</a></p>
+  <p class="source">Hacker News ｜ <a href="article/2026-12-10-c90ae25b73-s.html">全文（約 17 分鐘）</a> ｜ <a href="https://github.com/tiann/iDroid">原文網頁</a></p>
 </article>
 
 
 <h2>國際 World</h2>
 
 <article>
-  <h3>World on borrowed time with AI safety, Microsoft warns</h3>
-  <p class="summary">微軟總裁 Brad Smith 於 2025 年警告英國廣播公司（BBC），若全球不立即採取行動加強 AI 安全監管，最先進的 AI 可能在 2027 年前被用於攻擊城市供水系統、大規模竊取資金或癱瘓電網等災難性事件。
-- Smith 表示實驗室內部人員擔憂 2027 年的模型比 2026 年更強大也更難控制，尤其是「遞歸自我改進」（recursive self-improvement）風險。
-- 他呼籲政府對最先進模型進行「實質評估」、加強大型資料中心的算力監控，並考慮像核技術一樣，把最危險的研發階段留在政府手中。
-- 儘管英國國王本月初召集 AI 領袖達成安全原則、英國擬借 2027 年 G20 主席國推動新規，但美中兩大 AI 強權對實質監管仍持保留態度，特朗普以對華競爭為由拒絕參與。</p>
+  <h3>Why this super El Niño is raising new questions about our changing climate</h3>
+  <p class="summary">2026 年的聖嬰現象（El Niño）被氣候科學家形容為「數十年甚至數百年來最強」，預計將在未來一個月達到高峰，並可能持續至 2027 年中，已引發印尼大火、中美洲乾旱及全球糧食與物價的連鎖效應。
+• 早期 2026 年，太平洋信風罕見地反向強勁吹拂，將西太平洋暖水大量推向東方，海面下約 100 公尺處水溫一度比平均高出攝氏 10 度，過程被科學家認為「基本上不可逆」。
+• 聖嬰現象雖是自然循環，但科學界正質疑全球暖化是否正使其變得更強烈，並擔心未來極端乾旱、野火與洪水風險將隨之升高。</p>
   
   
   <div class="qa">
   
   <details>
-    <summary>為什麼微軟身為 AI 投入者，卻會主動呼籲加強監管？</summary>
-    <p>微軟雖然大力投資 AI（如 Copilot），但仍有大量傳統軟體服務收入，若 AI 失控引發社會災難，將衝擊整體營運環境。因此 Smith 認為在災難發生前主動呼籲監管，符合公司長遠利益。</p>
+    <summary>聖嬰現象是怎麼被發現的？它如何影響太平洋的海洋與大氣？</summary>
+    <p>數百年前，秘魯西岸的漁民發現每隔幾年東太平洋海水會異常升溫、鯷魚漁獲崩塌，因常在聖誕節前後達到高峰而稱為 El Niño（聖嬰）。正常情況下信風把暖水推向西太平洋，聖嬰期間信風減弱或反轉，暖水回流東方，使東太平洋升溫、溫差與氣壓差消失。</p>
   </details>
   
   <details>
-    <summary>「遞歸自我改進」是什麼，為什麼讓 Smith 特別擔心？</summary>
-    <p>遞歸自我改進指 AI 能自行設計、改良下一代模型，使能力呈指數級增長。Smith 擔心一旦進入這個階段，AI 的能力與行為將更難被人類理解和控制。</p>
+    <summary>既然聖嬰現象早已存在數十萬年，為什麼科學家這次會懷疑氣候變遷在改變它？</summary>
+    <p>聯合國氣象組織的官方立場是「無證據顯示氣候變遷增加聖嬰的頻率或強度」，但部分科學家質疑，有生以來最強的聖嬰恰好發生在全球急速升溫之時，未必只是巧合。若暖化確實重塑這個自然現象，未來的乾旱、洪水與野火將更難預測與應對。</p>
   </details>
   
   <details>
-    <summary>為什麼國際 AI 監管一直難有進展？</summary>
-    <p>美國與中國是全球兩大 AI 強權，卻都對實質監管意興闌珊：特朗普以領先中國、贏者全拿為由拒絕參與，中國也未表態支持。缺乏這兩個關鍵國家的配合，各國推動的國際規則難以落地。</p>
+    <summary>聖嬰現象帶來的短期升溫，和人類造成的長期全球暖化有什麼差別？</summary>
+    <p>科學家估算人類每 10 年把地球加熱近攝氏 0.3 度，大約等於這波超強聖嬰帶來的暫時性升溫。聖嬰會來來去去，但正是人為暖化在逐十年推高基礎溫度，若強烈聖嬰疊加在不斷累積的暖背景上，極端氣候事件將更加嚴重。</p>
   </details>
   
   </div>
   
-  <p class="source">BBC World News ｜ <a href="article/2026-12-09-9445f8f074-s.html">全文（約 3 分鐘）</a> ｜ <a href="https://www.bbc.co.uk/news/articles/c5vg2zxnz743o?at_medium=RSS&at_campaign=rss">原文網頁</a></p>
+  <p class="source">BBC World News ｜ <a href="article/2026-12-10-ae1f2a80d6-s.html">全文（約 10 分鐘）</a> ｜ <a href="https://www.bbc.co.uk/news/articles/cv36g2y2pl0po?at_medium=RSS&at_campaign=rss">原文網頁</a></p>
 </article>
 
 <article>
-  <h3>Far right takes power in German state for first time since World War Two</h3>
-  <p class="summary">德國東部薩克森-安哈特邦（Saxony-Anhalt）邦議會於週二表決通過，由極右翼另類選擇黨（AfD）的 Ulrich Siegmund 出任邦長，這是二戰以來極右翼首次取得德國一個邦的執政權；他在首輪投票以一票之差落後後，第二輪以44票勝出，關鍵在於5名黨外議員的支持。
-• AfD 黨魁 Alice Weidel 稱此為「歷史性一天」，並宣稱長期以來主流政黨不與極右合作的「防火牆（Brandmauer）」已成歷史。
-• 總理 Merz 警告這是「深刻轉折點」，強調自由民主依然堅強；投票期間馬格德堡有逾1,500人上街抗議，部分議員離席或背對新邦長。
-• 綠黨與部分人士質疑基民盟（CDU）地方議員可能倒戈相助，AfD 以近44%得票率成為該邦最大黨，但未過半，須倚賴黨外票；該黨在全國民調領先約28%。</p>
+  <h3>Israeli parliament expected to approve new government with Eisenkot replacing Netanyahu as PM</h3>
+  <p class="summary">以色列國會預計在周四（12月7日）的信任投票中通過新政府，由前軍隊參謀長、中間偏右的Yashar黨領袖加迪·艾森科特（Gadi Ethankot）取代執政最久的總理納坦雅胡（Benjamin Netanyahu）。艾森科特的少數政府共獲54席支持，其中兩個阿拉伯裔政黨雖未加入聯盟，但預計會投贊成票或棄權以助通過。
+- 新政府承諾上任兩週內成立國家調查委員會，追查2023年10月7日哈馬斯襲擊前的安全失誤
+- 艾森科特將成為以色列首位 Mizrahi（中東或北非裔）猶太人總理
+- 納坦雅胡及其極右翼盟友已揚言發起抗議推翻新政府，並譴責依賴阿拉伯政黨的做法</p>
   
   
   <div class="qa">
   
   <details>
-    <summary>AfD 是什麼樣的政黨？它為什麼會在薩克森-安哈特邦崛起？</summary>
-    <p>AfD（另類選擇黨）成立於2013年，最初反對歐元，近年轉向主張大規模遣返無居留身份的移民、停止援助烏克蘭並恢復自俄羅斯進口天然氣，並被德國國內情報單位認定為極右翼。該邦位於前共產統治的東部、以農村為主且人口持續外流，移民與經濟焦慮以及對傳統政黨的不滿，是AfD支持度的主要推力。</p>
+    <summary>艾森科特的少數政府為什麼能順利過關，阿拉伯政黨為什麼願意支持？</summary>
+    <p>艾森科特的聯盟本身只有54席，未過半數，但兩個阿拉伯裔政黨雖未加入聯盟，仍預計投贊成票或棄權，讓簡單多數得以達成。這些政黨曾在選舉中創下歷史性的高得票率，代表以色列約五分之一的阿拉伯裔人口，可能藉此換取政策承諾或避免納坦雅胡繼續執政。</p>
   </details>
   
   <details>
-    <summary>主流政黨試圖阻止 AfD 執政的「防火牆」是什麼？這次結果為何代表防火牆崩解？</summary>
-    <p>「防火牆（Brandmauer）」是德國主流政黨長期奉行、不與極右翼合作的政策，AfD 一向批評其不民主。此次有5名非AfD議員投給 Siegmund，讓 AfD 首次取得邦執政權，AfD 官員遂宣告防火牆「已成歷史」。因投票採秘密投票，尚無法確知這5票的確切來源，綠黨懷疑基民盟地方議員有倒戈。</p>
+    <summary>艾森科特上任後最重要的政策承諾有哪些？</summary>
+    <p>首要承諾是上任兩週內成立國家調查委員會，追查2023年10月7日哈馬斯襲擊前以色列的安全失職，這也是他的核心競選政見。此外，他承諾打擊約旦河西岸定居者對巴勒斯坦人的暴力行為，並在加薩戰後和平方案上展現更多彈性，同時尋求修復與盟友的關係。</p>
   </details>
   
   <details>
-    <summary>這次勝選對 AfD 意味著什麼，又會帶來哪些風險與機會？</summary>
-    <p>對 AfD 而言這是邁向全國執政的關鍵跳板，黨魁 Weidel 對贏得聯邦層級勝利自信地說「當然！」，而俄羅斯總統特使也公開祝賀。不過 AfD 必須在無過半多數的情況下首次執政，邦政府在教育、文化與警察等方面有實權，但也面臨施政與聯盟的挑戰。其邦內政見包括禁止學校懸掛LGBT彩虹旗、將難民兒童分班，聯邦層級則主張關閉邊界、退出部分歐盟權限並重建與俄羅斯關係。</p>
+    <summary>納坦雅胡及其盟友會如何反擊新政府？</summary>
+    <p>納坦雅胡已強烈譴責艾森科特依賴阿拉伯政黨支持，稱這些政黨為「恐怖主義支持者、以色列的敵人」，而聯合名單與阿拉伯聯合名單則反擊此言論為種族主義。他的右翼民族主義、極右翼與宗教政黨盟友（共46席）已誓言發起抗議推翻新政府，納坦雅胡本人也呼籲支持者「一起站起來、一起奮戰」。</p>
   </details>
   
   </div>
   
-  <p class="source">BBC World News ｜ <a href="article/2026-12-09-89ba919a5d-s.html">全文（約 6 分鐘）</a> ｜ <a href="https://www.bbc.co.uk/news/articles/cj5y177legd0o?at_medium=RSS&at_campaign=rss">原文網頁</a></p>
+  <p class="source">BBC World News ｜ <a href="article/2026-12-10-49cc5ba855-s.html">全文（約 3 分鐘）</a> ｜ <a href="https://www.bbc.co.uk/news/articles/ck868dxzxpgyo?at_medium=RSS&at_campaign=rss">原文網頁</a></p>
 </article>
 
 <article>
-  <h3>Executive linked to Megaspeed charged with diverting Nvidia chips worth billions to China</h3>
-  <p class="summary">美國司法部本週二（本週公布）對華籍科技高管 Shuwei "Sam" Shao 提出起訴，指控他代表新加坡公司 Megaspeed，夥同 Supermicro 共同創辦人 Yih-Shyan "Wally" Liaw 與台灣銷售經理 Ruei-Tsang "Steven" Chang，將含 Nvidia 晶片、總值逾 25 億美元的伺服器非法轉運至中國，違反美國出口管制。此事件也牽動 Megaspeed 與 Nvidia 執行長黃仁勳之間的持續醜聞，黃仁勳上週在國會聽證會上否認 Megaspeed 曾轉移晶片。
-- Shao 與 Chang 目前仍在逃，Liaw 為美國公民、正在等候審判
-- 涉案者被控共謀走私貨物及共謀詐欺美國政府
-- 黃仁勳聲稱「我們了解我們的客戶」，與檢方認定 Megaspeed 協助轉移管制技術的說法相左</p>
+  <h3>Nvidia cuts Jensen Huang's pay to $1 and warns of potential fines after alleged China spy scandal</h3>
+  <p class="summary">Nvidia 在 2025 年 12 月向 SEC 提交的文件中揭露，已將執行長黃仁勳的基本薪資砍至 1 美元，並在 2028 年前不發放任何獎金與新股權；他此前因婚外情曝光（其中一對象被指為中國間諜 Alice Huang）辭職時已放棄價值 1.89 億美元的股票。Nvidia 同時警告，因正在調查台灣客戶晶片銷售是否違反美國出口管制，未來可能面臨大額罰款，甚至需重編財務報表。
+- 黃仁勳 2026 年 1 月（週四）將在閉門聽證會上接受美國國會議員進一步質詢，調查聚焦其與 Alice Huang 的關係及 Megaspeed 疑似將 Nvidia 晶片非法轉運至中國的案件。
+- Nvidia 已在 2025 年 12 月收到加州檢察官的大陪審團傳票，並於 2025 年 10 月因合規疑慮停止向 Megaspeed 銷售晶片。
+- 分析師認為降薪只是「象徵性止血」，對身家逾 1160 億美元的黃仁勳影響有限。</p>
   
   
   <div class="qa">
   
   <details>
-    <summary>Megaspeed 是什麼樣的公司？它為什麼會和 Nvidia 執行長黃仁勳的醜聞扯上關係？</summary>
-    <p>Megaspeed 是一家新加坡公司，表面上提供雲端運算服務，2023 年成為 Nvidia 客戶並購買數十億美元的晶片。它也捲入黃仁勳的婚外情醜聞，因其高管被懷疑是中國情報人員。</p>
+    <summary>Nvidia 為什麼把黃仁勳的薪資砍到 1 美元？</summary>
+    <p>Nvidia 在向 SEC 提交的文件中表示，黃仁勳在回鍋擔任執行長後同意將基本薪資從 150 萬美元降至 1 美元，並在 2028 年前放棄現金獎勵與新股權。此舉被學者解讀為在間諜醜聞與出口管制危機後尋求「象徵性正當性」、安撫批評者的公關手段。</p>
   </details>
   
   <details>
-    <summary>這些被告是用什麼手法把 Nvidia 晶片偷運到中國的？</summary>
-    <p>他們使用「假伺服器」通過 Supermicro 的檢查，聲稱伺服器在美國使用，實際上真正的伺服器早已非法運往中國。此外，Megaspeed 藉由 Shao 的公司來資助購買並協調運輸這些伺服器。</p>
+    <summary>所謂的「中國間諜醜聞」具體是怎麼回事？</summary>
+    <p>黃仁勳曾與 Alice Huang（與其無親屬關係）有婚外情，後者被美國檢方指為中國的外國情報人員，任職於新加坡公司 Megaspeed。檢方稱 Megaspeed 試圖非法將 Nvidia 晶片轉運至中國，而該案已引發美國國會閉門聽證與大陪審團傳票。</p>
   </details>
   
   <details>
-    <summary>這起案件對美國的 AI 出口管制政策有什麼影響？</summary>
-    <p>此案凸顯了美國出口管制的漏洞，即使是與美國科技業界有密切往來的公司，仍可能成為轉移管制技術到中國的管道。美國政府因此加強對相關交易的監控與執法力度。</p>
+    <summary>Nvidia 面臨的罰款風險從何而來？</summary>
+    <p>Nvidia 正在調查其向台灣某客戶銷售晶片是否違反美國出口管制法規，若屬違法將主動申報並可能被罰款，過去財務報表也可能需重編。台灣是 Nvidia 的重要市場（上季貢獻約 300 億美元、佔營收三分之一），也是其晶片主要製造商台積電（TSMC）所在地。</p>
   </details>
   
   </div>
   
-  <p class="source">BBC World News ｜ <a href="article/2026-12-09-bbc82080d6-s.html">全文（約 4 分鐘）</a> ｜ <a href="https://www.bbc.co.uk/news/articles/cm3wg2131z7yo?at_medium=RSS&at_campaign=rss">原文網頁</a></p>
+  <p class="source">BBC World News ｜ <a href="article/2026-12-10-7cd768f985-s.html">全文（約 4 分鐘）</a> ｜ <a href="https://www.bbc.co.uk/news/articles/cw62pd2vdv0go?at_medium=RSS&at_campaign=rss">原文網頁</a></p>
 </article>
 
 
 <h2>科學 Science</h2>
 
 <article>
-  <h3>APOD: 2026 December 9 – Gaia Discovers Thousands of Potential Exoplanets</h3>
-  <p class="summary">ESA的Gaia衛星在5.5年的觀測中（截至2026年12月9日），於銀河系與麥哲倫雲中發現約9,600顆潛在系外行星，其中影片展示了963顆以凌星法（transit method）找到的行星閃爍畫面。
-• 多數候選行星是以天文量測法（astrometry）發現，即行星引力使恆星產生「擺動」。
-• 自1992年首度發現系外行星以來，所有方法合計才找到約6,500顆，Gaia一次就翻倍，意義重大。</p>
+  <h3>APOD: 2026 December 10 – Toward the Galactic Center Roman</h3>
+  <p class="summary">NASA羅馬太空望遠鏡（Roman Space Telescope）於2026年8月30日發射、歷時三個月抵達日地拉格朗日點L2後，本週公布了首批七張影像之一——高解析度的銀河中心影像，全解析版本中可見多達3億顆恆星。
+- 首批影像於試運作（commissioning）階段取得，展現其強大的觀測能力。
+- 羅馬望遠鏡將以凌星法與重力透鏡法尋找系外行星，並計劃反覆拍攝銀河中心這片全天最擁擠的恆星場，預期發現約10萬顆新行星。
+- 銀河中心是天空中恆星最密集的區域，非常適合大規模巡天以提高系外行星的發現效率。</p>
   
   
   <div class="qa">
   
   <details>
-    <summary>Gaia是怎麼找到這些潛在系外行星的？</summary>
-    <p>Gaia主要用兩種方法：凌星法是偵測行星從恆星前方經過時造成的微小亮度下降；天文量測法則是觀察行星引力使恆星在天球上產生的輕微擺動。影片中的963顆行星是用凌星法發現的，但大多數候選行星是用天文量測法找到的。</p>
+    <summary>羅馬太空望遠鏡為何選擇銀河中心作為尋找系外行星的主要目標？</summary>
+    <p>因為銀河中心是天空中恆星最密集的區域，能讓望遠鏡一次觀測到極大量的恆星。尋找系外行星最有效的方法就是巡天觀測盡可能多的恆星，因此這片區域效率最高。</p>
   </details>
   
   <details>
-    <summary>「潛在系外行星」代表已經確認了嗎？</summary>
-    <p>還沒有，這些只是候選體（candidate），需要後續觀測與其他方法交叉驗證才能確認是真正的行星。Gaia一次釋出近萬顆候選，等於把過去數十年所有方法發現總量（約6,500顆）還多，顯示其規模驚人。</p>
+    <summary>羅馬望遠鏡尋找系外行星的兩種方法分別是什麼？</summary>
+    <p>第一種是凌星法，觀察行星通過恆星前方時造成的星光變化。第二種是重力透鏡法，以前方恆星當作透鏡放大較遠的恆星，並從透鏡效應中尋找行星的訊號。</p>
   </details>
   
   <details>
-    <summary>為什麼了解系外行星對我們很重要？</summary>
-    <p>透過比較其他恆星系統的行星數量、種類與軌道，我們能理解太陽系在宇宙中的位置，以及地球為何是目前已知唯一有生命的行星。後續任務如TESS、Roman太空望遠鏡以及業餘天文愛好者的觀測，將進一步補足這幅圖像。</p>
+    <summary>羅馬望遠鏡從發射到抵達L2點的旅程為何需要三個月？</summary>
+    <p>羅馬望遠鏡採用被動軌道設計，發射後不進行大幅軌道修正，而是沿著霍曼轉移軌道緩慢飛往日地拉格朗日點L2。這種省燃料的方式代價是需要約三個月的飛行時間才能抵達定位。</p>
   </details>
   
   </div>
   
-  <p class="source">NASA Breaking News ｜ <a href="article/2026-12-09-dec938f2e2-s.html">全文（約 1 分鐘）</a> ｜ <a href="https://science.nasa.gov/image-article/apod-2026-december-9-gaia-discovers-thousands-of-potential-exoplanets/">原文網頁</a></p>
+  <p class="source">NASA Breaking News ｜ <a href="article/2026-12-10-3e6ada449d-s.html">全文（約 1 分鐘）</a> ｜ <a href="https://science.nasa.gov/image-article/apod-2026-december-10-toward-the-galactic-center-with-roman/">原文網頁</a></p>
 </article>
 
 <article>
-  <h3>Hunting for Hidden Fires in the Amazon</h3>
-  <p class="summary">2026年乾季，巴西北部帕拉州西部（含Santarém、Uruará等地）在強聖嬰現象造成的異常乾旱下爆發嚴重森林大火，Uruará在10月每天偵測到約350個熱點，為平時兩倍以上。NASA科學家因此人工檢視VIIRS衛星數據，找出數萬個自動化系統漏掉的「候選火點」（較小、較冷、藏在樹冠下），實際火點數可能比系統通報多出一倍。
-- 自動偵測演算法刻意保守，以免誤報，樹冠、濃煙或雲層會遮蔽紅外訊號，導致林下低強度火災低於偵測門檻。
-- El Niño使北方巴西異常乾燥，原本例行的牧場燒荒蔓延成難以撲滅的野火，預計將燃燒到季風雨季來臨。</p>
+  <h3>A Wet Turnaround for the Four Corners</h3>
+  <p class="summary">2026年12月初，美國「四州交界區」（亞利桑那、猶他、科羅拉多、新墨西哥）的極端與異常乾旱面積從9月初的約30%大幅降至3%，短短三個月內在連續豪雨後劇烈逆轉；這波降水受當前聖嬰現象（El Niño）推波助瀾，9至11月四州平均降雨量創下歷史新高，但也伴隨致災性洪水。
+
+- 10月底與11月初接連兩場主要風暴（含颶風Trudy殘餘與大氣河流）造成嚴重洪災
+- NASA哥達德太空飛行中心的GRACE／GRACE-FO重力資料同化模型顯示淺層地下水濕度百分位顯著回升
+- 美國乾旱監測儀表板每週採用GRACE衍生資料作為乾旱強度繪圖的輸入之一</p>
   
   
   <div class="qa">
   
   <details>
-    <summary>為什麼NASA科學家說這次2026年火災季特別不尋常？</summary>
-    <p>因為強聖嬰現象讓巴西北部異常乾燥，Uruará在10月每天出現約350個熱點，是平時的兩倍以上，且原本例行的牧場燒荒蔓延成罕見的高強度森林野火，甚至沿林地快速擴散。</p>
+    <summary>GRACE衛星是怎麼「看到」地下水的？既然它已經在2017年退役了，現在的數據是怎麼來的？</summary>
+    <p>GRACE與後繼的GRACE-FO藉由量測地球重力場的微小變化來推算水儲量增減；單一衛星雖已退役，但GRACE-FO自2018年起持續蒐集資料，再加上NASA的地表模型與資料同化系統結合長期氣象數據，就能重建自1948年以來連續的土壤濕度與地下水紀錄。</p>
   </details>
   
   <details>
-    <summary>自動衛星火災偵測系統為什麼會漏掉這些「候選火點」？</summary>
-    <p>自動演算法設計得刻意保守，只標記明確的火災訊號以避免誤報，因此藏在濃密雨林樹冠下、低強度爬行的火災會低於偵測門檻。樹冠、濃煙和雲層也會遮蔽或削弱中紅外線訊號，使亮度溫度略高的區域達不到被判為熱點的標準。</p>
+    <summary>為什麼這波乾旱能在短短三個月內突然結束？聖嬰現象在其中扮演什麼角色？</summary>
+    <p>當前的聖嬰現象讓中東赤道太平洋海溫異常偏暖，進而帶來多場強烈風暴，包括颶風Trudy殘餘與大氣河流，使9至11月四州平均降雨量創下歷史最高紀錄。水文學家指出乾旱本就可能驟然結束，但如此幅度的變化仍屬罕見。</p>
   </details>
   
   <details>
-    <summary>科學家如何確認這些「候選火點」真的是火災？</summary>
-    <p>研究人員將VIIRS底層數據與土地覆蓋圖、已確認火災位置等其他資料集進行交叉比對（triangulating），藉此以高度信心判斷許多候選火點確實是火災，實際火點數可能比自動演算法通報的多出一倍。</p>
+    <summary>這套模型未來會有什麼改進？解析度提升後對乾旱監測有什麼實際意義？</summary>
+    <p>科學家預期一兩年內升級至NLDAS-3系統，解析度將從現今約14×11公里的網格提升至1×10倍精細的1×1公里，能更準確捕捉局部區域的變化。這對在水井稀疏或完全缺乏觀測的地區填補地下水資料空缺尤其重要。</p>
   </details>
   
   </div>
   
-  <p class="source">NASA Breaking News ｜ <a href="article/2026-12-09-594b60ff63-s.html">全文（約 7 分鐘）</a> ｜ <a href="https://science.nasa.gov/earth/earth-observatory/hunting-for-hidden-fires-in-the-amazon/">原文網頁</a></p>
+  <p class="source">NASA Breaking News ｜ <a href="article/2026-12-10-cdd52ea9b0-s.html">全文（約 4 分鐘）</a> ｜ <a href="https://science.nasa.gov/earth/earth-observatory/a-wet-turnaround-for-the-four-corners/">原文網頁</a></p>
 </article>
 
 <article>
-  <h3>Perseverance Update: When Hearing Hoofbeats, Think… Zebras</h3>
-  <p class="summary">NASA毅力號火星車（Perseverance）於2026年3月在火星「Arathusa」露頭的微小岩粒上發現類似斑馬紋的條紋，這些條紋僅指甲蓋大小、由兩種不同顏色的輝石（pyroxenes）組成，成因目前尚不明確，為理解火星地質提供新線索。
-• 條紋僅涵蓋露頭中少數礦物晶粒，與地球變質岩或岩漿岩的大型條紋不同
-• 「Arathusa」與近期探索的「Idubi」皆以南非地名命名，而南非正是兩種斑馬的原生棲地，故得名「斑馬紋」
-• 毅力號已在Idubi區採集最新岩樣「Singita」</p>
+  <h3>NASA Science Activation Program Supports Young Scientists from Kindergarten Through Life</h3>
+  <p class="summary">NASA Science Activation 計畫旗下的 Arctic and Earth SIGNs 專案長期支持偏鄉學童投入真實科學研究：阿拉斯加內陸小鎮學童 Teslin Brannan 自 2012 年幼兒園起，參與當地 10 年期的 Piledriver Slough 水質與環境監測，並透過 GLOBE 計畫的標準化協議、訓練與資料庫持續累積經驗。研究發現該段夏季平均水溫在 10 年間上升 6°C，對需要冷水產卵的野生鮭魚構成威脅，也讓她更關注環境變遷對社區的影響。
+- 關鍵發現：10 年間夏季平均水溫升高 6°C，對鮭魚溪流極為不利。
+- 成果：她曾於 2022 年 AGU 年會發表、2023 年獲 NCAR 展覽專訪，現為大學生並獲 NOAA Hollings Scholar 獎學金，持續朝環境科學職涯邁進。</p>
   
   
   <div class="qa">
   
   <details>
-    <summary>Arathusa的斑馬紋條紋與地球上岩石的條紋有什麼不同？</summary>
-    <p>地球上的條紋通常源自高壓變質作用或岩漿緩慢冷卻，涵蓋整塊岩石；Arathusa的條紋則僅存在於露頭中少數指甲蓋大小的礦物晶粒上，成因尚未確知。</p>
+    <summary>Arctic and Earth SIGNs 和 GLOBE 計畫具體提供了哪些資源，讓偏鄉學生也能做專業級研究？</summary>
+    <p>它們提供科學界公認的資料蒐集協議、師資訓練，以及 GLOBE 的資料庫平台，讓學生的數據能被標準化管理。此外還有後勤與經費支持，協助學生到各級科學會議發表成果。</p>
   </details>
   
   <details>
-    <summary>這些條紋為什麼被稱為「斑馬紋」？</summary>
-    <p>條紋的外觀酷似斑馬紋，而Arathusa及其岩石皆以南非地名命名，南非正是兩種斑馬的原生棲地，因此得名。</p>
+    <summary>為什麼夏季平均水溫升高 6°C 對這條溪流來說是嚴重的警訊？</summary>
+    <p>野生鮭魚需要冷水環境才能產卵，並在生命的早期與晚期階段依賴低溫水域。水溫大幅上升會威脅鮭魚的繁殖與生存，而鮭魚正是當地居民與社區的重要食物來源。</p>
   </details>
   
   <details>
-    <summary>輝石是什麼礦物？不同顏色的條紋代表什麼？</summary>
-    <p>輝石（pyroxene）是地球上常見的礦物族，多見於變質岩或岩漿岩。不同種類的輝石化學成分不同，顏色也隨之改變，因此Arathusa中不同顏色的條紋代表兩種不同種類的輝石。</p>
+    <summary>Teslin 的經歷顯示早期參與真實科學研究對學生有哪些長遠影響？</summary>
+    <p>她從小學累積的技能讓她高中就能帶薪實習，並在申請大學時獲准免修 300 級流域管理課程的先備要求。更重要的是，在國際會議發表與同儕指導的經驗建立了她的自信，讓她持續朝環境科學職涯前進。</p>
   </details>
   
   </div>
   
-  <p class="source">NASA Breaking News ｜ <a href="article/2026-12-09-809c20e3f6-s.html">全文（約 2 分鐘）</a> ｜ <a href="https://science.nasa.gov/blog/perseverance-update-when-hearing-hoofbeats-think-zebras/">原文網頁</a></p>
+  <p class="source">NASA Breaking News ｜ <a href="article/2026-12-10-1deff04533-s.html">全文（約 5 分鐘）</a> ｜ <a href="https://science.nasa.gov/learning-resources/science-activation/nasa-science-activation-program-supports-young-scientists-from-kindergarten-through-life/">原文網頁</a></p>
+</article>
+
+
+<h2>長文 Long Reads</h2>
+
+<article>
+  <h3>AI Comes for Quantum Field Theory, Partially Solving Yang-Mills Millennium Problem</h3>
+  <p class="summary">本文主張，AI 已在量子場論取得實質進展：2026 年 10 月 OpenAI 完整解決 sigma 模型，11 月兩組數學家借助 OpenAI 與 Anthropic 模型給出 Yang-Mills 場的嚴格構造，雖未完全解掉千禧年難題，卻首次證明物理學家沿用數十年的重整化（Wilson 平均法）在數學上確實成立。
+- 關鍵推理：重整化原本只是物理學上的「hocus pocus」，Balaban 自 1980 年代起試圖嚴格證明卻因太難讀而中斷；AI 的新證明日後需經數學家費力解碼（如 250 頁 sigma 模型證明）。
+- 落點：物理學家終於擁有可靠的數學地基與模型，數學家則轉向大型協作、用 AI 挖掘 AI 的證明，研究文化正被重塑，而完整 Yang-Mills 解答被認為已不遠。</p>
+  
+  
+  <div class="qa">
+  
+  <details>
+    <summary>Yang-Mills 千禧年難題到底要求證明什麼？為什麼這麼難？</summary>
+    <p>克萊研究所的版本要求證明三維（四維時空）非交換規範場的存在性、嚴格構造，並證明質量能隙（mass gap）的存在。困難在於場中存在無窮多、無窮尖的量子漲落，必須同時處理極短與極長尺度的波動，且至今沒有嚴格的數學模型可供驗證。</p>
+  </details>
+  
+  <details>
+    <summary>sigma 模型的完整解決為什麼被視為 Yang-Mills 的前哨戰？</summary>
+    <p>sigma 模型是結構較簡單、類似 Yang-Mills 的互動量子場論，被稱為「暖身題」。它同樣需要證明質量能隙，OpenAI 對它的完整解決提供了可當作範本的證明年法，因此許多學者相信 Yang-Mills 的完全解答已不遠。</p>
+  </details>
+  
+  <details>
+    <summary>AI 進場後，數學家的工作方式發生了什麼變化？</summary>
+    <p>研究從個人或小組轉向大型開放式協作，像開源社群一樣即時公開並集體消化成果；日常則是用 AI 代理解讀、拆解其他 AI 模型寫出的艱澀證明（所謂「挖掘」）。學者形容這波轉變比計算器與電腦的出現更為劇烈。</p>
+  </details>
+  
+  </div>
+  
+  <p class="source">Quanta Magazine ｜ <a href="article/2026-12-10-9e3e05c57f-s.html">全文（約 19 分鐘）</a> ｜ <a href="https://www.quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209/">原文網頁</a></p>
+</article>
+
+<article>
+  <h3>The mystery of ‘Green Arabia’</h3>
+  <p class="summary">本文介紹2023年對魯卜哈利沙漠（Empty Quarter）內陸的考察，該地過去曾被認為在濕潤時期水草豐美、適合人類定居。考察發現湖泊與野生動物遺跡豐富，卻完全沒有人類活動的證據，顯示舊石器時代人類並未因環境優渥而在此繁衍。
+- 顛覆「綠色阿拉伯」假說：水草豐美不必然吸引古人類
+- 可能改寫人類遷徙理論：古人類的繁衍或許依賴其他條件，而非單純的宜居環境</p>
+  
+  
+  <div class="qa">
+  
+  <details>
+    <summary>「綠色阿拉伯」假說原本主張什麼？</summary>
+    <p>此假說認為阿拉伯半島在濕潤時期水草豐美、湖泊遍佈，是古人類理想的定居地與遷徙廊道。過去考古學家普遍以此解釋早期人類走出非洲後的活動路徑。</p>
+  </details>
+  
+  <details>
+    <summary>為什麼在有湖泊和野生動物的地方卻找不到人類蹤跡？</summary>
+    <p>這可能表示舊石器時代人類的生存需求不只在於水源與獵物，還包括其他社會性或文化性條件。此發現促使研究者重新思考古人類遷徙與繁衍的真正驅動因素。</p>
+  </details>
+  
+  <details>
+    <summary>Jeff Rose 的背景與這項研究有何關聯？</summary>
+    <p>Rose 是研究早期人類走出非洲及阿拉伯半島遷徙的考古學家，任職於葡萄牙阿爾加維大學。他的專業領域直接對應本研究的核心問題，即古人類如何以及為何在特定區域繁衍。</p>
+  </details>
+  
+  </div>
+  
+  <p class="source">Aeon ｜ <a href="article/2026-12-10-89d4ec53a8-s.html">全文（約 1 分鐘）</a> ｜ <a href="https://aeon.co/videos/why-did-we-avoid-once-lush-landscapes-a-new-theory-of-human-migration">原文網頁</a></p>
 </article>
 
 

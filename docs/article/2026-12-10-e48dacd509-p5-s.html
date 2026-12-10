@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meta's Universal Brain Model: one encoder for five brain devices, 113k hours</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="f-serif z-small">
+<div class="page">
+<p class="prefs"><span class="pref-on">小</span><a href="2026-12-10-e48dacd509-p6.html">中</a><a href="2026-12-10-e48dacd509-p7-l.html">大</a><a class="pref-family" href="2026-12-10-e48dacd509-p5-sans-s.html">切換為無襯線</a></p>
+
+
+<h1>Meta's Universal Brain Model: one encoder for five brain devices, 113k hours</h1>
+<p class="meta">
+Hacker News
+ ｜ 第 5 / 11 頁
+ ｜ <a href="../index-s.html">首頁</a>
+ ｜ <a href="../archive/index-s.html">存檔列表</a>
+ ｜ <a href="https://github.com/facebookresearch/universal-brain">原文網頁</a>
+</p>
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-10-e48dacd509-p4-s.html">← 上一頁</a>
+<a class="pager-next" href="2026-12-10-e48dacd509-p6-s.html">下一頁 →</a>
+<span class="pager-num">第 5 / 11 頁</span>
+</nav>
+
+
+
+
+
+<p class="fulltext">inputs = processor(path, starts=[0, 8, 16], duration=8)  # three 8-s windows</p>
+
+<p class="fulltext">with torch.no_grad():</p>
+
+<p class="fulltext">tokens = encoder(**inputs)  # (3 windows, 60 channels x 16 patches, 768)</p>
+
+<p class="fulltext">embedding = tokens.mean(dim=1)  # one vector per window, e.g. for a linear probe</p>
+
+<p class="fulltext">device is "eeg", "meg", "ieeg", "fnirs" or "fmri", and the model a released size, "xtiny", "tiny", "small" or "base" (revision= pins a Hub revision), or the path of a local checkpoint: a downloaded release or one of your pretraining runs.</p>
+
+<p class="fulltext">Expected inputs: to pass tensors without load_processor</p>
+
+<p class="fulltext">x (windows, channels, samples) and, except for fMRI, channel_positions; for iEEG and fNIRS, regions and types, where known, go in channel_regions and channel_types.</p>
+
+<p class="fulltext">| Device | Sampling | Filters | Scaling | Window | One token | Channel description |</p>
+
+
+
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-10-e48dacd509-p4-s.html">← 上一頁</a>
+<a class="pager-next" href="2026-12-10-e48dacd509-p6-s.html">下一頁 →</a>
+<span class="pager-num">第 5 / 11 頁</span>
+</nav>
+
+
+
+</div>
+</body>
+</html>

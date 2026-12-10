@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run iOS 27 as an App on Android</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="f-serif z-large">
+<div class="page">
+<p class="prefs"><a href="2026-12-10-c90ae25b73-p30-s.html">小</a><a href="2026-12-10-c90ae25b73-p40.html">中</a><span class="pref-on">大</span><a class="pref-family" href="2026-12-10-c90ae25b73-p51-sans-l.html">切換為無襯線</a></p>
+
+
+<h1>Run iOS 27 as an App on Android</h1>
+<p class="meta">
+Hacker News
+ ｜ 第 51 / 51 頁
+ ｜ <a href="../index-l.html">首頁</a>
+ ｜ <a href="../archive/index-l.html">存檔列表</a>
+ ｜ <a href="https://github.com/tiann/iDroid">原文網頁</a>
+</p>
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-10-c90ae25b73-p50-l.html">← 上一頁</a>
+<span class="pager-next pager-off">下一頁 →</span>
+<span class="pager-num">第 51 / 51 頁</span>
+</nav>
+
+
+
+
+
+<p class="fulltext">(GPL-2.0-or-later OR LGPL-3.0-or-later). The app carries the two built from their</p>
+
+<p class="fulltext">sources at the commits scripts/gpu-sources.sh pins, with these patches.</p>
+
+<p class="fulltext">- tools/fwprep/aea/ is blacktop's, under the MIT license</p>
+
+<p class="fulltext">(its LICENSE).</p>
+
+<p class="fulltext">Contributions are under the license of the files they change, signed off under the Developer Certificate of Origin: CONTRIBUTING.md.</p>
+
+
+
+<h2>延伸問答</h2>
+<div class="qa">
+
+<details>
+  <summary>iDroid 為什麼不需要模擬器或 hypervisor 就能跑 iOS 程式？</summary>
+  <p>因為 iOS 韌體的程式碼本來就是 arm64 原生指令，和 Android 手機的 CPU 相同架構，所以可直接原生執行。專案只是用一個名為 ikernel 的小程式扮演 XNU 核心的角色，透過 seccomp 攔截並回答 iOS 程序的系統呼叫，而非模擬整顆 CPU。</p>
+</details>
+
+<details>
+  <summary>這樣做有沒有法律與授權上的問題？</summary>
+  <p>iDroid 本身是 GPL 自由軟體，但不含任何 Apple 程式碼，韌體是由使用者裝置自行從 Apple 伺服器下載，因此是否符合 Apple 使用者授權 agreement 需由使用者自行負責。專案也聲明商標權不受 GPL 授與，改名版本須使用自己的名稱與圖示。</p>
+</details>
+
+<details>
+  <summary>一般使用者要什麼條件才能試用 iDroid？</summary>
+  <p>需要一台 arm64、配備 LSE atomics、Linux 5.13 以上（部分處理器可放寬至 5.10）、至少 8GB 記憶體與 50GB 可用空間的 Android 裝置。此外使用者得在開發者選項中放寬 App 子程序數量上限（預設僅 32 個，而一次開機需要數百個），並允許背景執行。</p>
+</details>
+
+</div>
+
+
+
+
+<nav class="pager">
+<a class="pager-prev" href="2026-12-10-c90ae25b73-p50-l.html">← 上一頁</a>
+<span class="pager-next pager-off">下一頁 →</span>
+<span class="pager-num">第 51 / 51 頁</span>
+</nav>
+
+
+
+</div>
+</body>
+</html>
